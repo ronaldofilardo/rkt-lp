@@ -46,7 +46,7 @@ O formato `MATCH_TB_10` comprime a partida inteira em uma única disputa de 10 p
 
 ### 3.3. A Revolução da Regra No-Ad (`BEST_OF_3_NO_AD` e `SHORT_SET_2V2_NO_AD`)
 
-A regra do **No-Ad** (*No Advantage* ou Ponto Decisivo) elimina a fase estendida de deuce/vantagem no término de cada game. Quando o placar de um game atinge 40-40 (terceiro deuce na contagem tradicional), o game é decidido imediatamente no ponto seguinte.
+A regra do **No-Ad** (*No Advantage* ou Ponto Decisivo) elimina a fase estendida de deuce/vantagem no término de cada game. Quando o placar de um game atinge 40-40 (empate em 40), o game é decidido imediatamente no ponto seguinte, sem disputa de vantagens.
 
 #### Regras do Ponto Decisivo no No-Ad:
 1. **Escolha do Lado de Devolução:** Em partidas de simples, o recebedor escolhe se deseja receber o saque no lado direito (*Deuce Court*) ou no lado esquerdo (*Ad Court*).

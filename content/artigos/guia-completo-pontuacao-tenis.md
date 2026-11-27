@@ -17,7 +17,7 @@ Dentro de um único game, a progressão dos pontos segue a pontuação tradicion
 * **40 (Third point):** Terceiro ponto conquistado. Caso o jogador com 40 pontos vença o lance seguinte, fecha o game (desde que o adversário tenha no máximo 30 pontos).
 
 ### Deuce, Vantagem (Advantage) e a Regra No-Ad
-Quando ambos os lados atingem 40 pontos (40-40), declara-se o estado de **Deuce** (empate em 40). A partir dessa situação, duas dinâmicas de fechamento de game podem ser aplicadas:
+Quando ambos os lados atingem 40 pontos (40-40), declara-se o estado de **Deuce** (empate em 40), que pode ocorrer múltiplas vezes no mesmo game caso os empates persistam após uma vantagem. A partir dessa situação, duas dinâmicas de fechamento de game podem ser aplicadas:
 
 1. **Sistema Tradicional de Vantagem (*Advantage*):** O jogador que conquista o ponto seguinte ganha a "Vantagem" (*Ad In* para o sacador, *Ad Out* para o recebedor). Se vencer o ponto subsequente, o game é encerrado. Caso o adversário vença o ponto de vantagem, o placar retorna ao Deuce, exigindo dois pontos consecutivos para selar o game.
 2. **Sistema de Ponto Decisivo (*No-Ad / No Advantage*):** Empregado em formatos de jogo rápido, partidas de duplas e no Beach Tennis, o sistema *No-Ad* elimina a vantagem. No 40-40, disputa-se um único ponto decisivo: o recebedor escolhe de qual lado da quadra (direita ou esquerda) deseja receber o saque, e quem vencer esse ponto ganha o game imediatamente.
@@ -44,8 +44,8 @@ Disputado quando um set atinge o empate em 6-6, o Tiebreak tradicional altera o 
 
 * **Condição de Vitória:** Vence o jogador ou dupla que atingir primeiro **7 pontos**, mantendo uma vantagem mínima de 2 pontos (ex.: 7-5, 8-6, 10-8).
 * **Placar Registrado no Set:** O vencedor do Tiebreak é declarado campeão do set pelo placar parcial de **7-6**.
-* **Ordem de Saque:** O jogador cuja vez de sacar chegar realiza o 1º ponto do Tiebreak a partir do lado direito da quadra (*Deuce Court*). Em seguida, a posse do saque se alterna para o adversário, que saca os 2 pontos seguintes (iniciando do lado esquerdo, *Ad Court*). A alternância prossegue a cada 2 pontos sacados.
-* **Troca de Quadra:** Os atletas alternam os lados da quadra a cada soma de **6 pontos disputados** (ex.: 3-3, 5-1, 6-6).
+* **Ordem de Saque:** O jogador cuja vez de sacar chegar realiza o 1º ponto do Tiebreak a partir do lado direito da quadra (*Deuce Court*). Em seguida, a posse do saque se alterna para o adversário, que saca os 2 pontos seguintes (iniciando do lado esquerdo, *Ad Court*). A alternância prossegue a cada 2 pontos sacados. Em partidas de duplas, os quatro atletas se revezam mantendo essa rotação em blocos sucessivos de dois saques, respeitando a sequência de sacadores fixada no início do set.
+* **Troca de Quadra:** Os atletas alternam os lados da quadra a cada soma de **6 pontos disputados** (ex.: a cada 6 pontos corridos: 3-3, 5-1, e novamente ao somar 12 pontos em 6-6).
 
 ### O Super Tiebreak / Match Tiebreak de 10 Pontos
 Em circuitos profissionais de duplas, torneios de transição, torneios amadores e no Beach Tennis, o 3º set decisivo é frequentemente substituído por um **Super Tiebreak** (ou *Match Tiebreak*):
