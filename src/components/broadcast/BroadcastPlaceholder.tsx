@@ -52,6 +52,8 @@ export function BroadcastPlaceholder() {
 
           <a
             href={buildSignupUrl({ origem: 'lp_broadcast' })}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-6 inline-block rounded-full border border-telemetry-border/20 px-5 py-2.5 text-sm font-medium text-telemetry-text-primary transition-colors hover:border-telemetry-blue/40 hover:text-telemetry-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
           >
             Quero ser notificado

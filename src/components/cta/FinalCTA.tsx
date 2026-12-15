@@ -1,5 +1,6 @@
 import { buildSignupUrl, buildLoginUrl, SITE_CONFIG } from '@/config/site.config';
 import { FINAL_CTA_ANSWER } from '@/data/section-answers.data';
+import { MagneticLink } from '@/components/telemetry-ui/MagneticLink';
 
 export function FinalCTA() {
   return (
@@ -27,14 +28,20 @@ export function FinalCTA() {
           </p>
 
           <div className="pt-4 flex flex-wrap items-center gap-3">
-            <a
-              href={buildSignupUrl({ origem: 'lp_final_cta' })}
-              className="btn-cta-primary rounded-full bg-telemetry-blue px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
-            >
-              Criar conta
-            </a>
+            <MagneticLink>
+              <a
+                href={buildSignupUrl({ origem: 'lp_final_cta' })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-cta-primary inline-block rounded-full bg-telemetry-blue px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
+              >
+                Criar conta
+              </a>
+            </MagneticLink>
             <a
               href={buildLoginUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-telemetry-border/20 px-8 py-3 text-sm font-semibold text-telemetry-text-primary transition-colors hover:border-telemetry-border/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
             >
               Já tenho conta

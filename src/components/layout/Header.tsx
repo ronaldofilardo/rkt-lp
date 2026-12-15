@@ -39,12 +39,16 @@ export function Header() {
           <ThemeToggle />
           <a
             href={buildLoginUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full px-3 py-1.5 text-sm font-medium text-telemetry-text-muted transition-colors hover:text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
           >
             Entrar
           </a>
           <a
             href={buildSignupUrl({ origem: 'lp_header' })}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full bg-telemetry-blue px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
           >
             Criar conta

@@ -2,6 +2,7 @@ import { buildSignupUrl } from '@/config/site.config';
 import { CourtLines } from './CourtLines';
 import { HeroMatchReplay } from './HeroMatchReplay';
 import { Heading, Text } from '@/design-system/typography';
+import { MagneticLink } from '@/components/telemetry-ui/MagneticLink';
 
 export function Hero() {
   const signupHero = buildSignupUrl({ origem: 'lp_hero' });
@@ -44,12 +45,16 @@ export function Hero() {
         </Text>
 
         <div className="flex flex-wrap items-center gap-3 md:col-start-1 md:row-start-4">
-          <a
-            href={signupHero}
-            className="hero-cta-button rounded-full border border-telemetry-border/20 px-6 py-3 text-sm font-semibold text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
-          >
-            Experimentar o RKT
-          </a>
+          <MagneticLink>
+            <a
+              href={signupHero}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-cta-button inline-block rounded-full border border-telemetry-border/20 px-6 py-3 text-sm font-semibold text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
+            >
+              Experimentar o RKT
+            </a>
+          </MagneticLink>
         </div>
 
         <p className="font-mono text-xs text-telemetry-volt md:col-start-1 md:row-start-5">

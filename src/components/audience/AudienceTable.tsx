@@ -46,6 +46,8 @@ export function AudienceTable() {
               <td className={TD}>
                 <a
                   href={buildSignupUrl({ perfil: card.profile, origem: 'lp_audience' })}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block rounded-full border border-telemetry-border/20 px-4 py-2 text-xs font-semibold text-telemetry-text-primary transition-colors hover:border-telemetry-border/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
                 >
                   {card.ctaLabel}

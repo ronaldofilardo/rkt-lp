@@ -1182,3 +1182,60 @@ details[open] .faq-body {
     transition: none !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   MICRO-INTERAÇÕES CIRÚRGICAS (Magnetic, Spotlight, BackToTop)
+═══════════════════════════════════════════════════════════ */
+.magnetic-wrap {
+  transition: transform var(--rkt-dur-base) var(--rkt-ease-rally) !important;
+}
+
+.card-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--telemetry-volt), 0.08),
+    transparent 65%
+  );
+  transition: opacity var(--rkt-dur-base) var(--rkt-ease-rally) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+html[data-theme="light"] .card-spotlight::after,
+body[data-theme="light"] .card-spotlight::after {
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--telemetry-volt), 0.06),
+    transparent 65%
+  );
+}
+
+.back-to-top {
+  transition:
+    transform var(--rkt-dur-base) var(--rkt-ease-rally),
+    opacity var(--rkt-dur-base) var(--rkt-ease-rally),
+    border-color var(--rkt-dur-fast) var(--rkt-ease-rally),
+    color var(--rkt-dur-fast) var(--rkt-ease-rally) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-wrap,
+  .back-to-top {
+    transition: none !important;
+    transform: none !important;
+  }
+  .card-spotlight::after {
+    display: none !important;
+    opacity: 0 !important;
+  }
+}

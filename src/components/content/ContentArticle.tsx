@@ -63,6 +63,8 @@ export function CtaLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-block rounded-full bg-telemetry-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
     >
       {label}

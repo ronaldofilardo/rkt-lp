@@ -39,6 +39,8 @@ export function MobileStickyCTA() {
         <div className="border-t border-telemetry-border/10 bg-telemetry-base/90 px-3 py-3 backdrop-blur-md">
           <a
             href={buildSignupUrl({ origem: 'lp_sticky_cta' })}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={visible ? 0 : -1}
             className="block w-full rounded-full bg-telemetry-blue py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
           >

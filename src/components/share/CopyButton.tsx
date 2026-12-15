@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { LinkIcon, CheckIcon } from './ShareIcons';
 
-const REF_URL = 'https://rkt-app.com/?ref=compartilhar';
+const REF_URL = 'https://sistema.rkt-app.com/signup';
 
 function copyLink(): Promise<void> {
   return navigator.clipboard.writeText(REF_URL);
@@ -23,7 +23,7 @@ export function CopyButton({ onStatusChange }: Props) {
       onStatusChange('Link copiado com sucesso!');
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      onStatusChange('Não foi possível copiar automaticamente — selecione o link abaixo.');
+      onStatusChange('Não foi possível copiar automaticamente — tente novamente.');
     }
   }
 

@@ -23,6 +23,8 @@ export function ContentShell({ path, children }: { path: string; children: React
             <ThemeToggle />
             <a
               href={buildSignupUrl({ origem: 'lp_content_header' })}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-telemetry-blue px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-telemetry-blue-light"
             >
               Criar conta

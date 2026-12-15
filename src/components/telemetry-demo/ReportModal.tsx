@@ -145,6 +145,8 @@ export function ReportModal({ onClose }: Props) {
           <a
             ref={ctaButtonRef}
             href={SIGNUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-telemetry-volt px-5 py-2.5 font-mono text-sm font-semibold text-telemetry-base transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-volt"
           >
             Criar conta grátis

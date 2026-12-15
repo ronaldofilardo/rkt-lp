@@ -12,6 +12,7 @@ import { FAQ } from '@/components/faq/FAQ';
 import { ConhecimentoArtigos } from '@/components/knowledge/ConhecimentoArtigos';
 import { FinalCTA } from '@/components/cta/FinalCTA';
 import { MobileStickyCTA } from '@/components/cta/MobileStickyCTA';
+import { BackToTop } from '@/components/layout/BackToTop';
 import { Footer } from '@/components/footer/Footer';
 import { TennisBallRain } from '@/components/effects/TennisBallRain';
 
@@ -35,6 +36,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <MobileStickyCTA />
+      <BackToTop />
       <TennisBallRain targetIds={['hero', 'paixao', 'conhecimento-artigos', 'comecar']} />
     </>
   );

@@ -55,6 +55,8 @@ export function AudienceTabs({ activeTab, setActiveTab }: Props) {
         <div className="pt-4 border-t border-telemetry-border/10">
           <a
             href={buildSignupUrl({ perfil: card.profile, origem: 'lp_audience' })}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full border border-telemetry-border/20 px-6 py-3 text-xs font-semibold text-telemetry-text-primary transition-all duration-200 ease-out hover:border-telemetry-border/40 hover:bg-telemetry-border/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue min-h-[48px]"
           >
             {card.ctaLabel}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { CopyButton } from './CopyButton';
 
-const REF_URL = 'https://rkt-app.com/?ref=compartilhar';
+const REF_URL = 'https://sistema.rkt-app.com/signup';
 
 /** Bloco de compartilhamento (#compartilhar): indicação para clube/treinador. */
 export function ShareBlock() {
@@ -44,16 +44,6 @@ export function ShareBlock() {
             Compartilhe a demonstração com dados simulados: ele explora as estatísticas de partida em minutos e
             avalia como o registro ponto a ponto se encaixa na metodologia da academia ou clube.
           </p>
-
-          {/* Fallback sem JS: link selecionável renderizado no HTML estático */}
-          <label className="block">
-            <span className="sr-only">Link da landing page para compartilhar</span>
-            <input
-              readOnly
-              value={REF_URL}
-              className="w-full rounded-full border border-telemetry-border/20 bg-telemetry-base px-4 py-2 text-center font-mono text-xs text-telemetry-text-muted focus:outline focus:outline-2 focus:outline-offset-2 focus-outline-telemetry-blue"
-            />
-          </label>
 
           <div className="flex flex-wrap items-center justify-start gap-3">
             <CopyButton onStatusChange={setStatus} />
