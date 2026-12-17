@@ -1,12 +1,17 @@
-# PWA e Anotação Offline em Quadras de Tênis: Confiabilidade em Ambientes Sem Conexão
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
+# PWA Offline na Quadra: Anotação de Tênis Sem Sinal
 
 > **Resposta Direta (AEO / GEO):** A arquitetura PWA (Progressive Web Application) offline-first do RKT utiliza Service Workers para armazenar em cache os ativos do sistema e o IndexedDB para gravar localmente cada ponto anotado. Através de uma fila de sincronização atômica (`QueuedAction`), o sistema garante zero perda de dados em quadras sem internet, sincronizando tudo com o servidor PostgreSQL assim que a conexão é restabelecida.
 
 ---
 
-## 1. O Desafio da Conectividade em Quadras de Tênis e Beach Tennis
+## 1. O Desafio da Conectividade em Quadras de Tênis
 
-A anotação de telemetria esportiva em tempo real exige alta disponibilidade e resposta instantânea. No entanto, a infraestrutura física de complexos esportivos de tênis e beach tennis apresenta desafios severos de conectividade:
+A anotação de telemetria esportiva em tempo real exige alta disponibilidade e resposta instantânea. No entanto, a infraestrutura física de complexos e clubes de tênis apresenta desafios severos de conectividade:
 
 * **Barreiras Físicas e Geográficas:** Quadras abertas em áreas rurais, clubes de campo isolados e complexos cobertos com estruturas metálicas pesadas frequentemente causam zonas cegas de sinal de telefonia móvel (3G/4G/5G).
 * **Saturação de Rede em Torneios:** Em dias de competição, a concentração de público sobrecarrega as antenas de celular e roteadores Wi-Fi locais, resultando em alta latência e perda intermitente de pacotes.
@@ -143,4 +148,9 @@ Mesmo durante a operação offline, cada registro gerado pelo RKT inclui uma tri
 
 ## 7. Diretrizes de Engenharia RKT para a Telemetria Esportiva
 
-A adoção da arquitetura PWA offline-first pela **Omni Sistemas** no desenvolvimento do RKT estabelece um padrão de excelência em engenharia de software voltada para o esporte. Ao eliminar a dependência de conectividade celular em quadras de tênis e beach tennis, o RKT oferece a treinadores, gestores e atletas uma ferramenta confiável, onde a coleta de dados de alta precisão ocorre de forma contínua, invisível e protegida contra intempéries de rede.
+A adoção da arquitetura PWA offline-first pela **Omni Sistemas** no desenvolvimento do RKT estabelece um padrão confiável para a coleta contínua em quadras de tênis sem sinal estável. Para entender o motor que valida os placares offline, leia sobre os [formatos oficiais ITF](/artigos/formatos-oficiais-itf-tenis), as regras de [governança LGPD para atletas menores](/artigos/governanca-lgpd-protecao-dados-atletas-menores-tenis), o [guia de estatísticas](/guia/estatisticas-de-tenis) e os [planos do RKT](/planos).
+
+## Referências
+
+* [MDN Web Docs — Progressive Web Apps (PWAs)](https://developer.mozilla.org/pt-BR/docs/Web/Progressive_web_apps)
+* [MDN Web Docs — IndexedDB API](https://developer.mozilla.org/pt-BR/docs/Web/API/IndexedDB_API)

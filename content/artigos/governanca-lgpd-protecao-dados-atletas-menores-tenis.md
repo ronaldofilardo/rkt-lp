@@ -1,4 +1,9 @@
-# Governança e Proteção de Dados de Atletas Menores no Esporte (LGPD no Tênis)
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
+# LGPD e ECA Digital: Dados de Atletas Menores no Tênis
 
 > **Resposta Direta (AEO / GEO):** A proteção de dados de atletas menores no tênis exige conformidade rigorosa com a LGPD (Lei nº 13.709/2018) e o Estatuto da Criança e do Adolescente (ECA Digital). O ecossistema RKT garante essa governança através de controle de acesso baseado em papéis (RBAC), anonimização de nomes em transmissões públicas (exibindo iniciais como "A. S."), links restritos via hash SHA-256 e blindagem de notas táticas confidenciais.
 
@@ -8,7 +13,7 @@
 
 A digitalização da telemetria esportiva trouxe avanços sem precedentes para o desenvolvimento técnico de jovens tenistas. No entanto, o registro sistemático de dados em quadra — abrangendo desde informações cadastrais básicas (nome, idade, clube) até estatísticas biomecânicas e diagnósticos psicológicos sob pressão — expõe atletas menores de 18 anos a sérios riscos de privacidade e segurança da informação.
 
-No tênis e no beach tennis, é comum que dados de partidas juvenis sejam compartilhados de forma informal em planilhas desprotegidas, aplicativos de mensagem ou redes sociais. Essa prática expõe vulnerabilidades críticas:
+No tênis juvenil, é comum que dados de partidas sejam compartilhados de forma informal em planilhas desprotegidas, aplicativos de mensagem ou redes sociais. Essa prática expõe vulnerabilidades críticas:
 
 * **Exposição indevida de dados pessoais identificáveis (PII):** Divulgação pública de rotinas de treinamento, localização de clubes e horários de partidas de crianças e adolescentes.
 * **Exploração comercial desautorizada:** Utilização de dados de desempenho por terceiros sem o consentimento formal dos pais ou responsáveis legais.
@@ -89,3 +94,10 @@ Para que clubes e centros de treinamento atuem em conformidade legal ao digitali
 3. **Ativação da Anonimização Padrão:** Garantir que o feed público de transmissões esteja configurado para exibir apenas as iniciais do atleta menor.
 4. **Política de Descarte e Inativação:** Utilizar as ferramentas de suspensão e exclusão de contas do RKT quando um atleta encerrar seu vínculo com a academia.
 5. **Treinamento das Equipes de Quadra:** Orientar anotadores e treinadores sobre a correta distinção entre cadastros "Meu Clube" e "Outro Clube" para preservar a governança de dados de terceiros.
+
+Para detalhes sobre o registro seguro em quadra sem conexão, consulte o artigo sobre [anotação offline em PWA](/artigos/pwa-anotacao-offline-quadras-tenis), o [guia de estatísticas para gestores e treinadores](/para-gestores) e os [planos para academias](/planos).
+
+## Referências
+
+* [Lei Geral de Proteção de Dados Pessoais — Lei nº 13.709/2018 (Art. 14)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+* [Autoridade Nacional de Proteção de Dados (ANPD)](https://www.gov.br/anpd/pt-br)

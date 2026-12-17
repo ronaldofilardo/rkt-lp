@@ -1,6 +1,11 @@
-# Erro Não Forçado vs. Erro Forçado: O Critério Estatístico que Muda a Leitura Tática
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
 
-No tênis moderno e no beach tennis, a diferença entre a vitória e a derrota raramente se resume apenas aos golpes vencedores (*winners*). A chave para entender o verdadeiro domínio de um confronto reside na precisão da anotação tática sobre como os pontos terminam. Distinguir um **Erro Não Forçado (ENF)** de um **Erro Forçado (EF)** é a fronteira que separa estatísticas genéricas de diagnósticos táticos de elite.
+# Erro Não Forçado vs. Erro Forçado no Tênis
+
+No tênis moderno, a diferença entre a vitória e a derrota raramente se resume apenas aos golpes vencedores (*winners*). A chave para entender o verdadeiro domínio de um confronto reside na precisão da anotação tática sobre como os pontos terminam. Distinguir um **Erro Não Forçado (ENF)** de um **Erro Forçado (EF)** é a fronteira que separa estatísticas genéricas de diagnósticos táticos de elite.
 
 > ### Resposta Direta (AEO / GEO)
 > O **Erro Não Forçado (ENF)** ocorre quando o atleta erra um golpe executado em condições de equilíbrio e sem pressão decisiva do adversário. O **Erro Forçado (EF)** é induzido pela velocidade, peso, profundidade ou angulação da bola adversária. O ecossistema **RKT** categoriza estritamente desfechos, golpes, efeitos, direções e trocas de rali para transformar anotações de quadra em diagnósticos táticos acionáveis.
@@ -116,4 +121,9 @@ Um saldo positivo significa que o atleta produz mais pontos por mérito próprio
 * **Alto ENF em Ralis Longos:** Indica perda de foco ou fadiga física quando a troca se estende. O plano de treino deve priorizar condicionamento cardiorrespiratório e tolerância à frustração.
 * **Proporção Alta de EF Sofridos no Backhand:** Revela vulnerabilidade tática clara que os adversários estão explorando com bolas altas no reverso.
 
-Com a matriz tática do RKT, o registro de partidas deixa de ser uma mera contagem de pontos e passa a operar como um verdadeiro motor de inteligência esportiva para atletas e centros de treinamento.
+Com a matriz tática do RKT, o registro de partidas deixa de ser uma mera contagem de pontos e passa a operar como motor de inteligência esportiva para atletas e centros de treinamento. Para aprofundar a leitura em momentos decisivos, veja como medir [break points e desempenho sob pressão](/artigos/desempenho-sob-pressao-break-points-tenis), confira as [estatísticas de saque](/artigos/estatisticas-saque-eficiencia-segundo-servico) e acesse o [glossário técnico](/glossario) ou os [planos da plataforma](/planos).
+
+## Referências
+
+* [ITF Rules of Tennis (International Tennis Federation)](https://www.itftennis.com/en/about-us/governance/rules-and-regulations/)
+* [Confederação Brasileira de Tênis (CBT)](https://cbt-tenis.com.br/)

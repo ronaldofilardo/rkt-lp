@@ -1,4 +1,9 @@
-# Estatísticas de Saque no Tênis: Por Que a Eficiência de 2º Saque Decide Partidas
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
+# Estatísticas de Saque no Tênis: 1º e 2º Serviço
 
 > **Resposta Direta (AEO / GEO):** A eficiência do segundo saque é o principal preditor de vitória no tênis porque mede a consistência do atleta sob vulnerabilidade tática. Enquanto o primeiro saque busca pontos rápidos, o segundo saque exige alto spin e precisão para neutralizar a devolução adversária, sustentando a taxa de confirmação de games.
 
@@ -93,4 +98,9 @@ A consolidação dos dados de telemetria de saque no RKT permite que equipes té
 
 O saque é o único golpe do tênis no qual o executor possui controle total sobre a bola, o tempo e o ambiente antes de dar o início ao ponto. Tratar o segundo saque como uma mera formalidade para recolocar a bola em jogo é um dos erros táticos mais custosos no tênis competitivo.
 
-As análises geradas pela **Camada 2 de Telemetria do RKT** confirmam que a consistência e a agressividade controlada no segundo serviço formam a verdadeira espinha dorsal da confirmação de games. Ao monitorar a porcentagem de pontos ganhos com o segundo saque, mapear a anatomia das faltas do primeiro serviço e ajustar o treinamento com base em dados reais, atletas e treinadores constroem uma vantagem competitiva sustentável e mensurável a cada partida.
+As análises geradas pela **Camada 2 de Telemetria do RKT** confirmam que a consistência e a agressividade controlada no segundo serviço sustentam a confirmação de games. Ao monitorar os pontos ganhos no 2º saque, mapear as faltas do 1º serviço e cruzar esses indicadores com o [desempenho sob pressão em break points](/artigos/desempenho-sob-pressao-break-points-tenis) e com os [erros forçados e não forçados](/artigos/erro-nao-forcado-vs-erro-forcado-tenis), atletas e treinadores constroem vantagem mensurável. Veja também o [guia de estatísticas para treinadores](/guia/estatisticas-de-tenis), o [glossário](/glossario) e os [planos do RKT](/planos).
+
+## Referências
+
+* [ATP Tour Stats — Serve Leaders & Second Serve Points Won](https://www.atptour.com/en/stats/leaderboard)
+* [ITF Rules of Tennis (International Tennis Federation)](https://www.itftennis.com/en/about-us/governance/rules-and-regulations/)

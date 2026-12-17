@@ -19,7 +19,7 @@ export const PILLARS: readonly Pillar[] = [
     id: 'acompanhar',
     number: '02',
     title: 'Acompanhar',
-    subtitle: 'Acompanhamento ao vivo (em breve)',
+    subtitle: 'Acompanhamento ao vivo',
     description:
       'Familiares e amigos contam com acompanhamento ao vivo das partidas em tempo real. A publicação de cada partida é controlada pelo clube, treinador ou atleta responsável.',
   },

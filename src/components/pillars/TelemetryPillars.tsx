@@ -42,7 +42,6 @@ export function TelemetryPillars() {
               <PillarCard
                 pillar={pillar}
                 icon={ICONS[pillar.id]}
-                dimmed={pillar.id === 'acompanhar'}
               />
             </div>
           ))}

@@ -33,6 +33,6 @@ content/conhecimento/
 
 1. Resolver as pendências da tabela com a fonte (código em `c:\apps\rkt`, não suposição).
 2. Criar o arquivo com o nome exato da tabela e mudar o `status` no registro para `rascunho`/`publicado`.
-3. Só afirmar o que existe no produto hoje; recursos futuros (transmissão ao vivo) ficam marcados como "em breve".
+3. Só afirmar o que existe no produto hoje; recursos futuros ficam explicitamente marcados como "em breve".
 4. Para os bots encontrarem: o conteúdo desta pasta **não é servido** pelo Next.js. Ao publicar, expor via rota (ex.: `/conhecimento/<slug>`) ou incorporar ao `/llms-full.txt`, e listar no `public/llms.txt`.
 5. `knowledge-context.md`: Entity Profile + Q&A estruturado + restrições de escopo, gerado por último.

@@ -23,13 +23,13 @@ Observação: os números exibidos na landing page são uma demonstração com d
 - [Para treinadores](https://rkt-app.com/para-treinadores)
 - [Para gestores de CT](https://rkt-app.com/para-gestores)
 - [Artigos e análises técnicas](https://rkt-app.com/artigos): guias profundos de pontuação, formatos ITF, regras No-Ad/Match Tiebreak e telemetria sob pressão.
-- [Base de conhecimento](https://rkt-app.com/conhecimento): documentação técnica dos 8 módulos de arquitetura e regras de negócio do RKT.
+- [Base de conhecimento](https://rkt-app.com/conhecimento): documentação técnica dos 7 módulos de arquitetura e regras de negócio do RKT.
 - [Versão completa deste resumo em texto único](https://rkt-app.com/llms-full.txt)
 
 ## O que o RKT faz
 
 - Anotar: registro de cada ponto em tempo real direto no navegador, sem papel e com funcionamento offline.
-- Acompanhar: partidas públicas poderão ser seguidas por familiares e amigos (recurso em breve); a publicação é controlada pelo clube ou treinador.
+- Acompanhar: partidas públicas podem ser seguidas por familiares e amigos; a publicação é controlada pelo clube ou treinador.
 - Analisar: telemetria de saque, devolução, pontos de pressão e matriz de golpes disponível logo após o encerramento da partida.
 
 ## Para quem
@@ -37,7 +37,7 @@ Observação: os números exibidos na landing page são uma demonstração com d
 - Atleta: telemetria de saque set a set, aproveitamento e break points salvos.
 - Treinador: matriz de golpes, pontos de pressão e sequências de cada atleta vinculado.
 - Gestor de CT: vínculos, aprovações e histórico de partidas do centro de treinamento.
-- Famílias e acompanhantes: acompanhamento de partidas públicas quando o recurso for liberado.
+- Famílias e acompanhantes: acompanhamento de partidas públicas autorizadas pelo clube ou treinador.
 
 ## Planos e preços
 

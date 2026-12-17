@@ -1,3 +1,8 @@
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
 ### 3. Telemetria e Analytics de Partida — RKT
 
 #### Visão Geral

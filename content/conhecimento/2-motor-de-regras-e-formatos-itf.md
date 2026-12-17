@@ -1,3 +1,8 @@
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
 ### 2. Motor de Regras e Formatos ITF — RKT
 
 #### Visão Geral

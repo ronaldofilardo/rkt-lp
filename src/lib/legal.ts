@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
-import { buildDescription, cleanTitle } from './content-meta';
+import { buildDescription, cleanTitle, stripLeadingH1 } from './content-meta';
 
 export interface LegalDoc {
   readonly slug: 'termos' | 'privacidade';
@@ -48,7 +48,7 @@ export function getLegalDoc(type: 'termos' | 'privacidade'): LegalDoc | null {
     .replace(/\(POLITICA_DE_PRIVACIDADE\.md\)/gi, '(/privacidade)')
     .replace(/\(TERMOS_DE_USO\.md\)/gi, '(/termos)');
 
-  const html = marked.parse(normalized, { async: false, gfm: true }) as string;
+  const html = stripLeadingH1(marked.parse(normalized, { async: false, gfm: true }) as string);
 
   return {
     slug: type,

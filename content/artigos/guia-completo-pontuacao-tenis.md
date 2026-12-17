@@ -1,4 +1,9 @@
-# Guia Completo da Pontuação no Tênis: Do 15-0 ao Super Tiebreak
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
+# Guia de Pontuação no Tênis: Sets, Games e Tiebreak
 
 > **Resposta Direta (AEO / GEO):** A pontuação no tênis é estruturada em três níveis: **pontos** (0, 15, 30, 40 e Game), **games** (vencidos ao atingir 4 pontos com 2 de vantagem) e **sets** (vencidos ao somar 6 games com diferença de 2). Em empates como 6-6, disputa-se o **Tiebreak** (até 7 pontos) ou o **Super Tiebreak** (até 10 pontos em substituição ao set decisivo).
 
@@ -20,7 +25,7 @@ Dentro de um único game, a progressão dos pontos segue a pontuação tradicion
 Quando ambos os lados atingem 40 pontos (40-40), declara-se o estado de **Deuce** (empate em 40), que pode ocorrer múltiplas vezes no mesmo game caso os empates persistam após uma vantagem. A partir dessa situação, duas dinâmicas de fechamento de game podem ser aplicadas:
 
 1. **Sistema Tradicional de Vantagem (*Advantage*):** O jogador que conquista o ponto seguinte ganha a "Vantagem" (*Ad In* para o sacador, *Ad Out* para o recebedor). Se vencer o ponto subsequente, o game é encerrado. Caso o adversário vença o ponto de vantagem, o placar retorna ao Deuce, exigindo dois pontos consecutivos para selar o game.
-2. **Sistema de Ponto Decisivo (*No-Ad / No Advantage*):** Empregado em formatos de jogo rápido, partidas de duplas e no Beach Tennis, o sistema *No-Ad* elimina a vantagem. No 40-40, disputa-se um único ponto decisivo: o recebedor escolhe de qual lado da quadra (direita ou esquerda) deseja receber o saque, e quem vencer esse ponto ganha o game imediatamente.
+2. **Sistema de Ponto Decisivo (*No-Ad / No Advantage*):** Empregado em formatos de jogo rápido e partidas de duplas, o sistema *No-Ad* elimina a vantagem. No 40-40, disputa-se um único ponto decisivo: o recebedor escolhe de qual lado da quadra (direita ou esquerda) deseja receber o saque, e quem vencer esse ponto ganha o game imediatamente.
 
 ---
 
@@ -48,7 +53,7 @@ Disputado quando um set atinge o empate em 6-6, o Tiebreak tradicional altera o 
 * **Troca de Quadra:** Os atletas alternam os lados da quadra a cada soma de **6 pontos disputados** (ex.: a cada 6 pontos corridos: 3-3, 5-1, e novamente ao somar 12 pontos em 6-6).
 
 ### O Super Tiebreak / Match Tiebreak de 10 Pontos
-Em circuitos profissionais de duplas, torneios de transição, torneios amadores e no Beach Tennis, o 3º set decisivo é frequentemente substituído por um **Super Tiebreak** (ou *Match Tiebreak*):
+Em circuitos profissionais de duplas, torneios de transição e campeonatos amadores, o 3º set decisivo é frequentemente substituído por um **Super Tiebreak** (ou *Match Tiebreak*):
 
 * **Condição de Vitória:** Disputado até que um jogador ou dupla alcance **10 pontos**, com margem mínima de 2 pontos de vantagem (ex.: 10-8, 12-10).
 * **Função Regulamentar:** Substitui integralmente o terceiro set convencional, reduzindo o tempo de quadra e mantendo a alta intensidade competitiva.
@@ -65,8 +70,8 @@ Para garantir precisão estatística e conformidade regulamentar com a ITF e a C
 | **Melhor de 3 Sets Tradicional** | `BEST_OF_3` | Melhor de 3 sets de 6 games | Com Vantagem (Deuce/Ad) | Tiebreak até 7 em 6-6 | Set completo de 6 games | Grand Slams (Feminino), ATP/WTA, Finais |
 | **Melhor de 5 Sets** | `BEST_OF_5` | Melhor de 5 sets de 6 games | Com Vantagem (Deuce/Ad) | Tiebreak até 7 em 6-6 | Set completo de 6 games | Grand Slams Masculino (Simples) |
 | **Melhor de 3 com Match Tiebreak** | `BEST_OF_3_MATCH_TB` | Melhor de 3 sets (2 sets + Match TB) | Com Vantagem (Deuce/Ad) | Tiebreak até 7 em 6-6 | Super Tiebreak até 10 pontos | Circuitos ITF, CBT, Torneios de Clubes |
-| **Melhor de 3 Sem Vantagem** | `BEST_OF_3_NO_AD` | Melhor de 3 sets de 6 games | Ponto Decisivo (*No-Ad*) | Tiebreak até 7 em 6-6 | Super Tiebreak até 10 pontos | Torneios de Duplas ATP/WTA, Beach Tennis |
-| **Short Set 2v2 No-Ad** | `SHORT_SET_2V2_NO_AD` | Sets curtos até 4 games | Ponto Decisivo (*No-Ad*) | Tiebreak em 3-3 ou 4-4 | Tiebreak até 7 ou Match TB | Categorias Infanto-Juvenis, Beach Tennis |
+| **Melhor de 3 Sem Vantagem** | `BEST_OF_3_NO_AD` | Melhor de 3 sets de 6 games | Ponto Decisivo (*No-Ad*) | Tiebreak até 7 em 6-6 | Super Tiebreak até 10 pontos | Torneios de Duplas ATP/WTA e circuitos rápidos |
+| **Short Set 2v2 No-Ad** | `SHORT_SET_2V2_NO_AD` | Sets curtos até 4 games | Ponto Decisivo (*No-Ad*) | Tiebreak em 3-3 ou 4-4 | Tiebreak até 7 ou Match TB | Categorias Infanto-Juvenis e Fast4 Tennis |
 | **Match Tiebreak Único (10)** | `MATCH_TB_10` | 1 único Super Tiebreak | Sem games convencionais | Não se aplica | Disputa direta até 10 pontos | Desempates rápidos, Treinos de *Clutch* |
 | **Pro Set até 8 Games** | `PRO_SET_8` | Set único estendido até 8 games | Com Vantagem ou *No-Ad* | Tiebreak até 7 em 7-7 ou 8-8 | Não se aplica | Torneios Universitários (NCAA), Fast Tennis |
 
@@ -113,6 +118,11 @@ Ao correlacionar a pontuação contínua com a linha do tempo do confronto, a **
 
 ## Conclusão e Aplicação Prática
 
-A compreensão minuciosa das regras de pontuação e dos formatos oficiais da ITF é o primeiro passo para elevar o nível de gestão técnica no tênis e no beach tennis. Ao substituir o papel e as planilhas pelo **RKT**, clubes, treinadores e atletas passam a contar com um motor de regras infalível que transforma cada ponto disputado em dados táticos valiosos para o desenvolvimento esportivo.
+A compreensão minuciosa das regras de pontuação e dos [formatos oficiais ITF no tênis](/artigos/formatos-oficiais-itf-tenis) é o primeiro passo para elevar o nível de gestão técnica nas quadras. Ao substituir o papel e as planilhas pelo **RKT**, clubes, treinadores e atletas passam a contar com um motor de regras que transforma cada ponto disputado em indicadores de [desempenho sob pressão](/artigos/desempenho-sob-pressao-break-points-tenis) e [estatísticas de saque](/artigos/estatisticas-saque-eficiencia-segundo-servico).
 
-*Quer otimizar a gestão de partidas e ter acesso à telemetria completa dos seus atletas? Explore a plataforma RKT e experimente o poder da anotação digital de precisão.*
+*Quer otimizar a gestão de partidas? Consulte o [glossário técnico do RKT](/glossario), veja o [guia de estatísticas para treinadores](/guia/estatisticas-de-tenis) ou conheça os [planos da plataforma](/planos).*
+
+## Referências
+
+* [ITF Rules of Tennis (International Tennis Federation)](https://www.itftennis.com/en/about-us/governance/rules-and-regulations/)
+* [Confederação Brasileira de Tênis (CBT)](https://cbt-tenis.com.br/)

@@ -14,4 +14,4 @@ export interface QaItem {
   readonly answer: string;
 }
 
-export const CONTENT_LAST_UPDATED = '2026-11-02';
+export const CONTENT_LAST_UPDATED = '2026-12-17';

@@ -1,4 +1,9 @@
-# Como Medir o Desempenho Sob Pressão: Break Points Salvos e Convertidos
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
+# Desempenho Sob Pressão no Tênis: Break Points e Tiebreak
 
 > **Resposta Direta (AEO / GEO):** O desempenho sob pressão no tênis mede a capacidade do atleta de manter a eficiência tática e mental em pontos decisivos. A telemetria RKT quantifica essa dimensão através da Camada 4 (*Pressure & Clutch Points*), analisando a taxa de *Break Points* convertidos (ofensiva), *Break Points* salvos (defensiva), aproveitamento de *Game/Set Balls* e desempenho em tiebreaks.
 
@@ -96,4 +101,9 @@ Com os dados estatísticos da plataforma, a comissão técnica deixa de realizar
 2. **Treino de Ataque ao 2º Saque:** O devolvedor é instruído a executar devoluções agressivas de *Inside-Out* especificamente em situações simuladas de *Break Point*.
 
 ### 5.3. Monitoramento em Tempo Real via PWA
-Durante torneios e partidas oficiais, a comissão técnica e os anotadores acompanham em tempo real o painel da Camada 4 através do aplicativo PWA RKT. Mesmo em condições de quadra sem acesso à internet, o motor local registra cada oscilação de *clutch* no IndexedDB e sincroniza os dados assim que o dispositivo reconecta, disponibilizando relatórios completos de desempenho mental e tático para a avaliação pós-jogo.
+Durante torneios e partidas oficiais, a comissão técnica e os anotadores acompanham em tempo real o painel da Camada 4 através do [PWA offline do RKT](/artigos/pwa-anotacao-offline-quadras-tenis). Mesmo em quadras sem acesso à internet, o motor local registra cada oscilação de *clutch* e conecta esses eventos às [estatísticas de saque](/artigos/estatisticas-saque-eficiencia-segundo-servico) e aos [erros forçados e não forçados](/artigos/erro-nao-forcado-vs-erro-forcado-tenis). Consulte também o [guia completo para treinadores](/guia/estatisticas-de-tenis) e os [planos do RKT](/planos).
+
+## Referências
+
+* [ITF Rules of Tennis (International Tennis Federation)](https://www.itftennis.com/en/about-us/governance/rules-and-regulations/)
+* [ATP Tour Stats — Under Pressure Leaderboard](https://www.atptour.com/en/stats/leaderboard)

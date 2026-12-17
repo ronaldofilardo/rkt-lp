@@ -1,3 +1,8 @@
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
 ### 4. Matriz Tática de Golpes e Ralis — RKT
 
 #### Visão Geral

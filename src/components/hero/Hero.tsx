@@ -50,7 +50,7 @@ export function Hero() {
               href={signupHero}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-cta-button inline-block rounded-full border border-telemetry-border/20 px-6 py-3 text-sm font-semibold text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
+              className="hero-cta-button inline-block rounded-full bg-telemetry-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
             >
               Experimentar o RKT
             </a>

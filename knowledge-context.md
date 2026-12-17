@@ -1,6 +1,6 @@
 # Conhecimento Unificado — RKT
 
-Este documento é o **Grounding unificado** para agentes de IA, bots de suporte e sistemas RAG que precisam responder sobre o ecossistema **RKT** (plataforma de anotação, gestão e acompanhamento de partidas de tênis e beach tennis).
+Este documento é o **Grounding unificado** para agentes de IA, bots de suporte e sistemas RAG que precisam responder sobre o ecossistema **RKT** (plataforma de anotação, gestão e acompanhamento de partidas de tênis).
 
 Ele agrega os módulos atômicos localizados em `content/conhecimento/` e serve como ponto de entrada único para consulta contextual.
 
@@ -28,7 +28,7 @@ Ele agrega os módulos atômicos localizados em `content/conhecimento/` e serve 
 
 ## Contexto de Domínio (Resumo Executivo)
 
-O RKT é uma plataforma digital para anotação de partidas de tênis e beach tennis, voltada a clubes, centros de treinamento (CTs), treinadores, gestores e atletas. Permite:
+O RKT é uma plataforma digital para anotação de partidas de tênis, voltada a clubes, centros de treinamento (CTs), treinadores, gestores e atletas. Permite:
 
 - Criar e anotar partidas simples e duplas em tempo real.
 - Registrar placar por set, games, vantagem e tiebreak.

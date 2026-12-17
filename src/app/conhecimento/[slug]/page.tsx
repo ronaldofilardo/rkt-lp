@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content/ContentShell';
 import { JsonLd } from '@/components/content/JsonLd';
 import { MarkdownView, ContentArticleHeader } from '@/components/content/MarkdownView';
 import { getAllKnowledgeDocs, getKnowledgeDocBySlug } from '@/lib/knowledge';
+import { buildPageMetadata } from '@/lib/page-metadata';
 import { buildKnowledgeDocSchema } from '@/lib/seo-schema-articles';
 import { buildBreadcrumbListSchema } from '@/lib/seo-schema';
 
@@ -19,17 +20,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getKnowledgeDocBySlug(slug);
   if (!doc) return {};
-  return {
-    title: doc.title,
-    description: doc.description,
-    alternates: { canonical: `/conhecimento/${doc.slug}` },
-    openGraph: {
-      type: 'article',
+  return buildPageMetadata(
+    {
+      path: `/conhecimento/${doc.slug}`,
       title: doc.title,
       description: doc.description,
+      ogType: 'article',
+    },
+    {
       modifiedTime: doc.mtime.toISOString(),
     },
-  };
+  );
 }
 
 export default async function KnowledgeDetailPage({

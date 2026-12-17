@@ -1,3 +1,8 @@
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
 ### 1. Visão Geral e Proposta de Valor — RKT
 
 #### O que é o RKT

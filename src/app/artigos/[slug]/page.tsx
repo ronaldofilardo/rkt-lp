@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content/ContentShell';
 import { JsonLd } from '@/components/content/JsonLd';
 import { MarkdownView, ContentArticleHeader } from '@/components/content/MarkdownView';
 import { getAllArticles, getArticleBySlug } from '@/lib/articles';
+import { buildPageMetadata } from '@/lib/page-metadata';
 import { buildArticleSchema } from '@/lib/seo-schema-articles';
 import { buildBreadcrumbListSchema } from '@/lib/seo-schema';
 
@@ -19,18 +20,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return {};
-  return {
-    title: article.title,
-    description: article.description,
-    alternates: { canonical: `/artigos/${article.slug}` },
-    openGraph: {
-      type: 'article',
+  return buildPageMetadata(
+    {
+      path: `/artigos/${article.slug}`,
       title: article.title,
       description: article.description,
-      publishedTime: article.mtime.toISOString(),
+      ogType: 'article',
+    },
+    {
+      publishedTime: article.publishedAt.toISOString(),
       modifiedTime: article.mtime.toISOString(),
     },
-  };
+  );
 }
 
 export default async function ArticlePage({
@@ -42,13 +43,14 @@ export default async function ArticlePage({
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
-  const isoDate = article.mtime.toISOString();
+  const publishedIso = article.publishedAt.toISOString();
+  const modifiedIso = article.mtime.toISOString();
   const articleSchema = buildArticleSchema({
     slug: article.slug,
     title: article.title,
     description: article.description,
-    datePublished: isoDate,
-    dateModified: isoDate,
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
   });
   const breadcrumb = buildBreadcrumbListSchema(`/artigos/${article.slug}`);
 

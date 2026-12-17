@@ -1,3 +1,8 @@
+---
+publishedAt: 2026-11-02
+updatedAt: 2026-12-17
+---
+
 ### 7. Autoridade Técnica e Fundadores — RKT
 
 #### Desenvolvedora Oficial: Omni Sistemas

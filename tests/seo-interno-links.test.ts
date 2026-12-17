@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_CONFIG } from '../src/config/site.config.ts';
+import { CONTENT_LAST_UPDATED } from '../src/data/content/page.types.ts';
 import { AUDIENCE_CARDS } from '../src/data/audience.data.ts';
 import { SITE_PAGES } from '../src/data/content/pages.data.ts';
 import { PROFILE_PAGES } from '../src/data/content/profiles.data.ts';
@@ -62,14 +63,13 @@ test('Veja também: ContentShell liga RelatedLinks em toda página de conteúdo'
 });
 
 /* ── Fase 4: infraestrutura técnica ───────────────────── */
-test('sitemap: lastModified é o mtime real do arquivo da rota', () => {
+test('sitemap: lastModified usa data canônica estável em vez de mtime de build', () => {
   const entries = sitemap();
+  const expected = new Date(`${CONTENT_LAST_UPDATED}T12:00:00.000Z`).getTime();
   for (const entry of entries) assert.ok(entry.lastModified instanceof Date, entry.url);
-  const homeMtime = statSync(join(root, 'src', 'app', 'page.tsx')).mtime;
-  assert.equal((entries[0].lastModified as Date).getTime(), homeMtime.getTime());
-  const ronaldo = entries.find((e) => e.url.endsWith('/sobre/equipe'))!;
-  const routeMtime = statSync(join(root, 'src', 'app', 'sobre', 'equipe', 'page.tsx')).mtime;
-  assert.equal((ronaldo.lastModified as Date).getTime(), routeMtime.getTime());
+  assert.equal((entries[0].lastModified as Date).getTime(), expected);
+  const equipe = entries.find((e) => e.url.endsWith('/sobre/equipe'))!;
+  assert.equal((equipe.lastModified as Date).getTime(), expected);
 });
 
 test('robots: sem a diretiva obsoleta `host`', () => {
