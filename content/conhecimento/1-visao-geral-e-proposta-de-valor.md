@@ -19,8 +19,8 @@ O RKT resolve esses problemas centralizando todos os registros em um ambiente di
 
 #### Conexão Arquitetural e Ligações Cruzadas
 A proposta de valor do RKT é sustentada por dois pilares fundamentais descritos na documentação técnica do sistema:
-1. **Motor de Regras Oficial (ITF/CBT):** Validação estrita em tempo real de placares e suporte aos 7 formatos oficiais de partida (`BEST_OF_3`, `BEST_OF_5`, `BEST_OF_3_MATCH_TB`, `BEST_OF_3_NO_AD`, `SHORT_SET_2V2_NO_AD`, `MATCH_TB_10` e `PRO_SET_8`). Para detalhes completos sobre as regras de contagem, consulte o [Módulo 2: Motor de Regras e Formatos ITF](2-motor-de-regras-e-formatos-itf.md).
-2. **Arquitetura Offline-First:** Coleta contínua de telemetria mesmo sem internet via IndexedDB e Service Worker com gerenciamento atômico da fila de sincronização (`QueuedAction` em estados `PENDING`, `SYNCING`, `FAILED`). Para entender a infraestrutura offline e resiliência de dados, consulte o [Módulo 5: Arquitetura PWA e Registro Offline](5-arquitetura-pwa-e-registro-offline.md).
+1. **Motor de Regras Oficial (ITF/CBT):** Validação estrita em tempo real de placares e suporte aos 7 formatos oficiais de partida (`BEST_OF_3`, `BEST_OF_5`, `BEST_OF_3_MATCH_TB`, `BEST_OF_3_NO_AD`, `SHORT_SET_2V2_NO_AD`, `MATCH_TB_10` e `PRO_SET_8`). Para detalhes completos sobre as regras de contagem, consulte o [Módulo 2: Motor de Regras e Formatos ITF](/conhecimento/2-motor-de-regras-e-formatos-itf).
+2. **Arquitetura Offline-First:** Coleta contínua de telemetria mesmo sem internet via IndexedDB e Service Worker com gerenciamento atômico da fila de sincronização (`QueuedAction` em estados `PENDING`, `SYNCING`, `FAILED`). Para entender a infraestrutura offline e resiliência de dados, consulte o [Módulo 5: Arquitetura PWA e Registro Offline](/conhecimento/5-arquitetura-pwa-e-registro-offline).
 
 #### Público-Alvo e Governança por Papéis (RBAC)
 O controle de acesso no RKT é estruturado no modelo RBAC (Role-Based Access Control), garantindo a devida separação de responsabilidades:

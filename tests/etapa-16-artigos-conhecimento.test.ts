@@ -70,3 +70,12 @@ test('Conhecimento: schema JSON-LD TechArticle gerado corretamente', () => {
   assert.ok(schema.url.includes('/conhecimento/2-motor-de-regras-e-formatos-itf'));
 });
 
+test('Conhecimento: módulo 1 usa rotas canônicas sem sufixo .md nos links internos', () => {
+  const doc = getKnowledgeDocBySlug('1-visao-geral-e-proposta-de-valor');
+  assert.ok(doc !== null);
+  assert.ok(doc.html.includes('href="/conhecimento/2-motor-de-regras-e-formatos-itf"'));
+  assert.ok(doc.html.includes('href="/conhecimento/5-arquitetura-pwa-e-registro-offline"'));
+  assert.ok(!doc.html.includes('2-motor-de-regras-e-formatos-itf.md"'));
+  assert.ok(!doc.html.includes('5-arquitetura-pwa-e-registro-offline.md"'));
+});
+

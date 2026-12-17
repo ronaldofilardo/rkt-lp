@@ -46,6 +46,8 @@ export function getLegalDoc(type: 'termos' | 'privacidade'): LegalDoc | null {
 
   const normalized = file.content
     .replace(/\(POLITICA_DE_PRIVACIDADE\.md\)/gi, '(/privacidade)')
+    .replace(/\(POLITICA_DE_PRIVACIDADE_MENORES\.md\)/gi, '(/privacidade)')
+    .replace(/\(\/termos\/responsavel\)/gi, '(/privacidade)')
     .replace(/\(TERMOS_DE_USO\.md\)/gi, '(/termos)');
 
   const html = stripLeadingH1(marked.parse(normalized, { async: false, gfm: true }) as string);

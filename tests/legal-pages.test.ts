@@ -48,3 +48,10 @@ test('Legal: páginas registradas em SITE_PAGES e BREADCRUMBS', () => {
   assert.equal(TERMOS_PAGE.path, '/termos');
   assert.equal(PRIVACY_PAGE.path, '/privacidade');
 });
+
+test('Legal: termos normaliza links internos de menores e responsável sem 404', () => {
+  const doc = getLegalDoc('termos');
+  assert.ok(doc);
+  assert.ok(!doc.html.includes('POLITICA_DE_PRIVACIDADE_MENORES.md'));
+  assert.ok(!doc.html.includes('/termos/responsavel'));
+});
