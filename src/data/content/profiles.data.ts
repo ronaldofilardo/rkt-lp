@@ -81,7 +81,7 @@ export const PROFILE_PAGES: readonly ProfilePageData[] = [
         id: 'modelos-de-acesso',
         question: 'Como funciona o modelo de acesso ao RKT para clubes?',
         answer:
-          'O RKT está em fase de demonstração aberta: explore recursos e painéis sem cartão de crédito. Os planos de acesso para clubes, equipes e atletas estão sendo definidos para a fase de lançamento comercial.',
+          'O RKT oferece cota inicial de 5 partidas sem custos e sem cartão de crédito para degustação. Para operação contínua do clube, os planos anuais ou mensais vão do Academia Performance (até 5 treinadores e 25 atletas por R$ 299,99/mês) ao Academia Full (até 10 treinadores e 50 atletas por R$ 499,99/mês).',
       },
     ],
   },

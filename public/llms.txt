@@ -6,7 +6,8 @@ Observação: os números exibidos na landing page são uma demonstração com d
 
 ## Páginas
 
-- [Landing page](https://rkt-app.com/): visão geral do produto, pilares, como funciona, perfis de usuário, demonstração de telemetria e FAQ.
+- [Landing page](https://rkt-app.com/): visão geral do produto, pilares, como funciona, perfis de usuário, planos e preços, demonstração de telemetria e FAQ.
+- [Planos e preços](https://rkt-app.com/planos): cota inicial de 5 partidas sem custos e planos mensais/anuais para atletas, treinadores e academias.
 - [Criar conta](https://sistema.rkt-app.com/signup): cadastro no sistema (atleta, treinador, gestor de CT ou espectador).
 - [Entrar](https://sistema.rkt-app.com/login): acesso de usuários já cadastrados.
 - [Termos de Uso](https://rkt-app.com/termos)
@@ -37,6 +38,15 @@ Observação: os números exibidos na landing page são uma demonstração com d
 - Treinador: matriz de golpes, pontos de pressão e sequências de cada atleta vinculado.
 - Gestor de CT: vínculos, aprovações e histórico de partidas do centro de treinamento.
 - Famílias e acompanhantes: acompanhamento de partidas públicas quando o recurso for liberado.
+
+## Planos e preços
+
+Degustação inicial com cota de 5 partidas sem custos e sem cartão de crédito. Planos mensais (e anuais com cerca de 17% de economia):
+- Atleta Pro: R$ 19,99/mês (R$ 199,99/ano) — 1 atleta, 0 treinadores.
+- Coach Start: R$ 49,99/mês (R$ 499,99/ano) — 1 treinador, até 5 atletas ativos (atleta extra +R$ 7,90).
+- Coach Pro: R$ 79,99/mês (R$ 799,99/ano) — 1 treinador, até 10 atletas ativos (atleta extra +R$ 7,90).
+- Academia Performance: R$ 299,99/mês (R$ 2.999,99/ano) — até 5 treinadores e 25 atletas ativos (atleta extra +R$ 5,90).
+- Academia Full: R$ 499,99/mês (R$ 4.999,99/ano) — até 10 treinadores e 50 atletas ativos (atleta extra +R$ 4,90).
 
 ## Perguntas frequentes
 

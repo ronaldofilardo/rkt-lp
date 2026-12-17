@@ -50,10 +50,10 @@ export function FinalCTA() {
 
           <div className="space-y-2 pt-2">
             <p className="font-mono text-xs text-telemetry-volt">
-              Cota inicial de 5 partidas sem custos para experimentar · Políticas e planos comerciais em definição
+              Cota inicial de 5 partidas sem custos para experimentar · Planos mensais e anuais a partir de R$ 19,99/mês · Sem cartão de crédito
             </p>
 
-            <p className="font-mono text-[10px] uppercase tracking-widest text-telemetry-text-muted">
+            <p className="font-mono text-xs-extra uppercase tracking-widest text-telemetry-text-muted">
               {SITE_CONFIG.tagline}
             </p>
           </div>

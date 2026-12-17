@@ -14,6 +14,7 @@ import { GUIDE_LEAD, GUIDE_PAGE, GUIDE_SECTIONS } from '@/data/content/guide.dat
 import { PROFILE_PAGES } from '@/data/content/profiles.data';
 import { getAllArticles } from './articles';
 import { getAllKnowledgeDocs } from './knowledge';
+import { formatPlansSummaryForLlms } from './pricing';
 import type { QaItem } from '@/data/content/page.types';
 
 const qa = (items: readonly QaItem[]) => items.map((i) => `### ${i.question}\n${i.answer}`).join('\n\n');
@@ -29,6 +30,7 @@ export function buildLlmsFull(): string {
     `## Pilares\n${PILLARS.map((p) => `### ${p.title} — ${p.subtitle}\n${p.description}`).join('\n\n')}`,
     `## Como funciona\n${HOW_IT_WORKS_STEPS.map((s) => `${s.number}. **${s.title}**: ${s.description}`).join('\n')}`,
     `## Para quem\n${AUDIENCE_CARDS.map((a) => `### ${a.title}\nPergunta: ${a.question}\n${a.answer}`).join('\n\n')}`,
+    `## Planos e preços\nDegustação inicial de 5 partidas sem custos e sem cartão de crédito.\n${formatPlansSummaryForLlms()}`,
     `## Perguntas frequentes\n${qa(FAQ_ITEMS)}`,
     `## Sobre\n${ABOUT_LEAD}\n\n${qa(ABOUT_QA)}`,
     `## ${RONALDO_PAGE.title} (${base}${RONALDO_PAGE.path})\n${RONALDO_LEAD}\n\n${qa(RONALDO_QA)}`,

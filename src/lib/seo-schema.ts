@@ -3,6 +3,7 @@ import { SEO, getOgImageUrl } from '@/config/seo.config';
 import { FAQ_ITEMS } from '@/data/faq.data';
 import { BREADCRUMBS } from '@/data/content/breadcrumbs.data';
 import { orgId } from './seo-schema-org';
+import { buildPricingOffers } from './seo-schema-offers';
 
 export function buildSoftwareApplicationSchema() {
   const url = getCanonicalUrl();
@@ -21,12 +22,7 @@ export function buildSoftwareApplicationSchema() {
     publisher: { '@id': orgId() },
     featureList: [...SEO.featureList],
     audience: SEO.audiences.map((audienceType) => ({ '@type': 'Audience', audienceType })),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'BRL',
-      description: 'Cota de 5 partidas sem custos para atletas, treinadores e anotadores. Políticas e planos em definição.',
-    },
+    offers: buildPricingOffers(),
   };
 }
 
@@ -74,6 +70,16 @@ export function buildFaqPageSchema() {
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
+  };
+}
+
+/** Consolida múltiplos nós Schema.org em um único @graph sem @context duplicado. */
+export function buildGraphSchema(nodes: readonly Record<string, unknown>[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': nodes.map((node) =>
+      Object.fromEntries(Object.entries(node).filter(([key]) => key !== '@context')),
+    ),
   };
 }
 

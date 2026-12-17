@@ -27,3 +27,9 @@ export const FINAL_CTA_ANSWER: SectionAnswer = {
   answer:
     'Crie sua conta, escolha seu perfil e registre sua primeira partida pelo celular. As estatísticas de partida de saque, devolução e pontos de pressão ficam disponíveis em minutos, logo após o encerramento da partida.',
 };
+
+export const PRICING_ANSWER: SectionAnswer = {
+  question: 'Quanto custa usar o RKT Tennis?',
+  answer:
+    'Você começa com uma cota de 5 partidas sem custos e sem cartão de crédito. Para uso contínuo, o RKT oferece planos mensais e anuais para atletas, treinadores e academias de tênis, a partir de R$ 19,99 por mês, com economia de cerca de 17% no anual.',
+};

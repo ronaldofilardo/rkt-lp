@@ -55,13 +55,13 @@ test('Hero.tsx aplica classes de stagger e wipe sem split de texto quebrando SEO
 test('Hero.tsx exibe o replay demonstrativo no CTA no lugar dos cards', () => {
   const hero = read('src/components/hero/Hero.tsx');
   const replay = read('src/components/hero/HeroMatchReplay.tsx');
-  const matchReplay = read('src/components/telemetry-demo/MatchReplay.tsx');
+  const matchReplayHeader = read('src/components/telemetry-demo/MatchReplayHeader.tsx');
   const page = read('src/app/page.tsx');
 
   assert.ok(hero.includes('<HeroMatchReplay />'));
   assert.ok(!hero.includes('HeroArtifacts'));
   assert.ok(replay.includes('onReportClick={() => setModalOpen(true)}'));
-  assert.ok(matchReplay.includes('{onReportClick && ('));
+  assert.ok(matchReplayHeader.includes('{onReportClick && ('));
   assert.ok(!page.includes('TelemetryDemo'));
   assert.ok(!page.includes('<TelemetryDemo />'));
 });
@@ -78,22 +78,23 @@ test('Hero alinha o replay ao título para que a altura cresça para baixo', () 
 });
 
 test('MatchReplay destaca o confronto e alinha botão ao status da partida', () => {
-  const replay = read('src/components/telemetry-demo/MatchReplay.tsx');
+  const header = read('src/components/telemetry-demo/MatchReplayHeader.tsx');
+  const scoreboard = read('src/components/telemetry-demo/MatchReplayScoreboard.tsx');
+  const timeline = read('src/components/telemetry-demo/MatchReplayTimeline.tsx');
   const events = read('src/components/telemetry-demo/ReplayEvent.tsx');
-  const statusRow = replay.slice(
-    replay.indexOf('<div className="flex items-center justify-between gap-3">'),
-    replay.indexOf('{/* ── Placar'),
+  const statusRow = header.slice(
+    header.indexOf('<div className="flex items-center justify-between gap-3">'),
   );
 
   assert.ok(statusRow.includes('Ao vivo'));
   assert.ok(statusRow.includes('onClick={onReportClick}'));
-  assert.ok(replay.includes('text-center'));
-  assert.ok(replay.includes('font-mono text-base font-semibold'));
-  assert.ok(replay.includes('<span className="text-telemetry-text-primary">{p1.name}</span>'));
-  assert.ok(replay.includes('<span className="text-telemetry-volt">{p2.name}</span>'));
-  assert.ok(replay.includes('text-telemetry-volt">{p2.name}</p>'));
-  assert.ok(replay.includes('Último ponto'));
-  assert.ok(replay.includes('justify-between gap-3 border-b'));
+  assert.ok(header.includes('text-center'));
+  assert.ok(header.includes('font-mono text-base font-semibold'));
+  assert.ok(header.includes('<span className="text-telemetry-text-primary">{p1.name}</span>'));
+  assert.ok(header.includes('<span className="text-telemetry-volt">{p2.name}</span>'));
+  assert.ok(scoreboard.includes('text-telemetry-volt">{p2.name}</p>'));
+  assert.ok(timeline.includes('Último ponto'));
+  assert.ok(timeline.includes('justify-between gap-3 border-b'));
   assert.ok(events.includes("event.winner === 'p1' ? 'text-left' : 'text-right'"));
   assert.ok(events.includes("event.winner === 'p1' ? 'justify-start' : 'justify-end'"));
   assert.ok(events.includes("event.winner === 'p1' ? 'text-telemetry-text-primary' : 'text-telemetry-volt'"));

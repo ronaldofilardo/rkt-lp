@@ -3,6 +3,7 @@ import { GLOSSARY_PAGE } from './glossary.data';
 import { GUIDE_PAGE } from './guide.data';
 import { RONALDO_PAGE } from './ronaldo.data';
 import { PROFILE_PAGES } from './profiles.data';
+import { PRICING_PAGE } from './pricing.data';
 import { TERMOS_PAGE, PRIVACY_PAGE } from './legal.data';
 import type { PageMeta } from './page.types';
 
@@ -27,6 +28,7 @@ export const SITE_PAGES: readonly PageMeta[] = [
   GLOSSARY_PAGE,
   GUIDE_PAGE,
   ...PROFILE_PAGES,
+  PRICING_PAGE,
   ARTIGOS_HUB_PAGE,
   CONHECIMENTO_HUB_PAGE,
   TERMOS_PAGE,

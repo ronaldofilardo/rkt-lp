@@ -26,6 +26,10 @@ Toda entidade de negócio, operação e rótulo de interface deve constar neste 
 | Origem de CTA | `cta-origin` | Origem | Parâmetro de rastreamento (`origem`) que identifica de qual elemento da LP o cadastro se originou. |
 | Cadastro | `signup` | Criar conta | Ação de criação de usuário no sistema principal via URL com parâmetros de perfil e origem. |
 | Login | `login` | Entrar / Já tenho conta | Ação de autenticação no sistema principal (`/login`). |
+| Plano de assinatura | `pricing-plan` | Plano | Nível comercial de acesso contínuo (`ATLETA_PRO`, `COACH_START`, `COACH_PRO`, `CT_PERFORMANCE`, `CT_FULL`). |
+| Ciclo de cobrança | `billing-cycle` | Ciclo de cobrança | Periodicidade do plano exibida na interface (`mensal` ou `anual`). |
+| Cota do plano | `plan-quota` | Cota | Quantidade máxima de atletas ativos e treinadores incluídos no plano. |
+| Atleta extra | `extra-athlete` | Atleta extra | Valor adicional mensal cobrado por atleta ativo além da cota incluída no plano. |
 
 ---
 

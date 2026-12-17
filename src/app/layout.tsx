@@ -6,6 +6,7 @@ import { buildOrganizationSchema } from '@/lib/seo-schema-pages';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { ScrollProgressBar } from '@/components/layout/ScrollProgressBar';
 import {
+  buildGraphSchema,
   buildSoftwareApplicationSchema,
   serializeJsonLd,
 } from '@/lib/seo-schema';
@@ -78,11 +79,11 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSoftwareApplicationSchema()) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationSchema()) }}
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(
+              buildGraphSchema([buildSoftwareApplicationSchema(), buildOrganizationSchema()]),
+            ),
+          }}
         />
       </head>
       <body className="min-h-screen bg-telemetry-base text-telemetry-text-primary antialiased selection:bg-telemetry-volt selection:text-black">

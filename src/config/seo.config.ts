@@ -1,7 +1,7 @@
 export const SEO = {
   title: 'Análise de Partidas de Tênis e Estatísticas Táticas | RKT',
   description:
-    'Plataforma PWA de estatísticas e análise tática para gestor e equipes. Cota de 5 partidas sem custos para atleta, treinador e espectador. LGPD.',
+    'Plataforma PWA de análise tática para atleta, treinador, gestor e espectador. Degustação de 5 partidas sem custos e planos a partir de R$ 19,99/mês. LGPD.',
   ogImage: {
     path: '/og-image.png',
     width: 1200,

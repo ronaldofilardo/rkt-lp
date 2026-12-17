@@ -1,5 +1,6 @@
 import { SEO } from './seo.config';
 import { COMPANY } from './entity.config';
+import type { BillingCycle, PlanCode } from '@/types/pricing.types';
 
 export type UserProfile = 'ATLETA' | 'TREINADOR' | 'GESTOR' | 'ESPECTADOR';
 
@@ -12,6 +13,8 @@ export function formatTitle(base: string): string {
 
 export interface SignupUrlParams {
   perfil?: UserProfile;
+  plano?: PlanCode;
+  ciclo?: BillingCycle;
   origem: string;
 }
 
@@ -27,6 +30,7 @@ export const SITE_CONFIG = {
     { label: 'O que é', href: '#o-que-e' },
     { label: 'Como Funciona', href: '#como-funciona' },
     { label: 'Para Quem', href: '#para-quem' },
+    { label: 'Planos', href: '#planos' },
     { label: 'FAQ', href: '#faq' },
   ],
 } as const;
@@ -48,6 +52,12 @@ export function buildSignupUrl(params: SignupUrlParams): string {
   const searchParams = new URLSearchParams();
   if (params.perfil) {
     searchParams.set('perfil', params.perfil);
+  }
+  if (params.plano) {
+    searchParams.set('plano', params.plano);
+  }
+  if (params.ciclo) {
+    searchParams.set('ciclo', params.ciclo);
   }
   searchParams.set('origem', params.origem);
   return `${baseUrl}/signup?${searchParams.toString()}`;

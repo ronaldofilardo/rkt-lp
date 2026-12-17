@@ -53,7 +53,7 @@ test('Footer: description não está vazio', () => {
 /* ── origens distintas: nenhuma se repete ─────────────── */
 test('Todas as origens de CTA são únicas entre si', () => {
   const origens = [
-    'lp_header', 'lp_hero', 'lp_audience', 'lp_broadcast',
+    'lp_header', 'lp_hero', 'lp_audience', 'lp_pricing', 'lp_broadcast',
     'lp_footer', 'lp_sticky_cta', 'lp_final_cta',
   ];
   assert.equal(new Set(origens).size, origens.length, 'Origens duplicadas detectadas');

@@ -7,7 +7,7 @@ import { AudienceTable } from './AudienceTable';
 
 const DISCLAIMER = (
   <p className="font-mono text-xs text-telemetry-text-muted">
-    * Atletas, treinadores particulares e anotadores contam com uma cota de 5 partidas sem custos para experimentar. Políticas e planos para clubes estão em definição.
+    * Atletas, treinadores particulares e anotadores contam com uma cota inicial de 5 partidas sem custos para experimentar. Para uso contínuo, confira os planos mensais e anuais abaixo.
   </p>
 );
 

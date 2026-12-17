@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Para Treinadores', href: '/para-treinadores' },
   { label: 'Para Gestores de CT', href: '/para-gestores' },
   { label: 'Como Funciona', href: '/#como-funciona' },
+  { label: 'Planos', href: '/planos' },
 ] as const;
 
 const SHORT_LABEL: Record<string, string> = {
@@ -20,7 +21,7 @@ const SHORT_LABEL: Record<string, string> = {
   '/conhecimento': 'Base de Conhecimento',
 };
 
-const EXCLUDED_INSTITUTIONAL_PATHS = ['/glossario', '/guia/estatisticas-de-tenis', '/termos', '/privacidade'];
+const EXCLUDED_INSTITUTIONAL_PATHS = ['/glossario', '/guia/estatisticas-de-tenis', '/planos', '/termos', '/privacidade'];
 const LINK_CLASS =
   'text-telemetry-text-muted transition-colors hover:text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue';
 

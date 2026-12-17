@@ -37,6 +37,15 @@ O RKT é uma plataforma digital para anotação de partidas de tênis e beach te
 - Funcionar como PWA com suporte a uso offline e sincronização posterior.
 - Gerenciar perfis com níveis de acesso diferenciados (governança).
 
+## Planos, Preços e Degustação
+
+- **Degustação inicial:** cota de 5 partidas sem custos e sem cartão de crédito para atletas, treinadores particulares e anotadores.
+- **Atleta Pro (`ATLETA_PRO`):** R$ 19,99/mês (ou R$ 199,99/ano) — 1 atleta, 0 treinadores. Partidas ilimitadas, análise avançada de golpes, histórico completo e notas de áudio.
+- **Coach Start (`COACH_START`):** R$ 49,99/mês (ou R$ 499,99/ano) — 1 treinador + até 5 atletas ativos (atleta extra +R$ 7,90).
+- **Coach Pro (`COACH_PRO`):** R$ 79,99/mês (ou R$ 799,99/ano) — 1 treinador + até 10 atletas ativos (atleta extra +R$ 7,90).
+- **Academia Performance (`CT_PERFORMANCE`):** R$ 299,99/mês (ou R$ 2.999,99/ano) — até 5 treinadores + até 25 atletas ativos (atleta extra +R$ 5,90). Painel administrativo e relatórios da Academia.
+- **Academia Full (`CT_FULL`):** R$ 499,99/mês (ou R$ 4.999,99/ano) — até 10 treinadores + até 50 atletas ativos (atleta extra +R$ 4,90).
+
 ## Princípios para Agentes de IA
 
 1. **Nunca invente URLs, endpoints ou funcionalidades** que não estejam documentados nos módulos atômicos.

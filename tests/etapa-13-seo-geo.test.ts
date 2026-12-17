@@ -87,28 +87,32 @@ test('sitemap: a home canônica é a primeira entrada', () => {
 
 /* ── 5/8. AEO: pergunta no título + resposta direta ───── */
 test('AEO: perguntas terminam com "?" e respostas têm 40–50 palavras', () => {
-  const { PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER, FINAL_CTA_ANSWER } = ANSWERS;
-  for (const a of [PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER, FINAL_CTA_ANSWER]) {
+  const { PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER, PRICING_ANSWER, FINAL_CTA_ANSWER } = ANSWERS;
+  for (const a of [PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER, PRICING_ANSWER, FINAL_CTA_ANSWER]) {
     assert.ok(a.question.endsWith('?'), a.question);
   }
-  for (const a of [PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER]) {
+  for (const a of [PILLARS_ANSWER, HOW_IT_WORKS_ANSWER, AUDIENCE_ANSWER, PRICING_ANSWER]) {
     const n = words(a.answer);
     assert.ok(n >= 40 && n <= 50, `${a.question}: ${n} palavras`);
   }
   assert.ok(words(FINAL_CTA_ANSWER.answer) >= 25);
 });
 
-test('Seções: h2 usa a pergunta e FinalCTA liga aria-labelledby ao id do h2', () => {
+test('Seções: h2 usa a pergunta e FinalCTA/PricingSection ligam aria-labelledby ao id do h2', () => {
   const files: [string, string][] = [
     ['src/components/pillars/TelemetryPillars.tsx', 'PILLARS_ANSWER.question'],
     ['src/components/how-it-works/HowItWorks.tsx', 'HOW_IT_WORKS_ANSWER.question'],
     ['src/components/audience/TargetAudience.tsx', 'AUDIENCE_ANSWER.question'],
+    ['src/components/pricing/PricingSection.tsx', 'PRICING_ANSWER.question'],
     ['src/components/cta/FinalCTA.tsx', 'FINAL_CTA_ANSWER.question'],
   ];
   for (const [f, expr] of files) assert.ok(read(f).includes(`{${expr}}`), f);
   const cta = read('src/components/cta/FinalCTA.tsx');
   assert.ok(cta.includes('aria-labelledby="final-cta-title"'));
   assert.ok(cta.includes('id="final-cta-title"'));
+  const pricing = read('src/components/pricing/PricingSection.tsx');
+  assert.ok(pricing.includes('aria-labelledby="planos-title"'));
+  assert.ok(pricing.includes('id="planos-title"'));
 });
 
 /* ── 6. SoftwareApplication denso ─────────────────────── */
@@ -118,8 +122,24 @@ test('SoftwareApplication: featureList, audience, inLanguage, subcategoria', () 
   assert.equal(s.inLanguage, 'pt-BR');
   assert.equal(s.applicationSubCategory, 'Sports Analytics');
   assert.ok('offers' in s, 'bloco offers reflete a cota de 5 partidas');
+  const offers = s.offers as {
+    '@type': string;
+    highPrice?: string;
+    offerCount?: number;
+    description?: string;
+    offers?: Array<{ price?: string; priceSpecification?: Array<{ unitCode?: string }> }>;
+  };
+  assert.equal(offers['@type'], 'AggregateOffer');
+  assert.equal(offers.offerCount, 6);
+  assert.equal(offers.offers?.length, 6);
+  assert.equal(offers.highPrice, '4999.99');
+  assert.equal(offers.offers?.[0]?.price, '0');
+  assert.deepEqual(
+    offers.offers?.[1]?.priceSpecification?.map((spec) => spec.unitCode),
+    ['MON', 'ANN'],
+  );
   assert.ok(
-    String((s.offers as any)?.description).includes('5 partidas'),
+    String(offers.description).includes('5 partidas'),
     'offers deve descrever a cota de 5 partidas'
   );
   assert.ok(s.featureList.length >= 5);
