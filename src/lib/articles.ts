@@ -56,6 +56,7 @@ export function getAllArticles(): readonly ArticleMeta[] {
 }
 
 export function getArticleBySlug(slug: string): ArticleDetail | null {
+  if (!/^[a-z0-9-]+$/i.test(slug)) return null;
   const filePath = path.join(ARTICLES_DIR, `${slug}.md`);
   if (!fs.existsSync(filePath)) return null;
   const { body, meta } = readArticleFile(filePath, slug);

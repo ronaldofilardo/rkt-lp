@@ -8,6 +8,7 @@ export interface LegalDoc {
   readonly title: string;
   readonly description: string;
   readonly html: string;
+  readonly updatedLabel: string;
   readonly mtime: Date;
 }
 
@@ -52,11 +53,15 @@ export function getLegalDoc(type: 'termos' | 'privacidade'): LegalDoc | null {
 
   const html = stripLeadingH1(marked.parse(normalized, { async: false, gfm: true }) as string);
 
+  const updatedMatch = file.content.match(/Atualizada em\s+(\d{2}\/\d{2}\/\d{4})/i);
+  const updatedLabel = updatedMatch ? updatedMatch[1] : file.mtime.toLocaleDateString('pt-BR');
+
   return {
     slug: type,
     title,
     description,
     html,
+    updatedLabel,
     mtime: file.mtime,
   };
 }

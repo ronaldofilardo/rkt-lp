@@ -28,13 +28,8 @@ export function MatchReplayHeader({ p1, p2, formatLabel, isFinished, onReportCli
             Encerrada
           </span>
         ) : (
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-telemetry-error/10 px-2.5 py-1 font-mono text-xs font-semibold text-telemetry-error">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-telemetry-error"
-              style={{ animation: 'pillar-pulse 1.4s ease-in-out infinite' }}
-              aria-hidden="true"
-            />
-            Ao vivo
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-telemetry-volt/25 bg-telemetry-volt/10 px-2.5 py-1 font-mono text-xs font-semibold text-telemetry-volt">
+            Simulação
           </span>
         )}
 

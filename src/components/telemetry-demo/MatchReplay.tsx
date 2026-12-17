@@ -23,9 +23,8 @@ export function MatchReplay({ fixture, onReportClick }: Props) {
         opacity,
         transition: phase === 'fading' ? `opacity ${FADE_OUT_MS}ms var(--rkt-ease-exit)` : 'none',
       }}
+      role="region"
       aria-label="Simulação de transmissão ao vivo de partida RKT"
-      aria-live="polite"
-      aria-atomic="false"
     >
       <MatchReplayHeader
         p1={p1}

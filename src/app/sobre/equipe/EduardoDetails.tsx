@@ -60,7 +60,7 @@ export function EduardoDetails() {
               rel="noopener noreferrer"
               className="inline-flex items-center text-xs font-mono text-telemetry-volt hover:underline"
             >
-              📷 Instagram (@tenisintegrativo) →
+              Instagram (@tenisintegrativo) →
             </a>
             <a
               href="https://www.youtube.com/@academiadetenisfigueiredo8949"
@@ -68,7 +68,7 @@ export function EduardoDetails() {
               rel="noopener noreferrer"
               className="inline-flex items-center text-xs font-mono text-telemetry-volt hover:underline"
             >
-              ▶️ YouTube (@academiadetenisfigueiredo8949) →
+              YouTube (@academiadetenisfigueiredo8949) →
             </a>
           </div>
         </div>

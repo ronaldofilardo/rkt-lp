@@ -149,8 +149,8 @@ test('SoftwareApplication: featureList, audience, inLanguage, subcategoria', () 
 });
 
 /* ── 7. Key Takeaways ─────────────────────────────────── */
-test('Key Takeaways: 3 itens curtos e renderizado logo após o Hero', () => {
-  assert.equal(KEY_TAKEAWAYS.length, 3);
+test('Key Takeaways: 4 itens curtos e renderizado logo após o Hero', () => {
+  assert.equal(KEY_TAKEAWAYS.length, 4);
   for (const t of KEY_TAKEAWAYS) assert.ok(words(t) <= 25, t);
   const page = read('src/app/page.tsx');
   assert.ok(page.indexOf('<Hero />') < page.indexOf('<KeyTakeaways />'));

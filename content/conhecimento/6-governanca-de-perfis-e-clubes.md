@@ -26,7 +26,7 @@ Para permitir que pais, familiares e torcedores acompanhem partidas públicas se
 * **Isolamento de Dados Confidenciais:** O acompanhante visualiza apenas a pontuação dinâmica e o tempo decorrido. Notas táticas, áudios e observações gravadas pelos treinadores são bloqueados no backend e inacessíveis na rota de visualização.
 
 #### Proteção de Dados de Menores (LGPD & ECA Digital)
-Em conformidade com a Lei Geral de Proteção de Dados (LGPD) e o Estatuto da Criança e do Adolescente (ECA Digital):
+Em conformidade com a Lei Geral de Proteção de Dados (LGPD) e o ECA Digital (Lei nº 15.211/2025):
 1. **Monotutela Estrita e Indicação Técnica:** Cada atleta menor opera sob validação ou cadastro de **1 (um) único responsável legal ativo**, que pode indicar a equipe técnica (CT ou treinador via convite) e controlar a tríade de consentimentos (`DATA` obrigatório para operação esportiva; `BROADCAST` opcional para transmissão; `STATS` opcional para estatísticas agregadas).
 2. **Anonimização Automática em Feeds Públicos:** Em qualquer transmissão, link compartilhado ou visualização pública aberta, o nome de atletas menores de idade é obrigatoriamente substituído por um pseudônimo anonimizado (ex.: `Atleta #XXXXXX`).
 3. **Privacidade por Padrão (*Privacy by Default*):** Partidas envolvendo atletas menores de idade exigem consentimento `BROADCAST` ativo do responsável legal para exibição ao espectador, mantendo notas táticas e áudios bloqueados.

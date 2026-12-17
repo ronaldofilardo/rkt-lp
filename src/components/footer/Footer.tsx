@@ -25,10 +25,10 @@ export function Footer() {
               Plataforma de estatísticas de partida e evolução por evidências para o tênis. Da formação à alta performance.
             </Text>
             <Text variant="caption" color="muted" as="p" className="font-mono">
-              🛡️ Desenvolvido por {COMPANY.brandName} • Desde {COMPANY.foundedYear}
+              Desenvolvido por {COMPANY.brandName} · Desde {COMPANY.foundedYear}
             </Text>
             <a href={buildSupportMailto()} className={`${FOOTER_LINK_CLASS} font-mono text-sm-extra`}>
-              ✉️ {COMPANY.supportEmail}
+              {COMPANY.supportEmail}
             </a>
           </div>
 
@@ -57,7 +57,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-telemetry-border/10 pt-6 sm:flex-row sm:items-center">
           <Text variant="caption" color="muted" as="p" className="font-mono">
-            © {CURRENT_YEAR} RKT · {COMPANY.legalName} · {COMPANY.city}, {COMPANY.region} 🎾 Todos os direitos reservados.
+            © {CURRENT_YEAR} RKT · {COMPANY.legalName} · {COMPANY.city}, {COMPANY.region} · Todos os direitos reservados.
           </Text>
           <p className="flex gap-4 font-mono text-xs-extra">
             <Link href={buildTermsUrl()} className={FOOTER_LINK_CLASS}>Termos de Uso</Link>

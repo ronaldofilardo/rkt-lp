@@ -25,7 +25,7 @@ export function AudienceTable() {
             <tr key={card.id} className="audience-table-row group transition-colors duration-150 hover:bg-telemetry-border/5">
               <th
                 scope="row"
-                className="relative border-b border-telemetry-border/10 px-3 py-4 align-top text-sm font-semibold text-telemetry-text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                className="relative border-b border-telemetry-border/10 px-3 py-4 text-left align-top text-sm font-semibold text-telemetry-text-primary transition-transform duration-150 group-hover:translate-x-0.5"
               >
                 <span
                   aria-hidden="true"

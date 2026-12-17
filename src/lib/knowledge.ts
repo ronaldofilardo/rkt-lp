@@ -12,6 +12,7 @@ export interface KnowledgeMeta {
   readonly slug: string;
   readonly title: string;
   readonly description: string;
+  readonly publishedAt: Date;
   readonly mtime: Date;
 }
 
@@ -30,7 +31,7 @@ function parseKnowledge(content: string, slug: string): { title: string; descrip
 function readKnowledgeFile(filePath: string, slug: string) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const stat = fs.statSync(filePath);
-  const { body, updatedAt } = parseFrontmatter(raw);
+  const { body, publishedAt, updatedAt } = parseFrontmatter(raw);
   const { title, description } = parseKnowledge(body, slug);
   return {
     body,
@@ -38,6 +39,7 @@ function readKnowledgeFile(filePath: string, slug: string) {
       slug,
       title,
       description,
+      publishedAt: publishedAt ?? stat.mtime,
       mtime: updatedAt ?? stat.mtime,
     } satisfies KnowledgeMeta,
   };
@@ -56,6 +58,7 @@ export function getAllKnowledgeDocs(): readonly KnowledgeMeta[] {
 }
 
 export function getKnowledgeDocBySlug(slug: string): KnowledgeDetail | null {
+  if (!/^[a-z0-9-]+$/i.test(slug)) return null;
   const filePath = path.join(KNOWLEDGE_DIR, `${slug}.md`);
   if (!fs.existsSync(filePath)) return null;
   const { body, meta } = readKnowledgeFile(filePath, slug);

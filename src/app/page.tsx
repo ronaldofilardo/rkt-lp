@@ -6,6 +6,7 @@ import { KeyTakeaways } from '@/components/takeaways/KeyTakeaways';
 import { TelemetryPillars } from '@/components/pillars/TelemetryPillars';
 import { HowItWorks } from '@/components/how-it-works/HowItWorks';
 import { TargetAudience } from '@/components/audience/TargetAudience';
+import { MinorProtectionSection } from '@/components/privacy/MinorProtectionSection';
 import { PricingSection } from '@/components/pricing/PricingSection';
 import { Paixao } from '@/components/emotional/Paixao';
 import { ShareBlock } from '@/components/share/ShareBlock';
@@ -29,6 +30,7 @@ export default function HomePage() {
         <TelemetryPillars />
         <HowItWorks />
         <TargetAudience />
+        <MinorProtectionSection />
         <PricingSection />
         <ShareBlock />
         <FAQ />

@@ -31,7 +31,7 @@ export default function PrivacidadePage() {
           title={doc.title}
           meta={
             <span>
-              BE SMART LTDA · Versão 2.0 · Atualizada em {doc.mtime.toLocaleDateString('pt-BR')}
+              BE SMART LTDA · Versão 2.0 · Atualizada em {doc.updatedLabel}
             </span>
           }
         />

@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] overflow-hidden bg-telemetry-base px-3 py-16 sm:px-4 md:py-24 lg:px-6"
+      className="relative min-h-[90dvh] overflow-hidden bg-telemetry-base px-3 py-16 sm:px-4 md:py-24 lg:px-6"
     >
       <CourtLines />
 
@@ -57,9 +57,27 @@ export function Hero() {
           </MagneticLink>
         </div>
 
-        <p className="font-mono text-xs text-telemetry-volt md:col-start-1 md:row-start-5">
-          🛡️ Cota de 5 partidas sem custos para atletas, treinadores e anotadores · Sem cartão de crédito.
-        </p>
+        <div className="max-w-lg divide-y divide-telemetry-border/10 rounded-xl border border-telemetry-border/15 bg-telemetry-card/60 backdrop-blur-sm md:col-start-1 md:row-start-5">
+          <p className="px-4 py-3 text-sm leading-snug text-telemetry-text-muted">
+            <strong className="font-semibold text-telemetry-text-primary">5 partidas sem custos</strong>{' '}
+            para atletas, treinadores e anotadores · Sem cartão de crédito.
+          </p>
+          <div className="space-y-1.5 px-4 py-3">
+            <span className="inline-block rounded bg-telemetry-volt/10 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-telemetry-volt">
+              ECA Digital · Lei nº 15.211/2025
+            </span>
+            <p className="text-xs leading-relaxed text-telemetry-text-primary/90 sm:text-sm">
+              Partidas privadas por padrão, tutela única e menor exibido como{' '}
+              <span className="font-mono text-telemetry-volt">Atleta #XXXXXX</span>.{' '}
+              <a
+                href="#protecao-menores"
+                className="font-semibold text-telemetry-volt underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-volt"
+              >
+                Como protegemos ↓
+              </a>
+            </p>
+          </div>
+        </div>
 
         {/* Começa na linha da descrição e cresce dentro do fluxo do Hero. */}
         <div className="relative w-full min-w-0 md:col-start-2 md:row-start-3 md:row-span-3 md:w-auto">

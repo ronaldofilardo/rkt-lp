@@ -38,8 +38,8 @@ export function ProgressLine({ stepCount }: Props) {
       style={{ '--progress-max': String(maxPctFactor) } as React.CSSProperties}
     >
       <div
-        className="how-progress-fill h-full bg-telemetry-volt transition-[width] duration-150 ease-out"
-        style={{ width: `${pct}%` }}
+        className="how-progress-fill h-full w-full origin-left bg-telemetry-volt transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${pct / 100})` }}
       />
       <ProgressBall progress={reducedMotion ? 1 : progress} />
     </div>

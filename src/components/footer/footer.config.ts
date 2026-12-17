@@ -5,6 +5,7 @@ export const FOOTER_NAV_LINKS = [
   { label: 'Para Treinadores', href: '/para-treinadores' },
   { label: 'Para Gestores de CT', href: '/para-gestores' },
   { label: 'Como Funciona', href: '/#como-funciona' },
+  { label: 'Proteção de Menores', href: '/#protecao-menores' },
   { label: 'Planos', href: '/planos' },
 ] as const;
 

@@ -27,6 +27,11 @@
 
   --telemetry-glow-volt: 0 0 12px rgba(204, 255, 0, 0.28);
   --telemetry-glow-blue: 0 0 12px rgba(37, 99, 235, 0.30);
+  --telemetry-progress-track-bg: rgba(255, 255, 255, 0.16);
+  --telemetry-progress-track-border: rgba(255, 255, 255, 0.08);
+  --telemetry-progress-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  --telemetry-progress-fill: linear-gradient(90deg, rgb(var(--telemetry-blue)) 0%, rgb(var(--telemetry-blue-light)) 50%, #CCFF00 100%);
+  --telemetry-progress-glow: 0 0 12px rgba(204, 255, 0, 0.75);
 
   /* ── Tokens de movimento (tema-agnósticos) ─────────────────
      Ritmo único da página: easing de bola desacelerando,
@@ -65,6 +70,9 @@
 
     --telemetry-glow-volt: 0 0 12px rgba(101, 163, 13, 0.2);
     --telemetry-glow-blue: 0 0 12px rgba(37, 99, 235, 0.2);
+    --telemetry-progress-track-bg: rgba(15, 23, 42, 0.12);
+    --telemetry-progress-track-border: rgba(15, 23, 42, 0.08);
+    --telemetry-progress-track-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -91,16 +99,29 @@ body[data-theme="light"] {
   --telemetry-court-grass: 45 138 62;
   --telemetry-surface: 248 250 252;
   --telemetry-court-hard: 30 77 123;
+  --telemetry-progress-track-bg: rgba(15, 23, 42, 0.12);
+  --telemetry-progress-track-border: rgba(15, 23, 42, 0.08);
+  --telemetry-progress-track-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background-color: rgb(var(--telemetry-base));
   color: rgb(var(--telemetry-text-primary));
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
   font-variant-numeric: tabular-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -522,9 +543,9 @@ html {
    STEP CIRCLES & PROGRESS — Linha Viva (Fase 3)
 ═══════════════════════════════════════════════════════════ */
 @keyframes step-glow {
-  0%   { box-shadow: 0 0 0 0   rgba(204,255,0,0.7); transform: scale(0.6); opacity: 0; }
-  60%  { box-shadow: 0 0 0 10px rgba(204,255,0,0);  transform: scale(1.1); opacity: 1; }
-  100% { box-shadow: 0 0 0 0   rgba(204,255,0,0);   transform: scale(1);   opacity: 1; }
+  0%   { box-shadow: 0 0 0 0   rgba(var(--telemetry-volt), 0.7); transform: scale(0.6); opacity: 0; }
+  60%  { box-shadow: 0 0 0 10px rgba(var(--telemetry-volt), 0);  transform: scale(1.1); opacity: 1; }
+  100% { box-shadow: 0 0 0 0   rgba(var(--telemetry-volt), 0);   transform: scale(1);   opacity: 1; }
 }
 
 @keyframes step-count-pop {
@@ -552,10 +573,10 @@ html {
   /* Linha de progresso orientada a scroll CSS nativo */
   @keyframes line-scroll-fill {
     from {
-      width: 0%;
+      transform: scaleX(0);
     }
     to {
-      width: calc(100% * var(--progress-max, 1));
+      transform: scaleX(var(--progress-max, 1));
     }
   }
 
@@ -573,6 +594,7 @@ html {
   }
 
   .how-progress-line .how-progress-fill {
+    transform-origin: left;
     animation: line-scroll-fill linear forwards;
     animation-timeline: view();
     animation-range: entry 20% cover 60%;
@@ -615,7 +637,8 @@ html {
     transform: none !important;
   }
   .how-progress-line .how-progress-fill {
-    width: calc(100% * var(--progress-max, 1)) !important;
+    transform-origin: left;
+    transform: scaleX(var(--progress-max, 1)) !important;
   }
 }
 
@@ -636,6 +659,11 @@ html {
 
 .marquee-track {
   animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -664,9 +692,9 @@ html {
 }
 
 @keyframes btn-pulse-ring {
-  0%   { box-shadow: 0 0 0 0   rgba(37,99,235,0.55); }
-  70%  { box-shadow: 0 0 0 12px rgba(37,99,235,0); }
-  100% { box-shadow: 0 0 0 0   rgba(37,99,235,0); }
+  0%   { box-shadow: 0 0 0 0   rgba(var(--telemetry-blue), 0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(var(--telemetry-blue), 0); }
+  100% { box-shadow: 0 0 0 0   rgba(var(--telemetry-blue), 0); }
 }
 
 @keyframes btn-volt-shimmer {
@@ -676,18 +704,6 @@ html {
   50% {
     filter: drop-shadow(0 0 10px rgba(var(--telemetry-volt), 0.7));
   }
-}
-
-.final-cta-bg {
-  background: linear-gradient(
-    135deg,
-    rgb(var(--telemetry-surface)) 0%,
-    rgb(var(--telemetry-active))  40%,
-    rgba(var(--telemetry-blue),  0.18) 70%,
-    rgba(var(--telemetry-volt),  0.07) 100%
-  );
-  background-size: 300% 300%;
-  animation: cta-gradient 9s ease infinite;
 }
 
 @supports (animation-timeline: view()) {
@@ -755,17 +771,9 @@ html {
   height: 3.5px;
   z-index: 100;
   pointer-events: none;
-  background: rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-:root:not(.dark):not([data-theme="dark"]) .scroll-progress-track,
-html[data-theme="light"] .scroll-progress-track,
-body[data-theme="light"] .scroll-progress-track {
-  background: rgba(15, 23, 42, 0.12);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15);
+  background: var(--telemetry-progress-track-bg);
+  border-bottom: 1px solid var(--telemetry-progress-track-border);
+  box-shadow: var(--telemetry-progress-track-shadow);
 }
 
 .scroll-progress-fill {
@@ -773,8 +781,8 @@ body[data-theme="light"] .scroll-progress-track {
   width: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #2563EB 0%, #3B82F6 30%, #00F0FF 70%, #CCFF00 100%);
-  box-shadow: 0 0 12px rgba(204, 255, 0, 0.9), 0 0 4px rgba(0, 240, 255, 0.8);
+  background: var(--telemetry-progress-fill);
+  box-shadow: var(--telemetry-progress-glow);
 }
 
 @keyframes grow-x {

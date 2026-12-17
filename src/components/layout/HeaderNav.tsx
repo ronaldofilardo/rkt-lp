@@ -37,7 +37,7 @@ export function HeaderNav({ links }: { links: readonly NavItem[] }) {
             data-id={id}
             href={link.href}
             aria-current={isActive ? 'location' : undefined}
-            className={`nav-link relative shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue ${
+            className={`nav-link relative shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue ${
               isActive
                 ? 'nav-active bg-telemetry-active text-telemetry-text-primary shadow-[0_0_8px_rgba(204,255,0,0.15)]'
                 : 'text-telemetry-text-muted hover:text-telemetry-text-primary hover:bg-telemetry-border/5'

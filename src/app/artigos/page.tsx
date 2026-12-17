@@ -32,7 +32,7 @@ export default function ArtigosIndexPage() {
             <Link
               key={art.slug}
               href={`/artigos/${art.slug}`}
-              className="group flex flex-col justify-between rounded-xl border border-telemetry-border/10 bg-telemetry-card/50 p-6 transition-all hover:border-telemetry-volt/40 hover:bg-telemetry-card"
+              className="group flex flex-col justify-between rounded-xl border border-telemetry-border/10 bg-telemetry-card/50 p-6 transition-colors hover:border-telemetry-volt/40 hover:bg-telemetry-card"
             >
               <div className="space-y-2">
                 <span className="font-mono text-xs text-telemetry-volt">

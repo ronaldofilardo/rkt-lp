@@ -33,6 +33,7 @@ export function useReportModalDialog(onClose: () => void) {
   );
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     document.addEventListener('keydown', handleKeyDown);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -40,6 +41,7 @@ export function useReportModalDialog(onClose: () => void) {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
     };
   }, [handleKeyDown]);
 

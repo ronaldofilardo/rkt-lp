@@ -32,7 +32,7 @@ export default function ConhecimentoIndexPage() {
             <Link
               key={doc.slug}
               href={`/conhecimento/${doc.slug}`}
-              className="group flex flex-col justify-between rounded-xl border border-telemetry-border/10 bg-telemetry-card/50 p-6 transition-all hover:border-telemetry-volt/40 hover:bg-telemetry-card sm:flex-row sm:items-center"
+              className="group flex flex-col justify-between rounded-xl border border-telemetry-border/10 bg-telemetry-card/50 p-6 transition-colors hover:border-telemetry-volt/40 hover:bg-telemetry-card sm:flex-row sm:items-center"
             >
               <div className="space-y-1">
                 <h2 className="text-lg font-bold text-telemetry-text-primary group-hover:text-telemetry-volt">

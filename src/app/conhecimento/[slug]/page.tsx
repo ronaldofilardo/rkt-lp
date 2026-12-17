@@ -28,6 +28,7 @@ export async function generateMetadata({
       ogType: 'article',
     },
     {
+      publishedTime: doc.publishedAt.toISOString(),
       modifiedTime: doc.mtime.toISOString(),
     },
   );

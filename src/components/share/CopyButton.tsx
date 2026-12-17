@@ -31,7 +31,7 @@ export function CopyButton({ onStatusChange }: Props) {
     <button
       type="button"
       onClick={handleCopy}
-      className="relative rounded-full bg-telemetry-blue px-5 py-2.5 text-sm font-semibold text-white transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-telemetry-blue-light active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
+      className="relative rounded-full bg-telemetry-blue px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-telemetry-blue-light active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
       aria-label={copied ? 'Link copiado' : 'Copiar link do RKT'}
     >
       <span className="flex items-center justify-center transition-opacity duration-200 ease-out">

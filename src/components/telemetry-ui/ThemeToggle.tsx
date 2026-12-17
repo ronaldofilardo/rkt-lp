@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   THEME_STORAGE_KEY,
   isTheme,
@@ -22,11 +22,20 @@ function readStored(): unknown {
 }
 
 export function ThemeToggle() {
+  const [isDark, setIsDark] = useState(true);
+
   // Sem preferência salva, acompanha mudanças de tema do dispositivo.
   useEffect(() => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    setIsDark(isTheme(attr) ? attr === 'dark' : true);
+
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const onChange = () => {
-      if (!isTheme(readStored())) applyTheme(resolveTheme(null, media.matches));
+      if (!isTheme(readStored())) {
+        const resolved = resolveTheme(null, media.matches);
+        applyTheme(resolved);
+        setIsDark(resolved === 'dark');
+      }
     };
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
@@ -37,6 +46,7 @@ export function ThemeToggle() {
     const base: Theme = isTheme(current) ? current : 'dark';
     const next = oppositeTheme(base);
     applyTheme(next);
+    setIsDark(next === 'dark');
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
@@ -48,7 +58,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Alternar entre tema claro e escuro"
+      aria-pressed={isDark}
+      aria-label={isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro'}
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-telemetry-border/10 text-telemetry-text-muted transition-colors hover:text-telemetry-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue"
     >
       <svg

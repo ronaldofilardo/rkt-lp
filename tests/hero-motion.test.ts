@@ -72,7 +72,7 @@ test('Hero alinha o replay ao título para que a altura cresça para baixo', () 
 
   assert.ok(hero.includes('md:col-start-1 md:row-start-3'));
   assert.ok(hero.includes('md:col-start-2 md:row-start-3 md:row-span-3'));
-  assert.ok(hero.includes('min-h-[90vh] overflow-hidden'));
+  assert.ok(hero.includes('min-h-[90dvh] overflow-hidden'));
   assert.ok(!hero.includes('absolute'));
   assert.ok(page.indexOf('<Hero />') < page.indexOf('<KeyTakeaways />'));
 });
@@ -86,7 +86,7 @@ test('MatchReplay destaca o confronto e alinha botão ao status da partida', () 
     header.indexOf('<div className="flex items-center justify-between gap-3">'),
   );
 
-  assert.ok(statusRow.includes('Ao vivo'));
+  assert.ok(statusRow.includes('Simulação'));
   assert.ok(statusRow.includes('onClick={onReportClick}'));
   assert.ok(header.includes('text-center'));
   assert.ok(header.includes('font-mono text-base font-semibold'));

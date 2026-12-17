@@ -29,7 +29,7 @@ export function MomentumDots({ totalPoints, p1Points, p1Initials, p2Initials, lo
           return (
             <div
               key={i}
-              className={`momentum-dot h-2 flex-1 rounded-full transition-all duration-300 ${isP1 ? 'bg-telemetry-volt' : 'bg-telemetry-border/20'}`}
+              className={`momentum-dot h-2 flex-1 rounded-full transition-[opacity,transform] duration-300 ${isP1 ? 'bg-telemetry-volt' : 'bg-telemetry-border/20'}`}
               style={{
                 opacity: inView ? 1 : 0.2,
                 transform: inView ? 'scale(1)' : 'scale(0.6)',

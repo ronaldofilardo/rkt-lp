@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Archivo, Barlow, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG, TITLE_SUFFIX, getCanonicalUrl } from '@/config/site.config';
 import {
@@ -20,10 +21,14 @@ import {
 
 export const viewport: Viewport = ROOT_VIEWPORT;
 
+const archivo = Archivo({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-display', display: 'swap' });
+const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body', display: 'swap' });
+const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-mono', display: 'swap' });
+
 export const metadata: Metadata = {
   metadataBase: new URL(getCanonicalUrl()),
   title: {
-    default: 'RKT | Estatísticas de Partida e Inteligência Tática no Tênis',
+    default: SITE_CONFIG.seoTitle,
     template: `%s${TITLE_SUFFIX}`,
   },
   applicationName: 'RKT',
@@ -56,7 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`scroll-smooth ${archivo.variable} ${barlow.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
@@ -68,7 +77,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-telemetry-base text-telemetry-text-primary antialiased selection:bg-telemetry-volt selection:text-black">
+      <body className="min-h-dvh bg-telemetry-base text-telemetry-text-primary antialiased selection:bg-telemetry-volt selection:text-black">
         <ScrollProgressBar />
         {children}
       </body>

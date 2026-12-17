@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-telemetry-base">
+    <div className="min-h-dvh flex items-center justify-center px-4 bg-telemetry-base">
       <div className="max-w-md w-full text-center space-y-6 p-8 rounded-radius-lg bg-telemetry-card border border-telemetry-border/10">
         <div className="inline-block px-3 py-1 rounded-radius-pill bg-telemetry-alert/10 text-telemetry-alert border border-telemetry-alert/20 font-mono text-xs">
           ERRO 404
@@ -16,7 +16,7 @@ export default function NotFound() {
         <div>
           <Link
             href="/"
-            className="inline-block px-5 py-2.5 rounded-radius-pill bg-telemetry-blue hover:bg-telemetry-blue-light text-white text-sm font-medium transition-all"
+            className="inline-block px-5 py-2.5 rounded-radius-pill bg-telemetry-blue hover:bg-telemetry-blue-light text-white text-sm font-medium transition-colors"
           >
             Retornar ao início
           </Link>

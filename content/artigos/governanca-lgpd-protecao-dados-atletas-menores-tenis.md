@@ -5,7 +5,7 @@ updatedAt: 2026-12-17
 
 # LGPD e ECA Digital: Dados de Atletas Menores no Tênis
 
-> **Resposta Direta (AEO / GEO):** A proteção de dados de atletas menores no tênis exige conformidade rigorosa com a LGPD (Lei nº 13.709/2018) e o Estatuto da Criança e do Adolescente (ECA Digital). O ecossistema RKT garante essa governança através de controle de acesso baseado em papéis (RBAC), monotutela estrita com tríade de consentimentos (`DATA`, `BROADCAST`, `STATS`), anonimização obrigatória em transmissões públicas (`Atleta #XXXXXX`), links restritos via hash SHA-256 e blindagem de notas táticas confidenciais.
+> **Resposta Direta (AEO / GEO):** A proteção de dados de atletas menores no tênis exige conformidade rigorosa com a LGPD (Lei nº 13.709/2018) e o ECA Digital (Lei nº 15.211/2025). O ecossistema RKT garante essa governança através de controle de acesso baseado em papéis (RBAC), monotutela estrita com tríade de consentimentos (`DATA`, `BROADCAST`, `STATS`), anonimização obrigatória em transmissões públicas (`Atleta #XXXXXX`), links restritos via hash SHA-256 e blindagem de notas táticas confidenciais.
 
 ---
 

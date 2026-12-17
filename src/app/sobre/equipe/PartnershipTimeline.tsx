@@ -11,7 +11,7 @@ export function PartnershipTimeline() {
         </p>
       </div>
 
-      <div className="relative mt-6 space-y-6 border-l-2 border-telemetry-border/20 pl-6 sm:pl-8">
+      <div className="relative mt-6 space-y-6 border-l border-telemetry-border/20 pl-6 sm:pl-8">
         <div className="relative">
           <span className="absolute -left-[31px] sm:-left-[39px] top-1 h-3.5 w-3.5 rounded-full border-2 border-telemetry-card bg-telemetry-volt" />
           <div className="flex flex-wrap items-baseline gap-2">

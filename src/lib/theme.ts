@@ -16,4 +16,4 @@ export function oppositeTheme(theme: Theme): Theme {
 }
 
 /** Executado no <head> antes da hidratação para evitar flash de tema. */
-export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('${THEME_STORAGE_KEY}');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){var s=null;try{s=localStorage.getItem('${THEME_STORAGE_KEY}');}catch(e){}var m=false;try{m=window.matchMedia('(prefers-color-scheme: light)').matches;}catch(e){}var t=(s==='light'||s==='dark')?s:(m?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();`;

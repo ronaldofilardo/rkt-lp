@@ -20,10 +20,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-telemetry-border/10 transition-all duration-200 ease-out ${
+      className={`sticky top-0 z-50 border-b border-telemetry-border/10 py-1.5 transition-[background-color,box-shadow] duration-200 ease-out ${
         scrolled
-          ? 'bg-telemetry-base/95 backdrop-blur-lg shadow-sm py-0.5'
-          : 'bg-telemetry-base/80 backdrop-blur-md py-1.5'
+          ? 'bg-telemetry-base/95 backdrop-blur-lg shadow-sm'
+          : 'bg-telemetry-base/80 backdrop-blur-md'
       }`}
     >
       <a
