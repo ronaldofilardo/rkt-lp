@@ -81,7 +81,7 @@ Mapeia a oscilação emocional e as viradas durante o confronto:
 
 #### Camada 8 — Telemetria para Transmissão ao Vivo (*Broadcast & Spectator Feed*)
 * **Projeção em Tempo Real:** Feed otimizado e leve consumido por placares públicos de transmissão ou acompanhamento remoto de torcedores.
-* **Governança LGPD e ECA Digital:** Anonimização automática do nome de atletas menores de 18 anos sem autorização explícita (exibindo apenas as iniciais "A. S.") e ocultação estrita de notas táticas ou áudios confidenciais gravados pelo treinador.
+* **Governança LGPD e ECA Digital:** Anonimização obrigatória do nome de atletas menores de 18 anos em links compartilhados ou feeds públicos (exibindo o pseudônimo `Atleta #XXXXXX`), exigindo consentimento `BROADCAST` do responsável legal e mantendo notas táticas ou áudios confidenciais bloqueados.
 
 #### Leituras Relacionadas
 * [Guia de estatísticas de tênis no RKT](/guia/estatisticas-de-tenis)

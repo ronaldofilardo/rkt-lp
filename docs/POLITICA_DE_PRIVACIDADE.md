@@ -9,8 +9,8 @@ Versão 2.0 · Vigência a partir de [Data de Publicação] · Atualizada em 17/
 - Não coletamos biometria, imagens, vídeos, geolocalização contínua nem dados de saúde.
 - Centros de Treinamento (CTs) são os Controladores dos dados dos atletas vinculados que cadastram institucionalmente. O RKT atua como Operador para a gestão do CT e como Controlador para as contas de usuário, segurança da plataforma e geração de estatísticas agregadas e anonimizadas.
 - Treinadores particulares e autônomos não realizam cadastro de atletas menores de 18 anos.
-- Atletas menores de idade operam sob **monotutela estrita**: o acesso regular depende da validação prévia de 1 (um) único responsável legal, com consentimentos específicos para operação esportiva (`DATA`), transmissão pública com **anonimização obrigatória** (`BROADCAST`) e estatísticas analíticas (`STATS`).
-- Em qualquer link público ou acompanhamento por espectadores, o nome de atletas menores é **obrigatoriamente randomizado** (ex.: *"Atleta #8F2A"*), impedindo rastreamento ou cruzamento com cadastros federativos.
+- Atletas menores de idade operam sob **monotutela estrita**: o acesso regular depende da validação ou cadastro direto por 1 (um) único responsável legal, que também pode indicar a equipe técnica (CT ou treinador via convite) e gerencia a tríade de consentimentos para operação esportiva (`DATA` obrigatório), transmissão pública com **anonimização obrigatória** (`BROADCAST` opcional) e estatísticas analíticas (`STATS` opcional).
+- Em qualquer link público ou acompanhamento por espectadores, o nome de atletas menores é **obrigatoriamente randomizado** (ex.: *"Atleta #XXXXXX"*), impedindo rastreamento ou cruzamento com cadastros federativos.
 - Para exercer seus direitos de titular ou solicitar exclusão pontual de dados, fale com nosso Encarregado pelo e-mail: suporte@omni-sistemas.com.
 
 ---
@@ -69,7 +69,7 @@ Versão 2.0 · Vigência a partir de [Data de Publicação] · Atualizada em 17/
 | **Criar e administrar contas, autenticar usuários e viabilizar o uso do app** | Execução de contrato (art. 7º, V) | Senhas em hash irreversível, autenticação segura e sessões invalidadas remotamente |
 | **Registrar, computar pontos e armazenar o histórico desportivo no CT** | Execução de contrato (art. 7º, V) ou Legítimo interesse (art. 7º, IX) | Isolamento rigoroso multi-tenant entre CTs; controle de perfis de acesso |
 | **Tratamento de dados de atletas menores de 18 anos no CT (`DATA`)** | Consentimento específico do responsável (art. 14, § 1º) e Melhor interesse do menor (art. 14, caput) | Validação via wizard de tutela; bloqueio de operação desportiva sem autorização prévia ativa |
-| **Transmissão e compartilhamento de partidas para espectadores (`BROADCAST`)** | Legítimo interesse com direito de oposição para adultos (art. 7º, IX); Consentimento específico do responsável para menores (art. 14, § 1º) | **Anonimização obrigatória para menores (`Atleta #XXXX`)** para qualquer visualizador externo, link público ou espectador |
+| **Transmissão e compartilhamento de partidas para espectadores (`BROADCAST`)** | Legítimo interesse com direito de oposição para adultos (art. 7º, IX); Consentimento específico do responsável para menores (art. 14, § 1º) | **Anonimização obrigatória para menores (`Atleta #XXXXXX`)** para qualquer visualizador externo, link público ou espectador |
 | **Pool estatístico e aprimoramento da plataforma (`STATS`)** | Legítimo interesse sobre dados anonimizados (art. 12); Consentimento do responsável para inclusão de dados de menores | Amostra mínima de segurança ($N \ge 10$ partidas/atletas); impossibilidade de reidentificação individual |
 | **Segurança cibernética, prevenção a fraudes e auditoria de ações** | Legítimo interesse (art. 7º, IX) e Cumprimento de obrigação legal (art. 7º, II) | Logs imutáveis em auditoria; limitação de taxa de requisições contra força bruta |
 | **Guarda obrigatória de registros de conexão e acesso a aplicações** | Cumprimento de obrigação legal (art. 7º, II; Marco Civil da Internet, art. 15) | Retenção segura de registros de IP, data e hora pelo prazo mínimo de 6 meses |
@@ -86,7 +86,7 @@ Versão 2.0 · Vigência a partir de [Data de Publicação] · Atualizada em 17/
 4.1. **Círculo Restrito do CT e Usuários Autorizados:** Os dados de partidas e treinos são acessíveis exclusivamente aos gestores e treinadores com vínculo ativo com o atleta no CT, além dos próprios atletas em quadra.
 
 4.2. **Espectadores e Links Públicos de Partida:** Usuários que acompanham partidas ao vivo via link ou QR code visualizam apenas placar, games e telemetria da partida.
-- **Proteção Absoluta de Menores:** O nome civil de qualquer atleta menor de idade é **obrigatoriamente substituído por um pseudônimo aleatório e estável por partida (ex.: "Atleta #8F2A")**.
+- **Proteção Absoluta de Menores:** O nome civil de qualquer atleta menor de idade é **obrigatoriamente substituído por um pseudônimo aleatório e estável por partida (ex.: "Atleta #XXXXXX")**.
 - CPF, e-mail, telefones e notas de áudio **nunca** são transmitidos ou disponibilizados para espectadores ou links compartilhados.
 
 4.3. **Acesso do Suporte Operacional:** O acesso da equipe técnica do RKT a dados sob custódia de CTs é de exceção, submetido a aprovação prévia, justificado formalmente e registrado em log de auditoria imutável (`SupportAccessRequest`).
@@ -155,16 +155,16 @@ Versão 2.0 · Vigência a partir de [Data de Publicação] · Atualizada em 17/
 
 8.1. **Princípio do Melhor Interesse:** Todo o tratamento de dados de menores de 18 anos no RKT subordina-se à proteção integral e ao melhor interesse da criança e do adolescente (Art. 14 da LGPD e ECA Digital — Lei nº 15.211/2025).
 
-8.2. **Regra de Monotutela Estrita:**  
+8.2. **Regra de Monotutela Estrita e Indicação Técnica:**  
 - Cada atleta menor possui **exatamente 1 (um) único responsável legal ativo** na plataforma, eliminando conflitos de autorização concorrentes.
-- O cadastro provisório de um menor por CT gera um convite seguro (`GuardianInvite`) com validade de 72 horas para que o responsável formalize o vínculo.
+- O responsável legal pode cadastrar diretamente o atleta menor e **indicar sua equipe técnica (CT ou treinador vinculado via convite)**, ou validar um cadastro provisório criado pelo CT mediante convite seguro (`GuardianInvite`) com validade de 72 horas.
 
 8.3. **Tríade de Autorizações do Responsável:**
 - **Autorização 1 — Gestão Desportiva (`DATA` — Obrigatória):** Necessária para a criação do perfil do atleta, alocação em turmas e anotação técnica de jogos no CT.
-- **Autorização 2 — Transmissão e Compartilhamento (`BROADCAST` — Opcional):** Permite o acompanhamento externo da partida, **com a garantia pétrea de anonimização do nome civil para qualquer terceiro (`Atleta #XXXX`)**.
+- **Autorização 2 — Transmissão e Compartilhamento (`BROADCAST` — Opcional):** Permite o acompanhamento externo da partida, **com a garantia pétrea de anonimização do nome civil para qualquer terceiro (`Atleta #XXXXXX`)**.
 - **Autorização 3 — Estatísticas Agregadas (`STATS` — Opcional):** Autoriza o cômputo dos dados em médias analíticas regionais com corte mínimo de segurança ($N \ge 10$), sem exposição individual.
 
-8.4. **Bloqueio por Design para Treinadores Autônomos:** Treinadores particulares sem personalidade jurídica institucional de CT não possuem prerrogativa para assumir tutela cadastral de menores. Atletas menores treinam de forma particular mediante autocadastro familiar prévio com gate parental ativo.
+8.4. **Bloqueio por Design para Treinadores Autônomos:** Treinadores particulares sem personalidade jurídica institucional de CT não possuem prerrogativa para assumir tutela cadastral de menores. Atletas menores treinam com treinador particular mediante cadastro prévio realizado pelo responsável legal (com gate parental ativo e indicação via convite).
 
 8.5. **Regra Desportiva de Continuidade da Partida:** Em caso de revogação de consentimento durante o andamento de um jogo, os pontos da partida em disputa continuam sendo registrados até a finalização do match para preservar o resultado do adversário, aplicando-se de pronto o mascaramento visual do menor e bloqueando novas partidas futuras.
 

@@ -21,7 +21,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'privacidade-menores',
     question: 'Como o RKT protege dados de atletas menores de idade?',
     answer:
-      'Atletas menores só podem ser cadastrados com consentimento explícito do responsável legal. As partidas de menores são privadas por padrão; o clube ou treinador controla qualquer eventual publicação. O sistema segue a LGPD e as diretrizes do ECA Digital.',
+      'Menores operam sob monotutela estrita: 1 único responsável legal cadastra ou valida o menor, indica a equipe técnica (CT ou treinador via convite) e gerencia a tríade de consentimentos (DATA obrigatório; BROADCAST e STATS opcionais). Em links compartilhados ou partidas públicas, o menor aparece com pseudônimo anonimizado (Atleta #XXXXXX), em conformidade com a LGPD e o ECA Digital.',
   },
   {
     id: 'modelo-acesso',

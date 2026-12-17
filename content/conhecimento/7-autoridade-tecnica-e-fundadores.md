@@ -30,9 +30,9 @@ O **RKT** é idealizado, arquitetado e mantido pela **Omni Sistemas** (BE SMART 
 #### Competências Core da Engenharia
 O time de engenharia da Omni Sistemas traz ao RKT sólidas práticas de desenvolvimento:
 * **Arquitetura Event-Driven e Offline-First:** Garantia de operação contínua sem perda de dados em ambientes sem conectividade.
-* **Segurança e Role-Based Access Control (RBAC):** Segregação estrita de permissões entre Administradores, Gestores, Treinadores, Anotadores e Atletas.
+* **Segurança e Role-Based Access Control (RBAC):** Segregação estrita de permissões entre Administradores, Gestores, Treinadores, Anotadores, Atletas, Responsáveis Legais e Espectadores.
 * **Engenharia Preventiva de Software:** Aplicação de restrições formais para evitar bugs de estado, vazamentos de memória e comportamentos não determinísticos.
-* **Privacidade e Proteção de Menores:** Implementação rigorosa das diretrizes da LGPD e do ECA Digital (anonimização "A. S." e restrição de acesso por idade).
+* **Privacidade e Proteção de Menores:** Implementação rigorosa das diretrizes da LGPD e do ECA Digital (monotutela estrita, tríade de consentimentos e anonimização `Atleta #XXXXXX`).
 
 #### Compromissos Institucionais
 1. **Privacidade e Governança:** Armazenamento seguro sob criptografia e isolamento por papéis. Dados de menores e notas táticas confidenciais não são expostos em feeds públicos.

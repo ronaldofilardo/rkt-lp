@@ -28,11 +28,12 @@ O controle de acesso no RKT é estruturado no modelo RBAC (Role-Based Access Con
 | Perfil | Sigla | Uso Principal no RKT |
 | :--- | :--- | :--- |
 | **Administrador** | `ADMIN` | Gestão global da plataforma, auditoria, validação de clubes e parâmetros do sistema. |
-| **Gestor de Clube** | `GESTOR` | Administração do clube/CT, aprovação de treinadores, atletas e relatórios gerenciais. |
-| **Treinador** | `TREINADOR` | Anotação tática dos atletas vinculados ao seu CT, acompanhamento de evolução e diagnósticos. |
-| **Anotador** | `ANNOTATOR` | Registro de placar ao vivo em tempo real na quadra e gestão de partidas suspensas. |
-| **Atleta** | `ATLETA` | Consulta do histórico pessoal de partidas, estatísticas táticas e evolução técnica. |
-| **Acompanhante / Espectador** | `VIEWER` | Visualização pública ou restrita via token/hash SHA-256 com proteção LGPD para menores. |
+| **Anotador** | `ANNOTATOR` | Cria e gerencia partidas, anota pontos em tempo real, edita placar, grava notas de áudio e gera relatórios analíticos (motor de operação em quadra). |
+| **Treinador** | `TREINADOR` | Acompanha atletas vinculados, anota partidas, visualiza relatórios e estatísticas dos atletas que treina (clube ou avulso, respeitando regras de menores). |
+| **Gestor (Clube/Academia)** | `GESTOR` | Cadastra treinadores e atletas, gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos CT-atleta-treinador. |
+| **Atleta** | `ATLETA` | Cria próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e estatísticas pessoais de evolução. |
+| **Responsável Legal** | `RESPONSAVEL` | Cadastra menores (monotutela estrita), indica equipe técnica (CT/treinador via convite) e gerencia consentimentos (`DATA`, `BROADCAST`, `STATS`). |
+| **Espectador** | `VIEWER` | Acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas; vê pseudônimos (`Atleta #XXXXXX`) para menores. |
 | **Suporte** | `SUPPORT` | Operação institucional, gestão de contas avulsas e controle de cadastros externos. |
 
 #### Principais Benefícios Estratégicos
@@ -41,7 +42,7 @@ O controle de acesso no RKT é estruturado no modelo RBAC (Role-Based Access Con
 3. **Cadastro Seguro de Atletas Externos:** O cadastro de adversários de "Outro clube" não gera vínculo indevido com o centro de treinamento do treinador. Atletas do próprio clube herdam automaticamente estado, cidade e clube.
 4. **Placar ao Vivo em Simples e Duplas:** Suporte pleno a alternância de saques, controle de lados da quadra, vantagem, tiebreaks e suspensão/retomada de partidas.
 5. **Telemetria Esportiva de 8 Camadas:** Da pontuação básica à biomecânica do golpe, efeito (*topspin*, *slice*, *flat*), direcionamento e extensão de ralis.
-6. **Proteção LGPD e ECA Digital:** Anonimização automática de nomes de atletas menores de 18 anos em transmissões/feeds públicos ("A. S.") e ocultação de notas táticas confidenciais do treinador.
+6. **Proteção LGPD e ECA Digital:** Monotutela estrita com tríade de consentimentos do responsável legal, anonimização obrigatória de menores em transmissões/feeds públicos (`Atleta #XXXXXX`) e ocultação de notas táticas confidenciais do treinador.
 
 #### Principais Funcionalidades do Ecossistema
 * **Nova Partida:** Configuração de modalidade (simples/duplas), seleção de formato oficial, atribuição de jogadores por slot e criação instantânea de atletas.

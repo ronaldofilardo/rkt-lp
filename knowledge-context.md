@@ -13,7 +13,7 @@ Ele agrega os módulos atômicos localizados em `content/conhecimento/` e serve 
 | `3-telemetria-e-analytics-de-partida.md` | Telemetria de placar, saque, devolução, pontos sob pressão, matriz tática de golpes, momentum, ritmo e transmissão ao vivo |
 | `4-matriz-tatica-de-golpes-e-ralis.md` | Catálogo de golpes, estatísticas de rali e indicadores táticos por atleta |
 | `5-arquitetura-pwa-e-registro-offline.md` | Arquitetura PWA, funcionamento offline, sincronização e registro de dados |
-| `6-governanca-de-perfis-e-clubes.md` | Perfis de usuário, papéis (ADMIN, GESTOR, TREINADOR, ANNOTATOR, ATLETA), CTs e clubes |
+| `6-governanca-de-perfis-e-clubes.md` | Perfis de usuário (Anotador, Treinador, Gestor, Atleta, Responsável Legal, Espectador e Admin), governança de CTs, monotutela e LGPD/ECA |
 | `7-autoridade-tecnica-e-fundadores.md` | Stack tecnológica, autoridade do projeto, fundadores e contato |
 
 ## Como Usar Este Documento

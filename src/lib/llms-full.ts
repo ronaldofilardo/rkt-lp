@@ -6,6 +6,7 @@ import { KEY_TAKEAWAYS } from '@/data/key-takeaways.data';
 import { PILLARS } from '@/data/pillars.data';
 import { HOW_IT_WORKS_STEPS } from '@/data/how-it-works.data';
 import { AUDIENCE_CARDS } from '@/data/audience.data';
+import { AUDIENCE_SUPPORT_ROLES } from '@/data/audience-roles.data';
 import { ABOUT_LEAD, ABOUT_QA } from '@/data/content/about.data';
 import { RONALDO_LEAD, RONALDO_PAGE, RONALDO_QA } from '@/data/content/ronaldo.data';
 import { EDUARDO_LEAD, EDUARDO_QA } from '@/data/content/eduardo.data';
@@ -29,7 +30,10 @@ export function buildLlmsFull(): string {
     `## Resumo\n${KEY_TAKEAWAYS.map((t) => `- ${t}`).join('\n')}`,
     `## Pilares\n${PILLARS.map((p) => `### ${p.title} — ${p.subtitle}\n${p.description}`).join('\n\n')}`,
     `## Como funciona\n${HOW_IT_WORKS_STEPS.map((s) => `${s.number}. **${s.title}**: ${s.description}`).join('\n')}`,
-    `## Para quem\n${AUDIENCE_CARDS.map((a) => `### ${a.title}\nPergunta: ${a.question}\n${a.answer}`).join('\n\n')}`,
+    `## Para quem\n${[
+      ...AUDIENCE_CARDS.map((a) => `### ${a.title}\nPergunta: ${a.question}\n${a.answer}`),
+      ...AUDIENCE_SUPPORT_ROLES.map((r) => `### ${r.title} (${r.badge})\n${r.description}`),
+    ].join('\n\n')}`,
     `## Planos e preços\nDegustação inicial de 5 partidas sem custos e sem cartão de crédito.\n${formatPlansSummaryForLlms()}`,
     `## Perguntas frequentes\n${qa(FAQ_ITEMS)}`,
     `## Sobre\n${ABOUT_LEAD}\n\n${qa(ABOUT_QA)}`,

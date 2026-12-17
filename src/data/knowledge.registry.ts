@@ -62,9 +62,10 @@ export const KNOWLEDGE_MODULES: readonly KnowledgeModule[] = [
     id: 'perfis-e-clubes',
     file: '6-governanca-de-perfis-e-clubes.md',
     title: 'Governança de perfis e clubes',
-    summary: 'Responsabilidades de atleta, treinador, gestor de CT e espectador; vínculos com o CT.',
+    summary:
+      'Papéis do RKT (Anotador, Treinador, Gestor, Atleta, Responsável Legal e Espectador), vínculos com CT e proteção de menores (monotutela e tríade de consentimentos).',
     status: 'publicado',
-    openQuestions: ['Decidir se perfis operacionais (anotador, suporte, admin) entram no texto público.'],
+    openQuestions: [],
   },
   {
     id: 'autoridade-e-fundadores',

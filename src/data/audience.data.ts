@@ -19,7 +19,7 @@ export const AUDIENCE_CARDS: readonly AudienceCard[] = [
     title: 'Atletas',
     question: 'Por que meu 1º saque oscila no 3º set?',
     answer:
-      'Deixa de depender da memória pós-jogo e enxerga onde os pontos foram ganhos e perdidos: saque set a set, aproveitamento e break points.',
+      'Cria as próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e evolução — enxergando saque set a set, devolução e break points.',
     ctaLabel: 'Criar conta como atleta',
   },
   {
@@ -29,7 +29,7 @@ export const AUDIENCE_CARDS: readonly AudienceCard[] = [
     title: 'Treinadores',
     question: 'Onde meu atleta cedeu os pontos decisivos?',
     answer:
-      'Recebe relatórios precisos do desempenho dos alunos em torneios, com matriz de golpes, pontos de pressão e sequências.',
+      'Acompanha atletas vinculados (em clube ou atendimento avulso), anota partidas e analisa relatórios com matriz de golpes, pontos de pressão e sequências.',
     ctaLabel: 'Criar conta como treinador',
   },
   {
@@ -39,7 +39,7 @@ export const AUDIENCE_CARDS: readonly AudienceCard[] = [
     title: 'Academias e Clubes',
     question: 'Como organizar atletas, treinadores e partidas do clube?',
     answer:
-      'Organiza atletas, treinadores e partidas em um painel centralizado. O clube controla quem acessa e compartilha partidas com familiares — tudo em segundos.',
+      'Cadastra treinadores e atletas, gerencia acessos e logins, visualiza e anota partidas do clube e administra os vínculos entre CT, atleta e treinador.',
     ctaLabel: 'Solicitar cadastro do clube',
   },
   {
@@ -48,7 +48,7 @@ export const AUDIENCE_CARDS: readonly AudienceCard[] = [
     title: 'Familiares e amigos',
     question: 'Como familiares e amigos acompanham a evolução do tenista?',
     answer:
-      'Apoia o desenvolvimento esportivo com dados claros e incentivo positivo, acompanhando partidas públicas autorizadas pelo clube.',
+      'Acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas autorizadas pelo clube e pelo responsável, com pseudônimo anonimizado (Atleta #XXXXXX) para menores.',
     ctaLabel: 'Criar conta para acompanhar',
   },
 ] as const;

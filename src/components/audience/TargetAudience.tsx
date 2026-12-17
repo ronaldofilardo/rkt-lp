@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { AUDIENCE_ANSWER } from '@/data/section-answers.data';
 import { AudienceTabs } from './AudienceTabs';
 import { AudienceTable } from './AudienceTable';
+import { AudienceSupportRoles } from './AudienceSupportRoles';
 
 const DISCLAIMER = (
   <p className="font-mono text-xs text-telemetry-text-muted">
@@ -49,6 +50,8 @@ export function TargetAudience() {
         ) : (
           <AudienceTable />
         )}
+
+        <AudienceSupportRoles />
 
         {DISCLAIMER}
       </div>

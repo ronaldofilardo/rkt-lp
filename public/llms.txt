@@ -29,15 +29,17 @@ Observação: os números exibidos na landing page são uma demonstração com d
 ## O que o RKT faz
 
 - Anotar: registro de cada ponto em tempo real direto no navegador, sem papel e com funcionamento offline.
-- Acompanhar: partidas públicas podem ser seguidas por familiares e amigos; a publicação é controlada pelo clube ou treinador.
+- Acompanhar: partidas públicas ou links compartilhados podem ser seguidos por familiares e espectadores em modo somente-leitura, com pseudônimo anonimizado (`Atleta #XXXXXX`) para menores.
 - Analisar: telemetria de saque, devolução, pontos de pressão e matriz de golpes disponível logo após o encerramento da partida.
 
 ## Para quem
 
-- Atleta: telemetria de saque set a set, aproveitamento e break points salvos.
-- Treinador: matriz de golpes, pontos de pressão e sequências de cada atleta vinculado.
-- Gestor de CT: vínculos, aprovações e histórico de partidas do centro de treinamento.
-- Famílias e acompanhantes: acompanhamento de partidas públicas autorizadas pelo clube ou treinador.
+- Anotador: cria e gerencia partidas, anota pontos em tempo real, edita placar, grava notas de áudio e gera relatórios analíticos (motor principal de operação em quadra).
+- Treinador: acompanha atletas vinculados, anota partidas, visualiza relatórios e estatísticas dos atletas que treina (clube ou avulso).
+- Gestor (Clube/Academia): cadastra treinadores e atletas, gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos CT-atleta-treinador.
+- Atleta: cria próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e estatísticas pessoais de evolução.
+- Responsável Legal: cadastra menores (monotutela estrita), indica equipe técnica (CT/treinador via convite) e gerencia a tríade de consentimentos (`DATA` obrigatório; `BROADCAST`/`STATS` opcionais).
+- Espectador: acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores.
 
 ## Planos e preços
 
@@ -67,4 +69,4 @@ Respostas completas na seção de FAQ da landing page: https://rkt-app.com/#faq
 
 ## Privacidade e conformidade
 
-Atletas menores de idade só são cadastrados com consentimento explícito do responsável legal; as partidas de menores são privadas por padrão. O sistema segue a LGPD e as diretrizes do ECA Digital.
+Atletas menores de idade operam sob monotutela estrita: 1 único responsável legal cadastra ou valida o menor, indica a equipe técnica e gerencia os consentimentos (`DATA` obrigatório; `BROADCAST` e `STATS` opcionais). Em links compartilhados ou partidas públicas, menores são exibidos com pseudônimo anonimizado (`Atleta #XXXXXX`). O sistema segue a LGPD e as diretrizes do ECA Digital.
