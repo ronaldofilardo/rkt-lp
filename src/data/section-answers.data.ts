@@ -13,7 +13,7 @@ export const PILLARS_ANSWER: SectionAnswer = {
 export const HOW_IT_WORKS_ANSWER: SectionAnswer = {
   question: 'Como o RKT transforma anotações em evolução?',
   answer:
-    'Você registra cada ponto na quadra, mesmo em sinal instável, e o RKT processa esses registros em métricas estruturadas. Assim, as impressões subjetivas após o jogo, viram dados claros dentro de cada situação de jogo para ajustes técnicos e táticos.',
+    'Você registra cada ponto na quadra, mesmo em sinal instável, e o RKT processa esses registros em métricas estruturadas. Assim, as impressões subjetivas após o jogo viram dados claros dentro de cada situação de jogo para ajustes técnicos e táticos.',
 };
 
 export const AUDIENCE_ANSWER: SectionAnswer = {

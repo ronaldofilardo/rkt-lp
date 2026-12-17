@@ -6,69 +6,44 @@ updatedAt: 2026-12-17
 ### 5. Arquitetura PWA e Registro Offline — RKT
 
 #### Visão Geral
-O RKT é projetado como uma **Progressive Web Application (PWA)** offline-first. Como a anotação de partidas de tênis e beach tennis ocorre em quadras onde a conectividade móvel ou Wi-Fi costuma ser instável ou inexistente, a aplicação garante que 100% da operação de pontuação e cadastro local ocorra sem dependência de rede.
+O RKT funciona como **aplicativo web instalável (PWA)** projetado para operar offline primeiro. Como a anotação de partidas de tênis ocorre em quadras onde o sinal de celular ou Wi-Fi costuma oscilar ou falhar, toda a operação de placar e marcação de pontos funciona localmente no navegador sem depender de conexão contínua.
 
-#### Arquitetura de Sincronização e Fila do IndexedDB (`QueuedAction`)
+#### Como a Fila Local Garante Zero Perda de Dados
 
-##### 1. Estrutura do IndexedDB
-Toda ação executada pelo usuário em estado desconectado (criação de partida, registro de ponto, alteração de placar, cadastro de atleta) é gravada de imediato no armazenamento local do navegador via **IndexedDB**. 
+##### 1. Armazenamento Imediato no Aparelho
+Cada ação feita pelo anotador sem internet — como iniciar a partida, registrar pontos, corrigir placar ou anotar notas — é gravada no mesmo instante no armazenamento local do navegador com marcação de horário e sequência da partida.
 
-Cada operação é empacotada em um objeto denominado `QueuedAction`, contendo o payload e a assinatura temporal da ação.
+##### 2. Ciclo de Sincronização
+Assim que o dispositivo volta a ter sinal, a fila local envia as ações pendentes de forma organizada:
 
-##### 2. Ciclo de Vida da Ação na Fila (`QueuedActionState`)
-O processamento da fila local obedece a uma máquina de estados atômica:
-
-```
-[ PENDING ] ───(Reconexão / Flush)───> [ SYNCING ] ───(Sucesso API)───> [ REMOVED ]
-                                             │
-                                     (Falha de Rede/Servidor)
-                                             │
-                                             ▼
-                                        [ FAILED ] ───(Retry Exponential)───> [ SYNCING ]
-```
-
-| Estado | Significado Técnico |
+| Estado | O Que Significa |
 | :--- | :--- |
-| `PENDING` | Ação registrada localmente e armazenada na fila do IndexedDB, aguardando conexão. |
-| `SYNCING` | Ação em processo de envio atômico ao backend via requisição HTTP/REST. |
-| `FAILED` | Falha no envio (timeout, erro 5xx ou rejeição de payload). A ação permanece salva para reformatamento ou nova tentativa. |
+| **Pendente no aparelho** | Ação gravada localmente no navegador, aguardando conexão. |
+| **Em sincronização** | Envio em andamento ao servidor na ordem exata em que os pontos ocorreram. |
+| **Retentativa segura** | Caso o sinal oscile no meio do envio, o registro permanece salvo no aparelho para reprocessamento automático sem perda. |
 
-##### 3. Resolução Atômica de Integridade e Conflitos
-Ao restabelecer a conexão com a internet, o Service Worker ativa o flushing da fila de sincronização seguindo protocolos estritos:
-* **Ordenação Cronométrica Rigorosa:** As ações são enviadas na sequência exata de timestamps de execução original na quadra.
-* **Resolução Determinística de Conflitos:** Caso ocorra edição simultânea (ex: dois anotadores alterando a mesma partida), o sistema adota a estratégia de *Last-Write-Wins* validada pela cronologia do anotador e sinaliza alertas no painel do gestor caso haja divergência estrutural.
-* **Transações Atômicas de API:** A API backend processa os payloads em lote com garantia de rollback em caso de falha de integridade referencial.
+##### 3. Ordem Cronológica e Integridade
+Ao restabelecer a conexão com a internet, a sincronização segue três garantias:
+* **Ordem exata de quadra:** As ações são processadas na sequência cronológica em que foram anotadas.
+* **Prevenção de duplicidade:** Cada lance possui identificação única para evitar contagem repetida se o sinal oscilar.
+* **Detecção de divergências:** Se houver edições simultâneas em dispositivos distintos, o sistema sinaliza eventuais inconsistências para revisão controlada.
 
-#### Arquitetura Técnica do PWA
-* **Frontend:** Aplicação em Next.js / React e Tailwind CSS (Telemetry Design System), renderizada e executada no cliente.
-* **Service Worker:** Intercepta todas as requisições de rede, gerencia o cache das rotas (*App Shell*) e controla a sincronização em segundo plano (*Background Sync*).
-* **Backend:** APIs REST autenticadas via JWT (JSON Web Tokens) e sessões seguras.
-* **Banco de Dados Relacional:** PostgreSQL como banco de dados principal de produção.
-* **Armazenamento Local:** IndexedDB para armazenamento da fila de ações (`QueuedAction`) e cache de atletas/clubes.
+#### Experiência na Quadra
+* **Sem loja de aplicativos:** Basta abrir no navegador do celular e, se desejar, fixar na tela inicial.
+* **Interface instantânea:** Após o primeiro carregamento conectado, as telas principais abrem direto do cache local.
+* **Rastreabilidade mantida:** Mesmo offline, o sistema registra quem realizou cada anotação e o horário exato do evento.
 
-#### Trilha de Auditoria e Rastreabilidade
-Cada ação registrada no IndexedDB e sincronizada no servidor armazena uma trilha de auditoria contendo:
-1. `userId`: Identificador do usuário responsável pela ação.
-2. `timestamp`: Data e hora exata da ocorrência (precisão em milissegundos).
-3. `actionType`: Tipo de evento (`CREATE_MATCH`, `SCORE_POINT`, `SUSPEND_MATCH`, `CREATE_ATHLETE`).
-4. `entityId`: Identificador único da entidade afetada (ID da partida, do atleta ou do clube).
-
-#### Requisitos de Conexão e Operação
-| Operação do Sistema | Funciona Offline? | Detalhes e Comportamento |
+#### O Que Funciona Offline e o Que Exige Internet
+| Operação no RKT | Funciona Offline? | Comportamento |
 | :--- | :--- | :--- |
-| Carregamento inicial da aplicação | **Sim** | Exige 1º acesso online para cache do Service Worker. |
-| Criar partida e escalar atletas em cache | **Sim** | Registrado localmente e enviado ao reconectar. |
-| Anotar placar ponto a ponto | **Sim** | Funcionamento 100% offline via IndexedDB. |
-| Visualizar histórico de partidas em cache | **Sim** | Partidas carregadas anteriormente ficam acessíveis. |
-| Sincronizar dados pendentes | **Não** | Requer reconexão de rede ativa. |
-| Buscar atletas/clubes fora do cache local | **Não** | Requer consulta ao servidor online. |
-| Criar novos usuários / aprovar CTs | **Não** | Exige validação direta das regras do backend online. |
+| Abrir a interface do app (após 1º acesso) | **Sim** | Carregada a partir do cache local no navegador. |
+| Criar partida com atletas já carregados | **Sim** | Gravada localmente e sincronizada ao reconectar. |
+| Anotar placar ponto a ponto e notas | **Sim** | Funciona integralmente sem internet. |
+| Consultar partidas já carregadas no aparelho | **Sim** | Histórico recente permanece acessível. |
+| Sincronizar dados pendentes | **Não** | Ocorre automaticamente assim que o sinal retorna. |
+| Buscar novos atletas ou aprovar cadastros/tutela | **Não** | Exige validação centralizada no servidor. |
 
 #### Leituras Relacionadas
 * [PWA offline na quadra: anotação de tênis sem sinal](/artigos/pwa-anotacao-offline-quadras-tenis)
 * [Fluxo de anotação em quadra para treinadores](/para-treinadores)
 * [Planos e cota inicial gratuita](/planos)
-
---------------------------------------------------------------------------------
-
-*Módulo atômico: 5-arquitetura-pwa-e-registro-offline.md*

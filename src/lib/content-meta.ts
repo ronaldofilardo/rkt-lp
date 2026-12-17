@@ -48,9 +48,9 @@ export function firstProseParagraph(content: string): string | null {
   return block ? stripMarkdown(block) : null;
 }
 
-/** Descrição: resposta direta (AEO) se existir; senão o primeiro parágrafo real; senão o título. */
+/** Descrição: resumo direto se existir; senão o primeiro parágrafo real; senão o título. */
 export function buildDescription(content: string, fallback: string): string {
-  const aeo = content.match(/>\s*\*\*Resposta Direta[^:]*:\*\*\s*([^\n]+)/i);
+  const aeo = content.match(/>\s*\*\*(?:Em resumo|Resposta Direta[^:]*):\*\*\s*([^\n]+)/i);
   const text = aeo ? stripMarkdown(aeo[1]) : (firstProseParagraph(content) ?? fallback);
   return truncateAtWord(text);
 }

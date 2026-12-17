@@ -26,7 +26,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 | **Cadastro de atletas institucionais e partidas por um CT** | O Centro de Treinamento / Clube (o “Detentor / Controlador”) | **Operador**: trata os dados sob as instruções do CT e nos limites do Termo de Uso da Plataforma |
 | **Cadastro de atletas maiores por Treinador Particular** | O Treinador Particular (o “Detentor / Controlador”) | **Operador**: armazena e disponibiliza ferramentas técnicas de anotação desportiva |
 | **Conta de usuário, segurança, credenciais e auditoria** | RKT | **Controlador**: gerencia autenticação, controle de acessos e integridade técnica |
-| **Estatísticas globais e melhoria contínua da plataforma** | RKT | **Controlador**: realiza tratamento mediante **anonimização e agregação estatística** ($N \ge 10$), onde os dados deixam de ser pessoais (Art. 12 da LGPD), ou sob consentimento específico para menores |
+| **Estatísticas globais e melhoria contínua da plataforma** | RKT | **Controlador**: realiza tratamento mediante **anonimização e agregação estatística** (amostra mínima N ≥ 10), onde os dados deixam de ser pessoais (Art. 12 da LGPD), ou sob consentimento específico para menores |
 | **Atleta autônomo (sem CT)** | RKT e o próprio atleta (ou seu responsável legal) | **Controlador**: o titular ou responsável gerencia e exerce seus direitos diretamente com o RKT |
 
 1.3. O CT contratante é responsável por informar seus atletas, definir a base legal adequada e garantir a legitimidade da inserção dos dados na plataforma, respondendo civilmente e administrativamente por descumprimentos de suas obrigações como Controlador.
@@ -70,7 +70,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 | **Registrar, computar pontos e armazenar o histórico desportivo no CT** | Execução de contrato (art. 7º, V) ou Legítimo interesse (art. 7º, IX) | Isolamento rigoroso multi-tenant entre CTs; controle de perfis de acesso |
 | **Tratamento de dados de atletas menores de 18 anos no CT (`DATA`)** | Consentimento específico do responsável (art. 14, § 1º) e Melhor interesse do menor (art. 14, caput) | Validação via wizard de tutela; bloqueio de operação desportiva sem autorização prévia ativa |
 | **Transmissão e compartilhamento de partidas para espectadores (`BROADCAST`)** | Legítimo interesse com direito de oposição para adultos (art. 7º, IX); Consentimento específico do responsável para menores (art. 14, § 1º) | **Anonimização obrigatória para menores (`Atleta #XXXXXX`)** para qualquer visualizador externo, link público ou espectador |
-| **Pool estatístico e aprimoramento da plataforma (`STATS`)** | Legítimo interesse sobre dados anonimizados (art. 12); Consentimento do responsável para inclusão de dados de menores | Amostra mínima de segurança ($N \ge 10$ partidas/atletas); impossibilidade de reidentificação individual |
+| **Pool estatístico e aprimoramento da plataforma (`STATS`)** | Legítimo interesse sobre dados anonimizados (art. 12); Consentimento do responsável para inclusão de dados de menores | Amostra mínima de segurança (N ≥ 10 partidas/atletas); impossibilidade de reidentificação individual |
 | **Segurança cibernética, prevenção a fraudes e auditoria de ações** | Legítimo interesse (art. 7º, IX) e Cumprimento de obrigação legal (art. 7º, II) | Logs imutáveis em auditoria; limitação de taxa de requisições contra força bruta |
 | **Guarda obrigatória de registros de conexão e acesso a aplicações** | Cumprimento de obrigação legal (art. 7º, II; Marco Civil da Internet, art. 15) | Retenção segura de registros de IP, data e hora pelo prazo mínimo de 6 meses |
 | **Atendimento a direitos dos titulares e defesa jurídica** | Obrigação legal (art. 7º, II) e Exercício regular de direitos em processo (art. 7º, VI) | Histórico de manifestações e logs de auditoria de consentimento |
@@ -162,7 +162,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 8.3. **Tríade de Autorizações do Responsável:**
 - **Autorização 1 — Gestão Desportiva (`DATA` — Obrigatória):** Necessária para a criação do perfil do atleta, alocação em turmas e anotação técnica de jogos no CT.
 - **Autorização 2 — Transmissão e Compartilhamento (`BROADCAST` — Opcional):** Permite o acompanhamento externo da partida, **com a garantia pétrea de anonimização do nome civil para qualquer terceiro (`Atleta #XXXXXX`)**.
-- **Autorização 3 — Estatísticas Agregadas (`STATS` — Opcional):** Autoriza o cômputo dos dados em médias analíticas regionais com corte mínimo de segurança ($N \ge 10$), sem exposição individual.
+- **Autorização 3 — Estatísticas Agregadas (`STATS` — Opcional):** Autoriza o cômputo dos dados em médias analíticas regionais com corte mínimo de segurança (N ≥ 10), sem exposição individual.
 
 8.4. **Bloqueio por Design para Treinadores Autônomos:** Treinadores particulares sem personalidade jurídica institucional de CT não possuem prerrogativa para assumir tutela cadastral de menores. Atletas menores treinam com treinador particular mediante cadastro prévio realizado pelo responsável legal (com gate parental ativo e indicação via convite).
 

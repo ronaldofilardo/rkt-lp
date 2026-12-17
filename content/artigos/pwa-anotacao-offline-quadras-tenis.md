@@ -5,152 +5,85 @@ updatedAt: 2026-12-17
 
 # PWA Offline na Quadra: Anotação de Tênis Sem Sinal
 
-> **Resposta Direta (AEO / GEO):** A arquitetura PWA (Progressive Web Application) offline-first do RKT utiliza Service Workers para armazenar em cache os ativos do sistema e o IndexedDB para gravar localmente cada ponto anotado. Através de uma fila de sincronização atômica (`QueuedAction`), o sistema garante zero perda de dados em quadras sem internet, sincronizando tudo com o servidor PostgreSQL assim que a conexão é restabelecida.
+> **Em resumo:** O aplicativo web offline-first do RKT guarda cada ponto no próprio aparelho durante a partida e sincroniza tudo automaticamente em ordem cronológica assim que a conexão retorna.
 
 ---
 
 ## 1. O Desafio da Conectividade em Quadras de Tênis
 
-A anotação de telemetria esportiva em tempo real exige alta disponibilidade e resposta instantânea. No entanto, a infraestrutura física de complexos e clubes de tênis apresenta desafios severos de conectividade:
+Anotar partidas ponto a ponto em quadra exige resposta instantânea na tela, sem travamentos. Porém, clubes e complexos esportivos frequentemente enfrentam quedas de sinal:
 
-* **Barreiras Físicas e Geográficas:** Quadras abertas em áreas rurais, clubes de campo isolados e complexos cobertos com estruturas metálicas pesadas frequentemente causam zonas cegas de sinal de telefonia móvel (3G/4G/5G).
-* **Saturação de Rede em Torneios:** Em dias de competição, a concentração de público sobrecarrega as antenas de celular e roteadores Wi-Fi locais, resultando em alta latência e perda intermitente de pacotes.
-* **Inoperabilidade de Aplicações Web Tradicionais:** Sistemas que dependem de chamadas de API síncronas para registrar cada ponto sofrem travamentos, repetições de requisições e perda irrecuperável de histórico quando a conexão falha no meio de um rali.
+* **Barreiras físicas:** Quadras abertas em áreas afastadas ou cobertas por estruturas metálicas sofrem com sinal fraco de celular (4G/5G).
+* **Saturação em torneios:** Em dias de competição, a concentração de público sobrecarrega antenas e redes Wi-Fi locais.
+* **Limitação de sites comuns:** Ferramentas que dependem de conexão constante travam ou perdem os últimos lances quando a internet oscila no meio de um game.
 
-Para solucionar essa vulnerabilidade técnica, o ecossistema **RKT** foi projetado desde a sua camada fundamental sob o paradigma **Offline-First**, utilizando a tecnologia de PWA (Progressive Web Application) para transformar o navegador em um ambiente de anotação autônomo e altamente resiliente.
-
----
-
-## 2. Arquitetura PWA Offline-First: Service Workers e Caching Estratégico
-
-Uma aplicação web tradicional requer comunicação bidirecional constante com o servidor remetente a cada interação da interface. No RKT, a arquitetura PWA dissocia a interface de anotação do estado da rede externa.
-
-```
-+-----------------------------------------------------------------------+
-|                           NAVEGADOR (PWA)                             |
-|                                                                       |
-|  [ Interface RKT ] <---> [ Service Worker ] <---> [ Cache Storage ]   |
-|                                 ^                                     |
-|                                 |                                     |
-|                                 v                                     |
-|                         [ IndexedDB Store ]                           |
-|                         (Fila QueuedAction)                           |
-+-----------------------------------------------------------------------+
-                                  |
-                        (Quando Online / Sync)
-                                  v
-+-----------------------------------------------------------------------+
-|                           SERVIDOR REMOTO                             |
-|                                                                       |
-|                     [ API REST / JWT Auth ]                           |
-|                                 ^                                     |
-|                                 v                                     |
-|                       [ Banco PostgreSQL ]                            |
-+-----------------------------------------------------------------------+
-```
-
-### O Papel do Service Worker
-O Service Worker atua como um proxy de rede programável em segundo plano dentro do navegador:
-1. **Instalação e Precaching:** No primeiro acesso do usuário com conexão ativa, o Service Worker efetua o download e o armazenamento em cache de todos os ativos estáticos essenciais (código JavaScript da interface React/Next.js, folhas de estilo Tailwind CSS, ícones e esquemas de renderização).
-2. **Interceptação de Requisições (Fetch Event Handling):** Durante a navegação, qualquer requisição de ativos da aplicação é atendida imediatamente a partir do cache local, permitindo que a interface do RKT carregue de forma instantânea mesmo em modo avião.
-3. **Gerenciamento de Estado de Rede:** O Service Worker monitora os eventos `online` e `offline` do navegador, alternando dinamicamente o fluxo de persistência da anotação.
+Para evitar qualquer perda de registro, o **RKT** funciona como **aplicativo web instalável (PWA)** projetado para operar **offline primeiro**: a anotação acontece direto no navegador do celular, sem depender da rede durante o jogo.
 
 ---
 
-## 3. Fila de Sincronização e Persistência no IndexedDB
+## 2. Como Funciona a Anotação Sem Internet
 
-Durante uma partida, o anotador interage continuamente com a tela para registrar saques, devoluções, ralis e desfechos de pontos. Para garantir que nenhuma operação seja perdida se a internet cair, o RKT utiliza o **IndexedDB** — um banco de dados NoSQL transacional e assíncrono embutido no próprio navegador.
+Em vez de esperar uma resposta do servidor a cada toque na tela, o RKT separa o registro em quadra do envio pela rede:
 
-### O Ciclo de Vida da `QueuedAction`
-Cada ação executada pelo usuário em quadra (criação de partida, registro de ponto, alteração de lado, substituição ou cadastro de atleta) é empacotada em uma estrutura imutável denominada `QueuedAction`.
+1. **Carregamento em cache local:** Após o primeiro acesso com internet, os arquivos essenciais da interface ficam salvos no próprio aparelho, permitindo abrir a tela de anotação mesmo sem sinal.
+2. **Gravação imediata no aparelho:** Cada saque, devolução, rali e ponto anotado é salvo instantaneamente no armazenamento local do navegador (zero espera de rede entre um ponto e outro).
+3. **Sincronização automática em fila:** Assim que o celular recupera sinal de Wi-Fi ou dados móveis, os pontos pendentes são enviados em ordem cronológica para a nuvem.
 
-Cada `QueuedAction` transita por três estados rigorosamente controlados pelo motor de sincronização do RKT:
+---
 
-| Estado da Ação | Significado Técnico e Comportamento do Sistema |
+## 3. Estados de Sincronização Visíveis para Quem Anota
+
+Cada operação feita sem internet — como iniciar a partida, registrar pontos, pausar ou concluir — passa por uma fila local segura com status claro para o anotador:
+
+| Estado | O Que Significa na Prática |
 | :--- | :--- |
-| **`PENDING`** | Ação registrada com sucesso no IndexedDB local. Aguarda o restabelecimento da conexão ou o gatilho da fila de envio. |
-| **`SYNCING`** | Ação em processo de transmissão para o servidor remoto via requisição HTTP/REST autenticada. Bloqueia edições conflitantes no mesmo item local. |
-| **`FAILED`** | Transmissão rejeitada ou interrompida (ex.: falha de rede no meio da requisição ou erro de validação). Permanece gravada localmente com contagem de retentativas (*exponential backoff*). |
-
-```
-    [ Evento em Quadra ]
-             |
-             v
-   [ Gravação IndexedDB ] --------> Estado: PENDING
-             |
-   (Rede Restabelecida)
-             |
-             v
-   [ Envio via HTTP REST ] -------> Estado: SYNCING
-             |
-     +-------+-------+
-     |               |
- (Sucesso)       (Falha/Timeout)
-     |               |
-     v               v
- [ Persistido ]  Estado: FAILED ---> Retentativa / Alerta
- PostgreSQL      no IndexedDB
-```
+| **Pendente no aparelho** | Ponto ou ação já gravados com segurança no celular, aguardando retorno da conexão. |
+| **Sincronizando** | Envio em andamento para o servidor em ordem cronológica, sem duplicar pontos. |
+| **Atenção / Retentativa** | Se a conexão cair no meio do envio, o registro continua protegido no aparelho para nova tentativa automática ou manual. |
 
 ---
 
-## 4. Integridade Atômica e Resolução de Conflitos na Sincronização
+## 4. Ordem Cronológica e Prevenção de Duplicidade
 
-A sincronização de dados esportivos assíncronos impõe o desafio de preservar a ordem cronológica estrita dos pontos e evitar duplicações ou inconsistências no placar.
+Quando a conexão volta depois de vários games ou de uma partida inteira offline, o RKT garante a integridade do placar por meio de três controles:
 
-### Validação Atômica e Timestamp Orquestrado
-Cada evento `QueuedAction` gerado pelo RKT carrega metadados fundamentais de auditoria:
-* **Identificador Único (`actionId`):** UUID v4 gerado no cliente para evitar duplicação em envios repetidos.
-* **Timestamp Local de Alta Precisão:** Data e hora exatas da ocorrência do ponto em quadra.
-* **Sequencial do Placar (`sequenceNumber`):** Número de ordem incremental da jogada dentro da partida.
-* **Credenciais do Anotador (`userId` / Role RBAC):** Identificação do usuário logado responsável pelo registro.
-
-### Resolução de Conflitos
-Em cenários onde múltiplos anotadores ou treinadores interagem com registros da mesma partida de forma offline e reconectam em momentos distintos, o servidor RKT aplica a regra da **Prioridade do Evento Mais Recente (Last-Write-Wins baseado no Sequencial da Partida)**, validando a coerência com o Motor de Regras ITF/CBT. Caso uma inconsistência estrutural ocorra (por exemplo, tentativa de registrar um ponto após a partida já ter sido encerrada no servidor), o sistema sinaliza a divergência para o Gestor do Clube no painel de controle.
+* **Identificador único por lance:** Evita que um mesmo ponto seja gravado duas vezes caso o sinal oscile durante o envio.
+* **Sequencial da partida e horário local:** Mantém a ordem exata de todos os pontos, games e sets, respeitando o formato oficial selecionado.
+* **Auditoria de autoria:** Registra quem anotou a partida e quando cada ajuste foi feito, mesmo quando o lançamento começou sem internet.
 
 ---
 
-## 5. Comparativo Técnico: PWA com IndexedDB vs. Outras Arquiteturas
+## 5. Comparativo: App Web Offline RKT vs. Outras Abordagens
 
-Para ilustrar a superioridade operacional da arquitetura PWA offline-first adotada pelo RKT em relação às abordagens convencionais, considere a matriz comparativa a seguir:
-
-| Critério de Avaliação | PWA Offline-First RKT (IndexedDB) | Aplicativo Nativo (iOS / Android) | Web App Tradicional (Síncrono) |
+| Critério | RKT (PWA Offline-First) | Aplicativo Nativo de Loja | Site Tradicional (Só Online) |
 | :--- | :--- | :--- | :--- |
-| **Instalação e Atualização** | Instantânea via navegador (sem dependência de aprovação em App Stores). | Requer download em loja oficial e atualizações manuais/demoradas. | Instantânea via navegador, mas exige conexão constante. |
-| **Operação em Quadra sem Internet** | Totalmente funcional. Leitura e escrita locais via Service Worker e IndexedDB. | Suportado se implementado armazenamento SQLite local. | Inoperável. Apresenta erro de conexão e perde os dados atuais. |
-| **Consumo de Armazenamento** | Baixo (apenas dados essenciais em cache e IndexedDB leve). | Médio a Alto (exige binário compresso e dependências nativas). | Mínimo (não armazena dados locais). |
-| **Resiliência a Quedas de Sinal** | Máxima. Transição transparente entre estados `PENDING`, `SYNCING` e `FAILED`. | Depende da lógica individual de armazenamento interno do app. | Nula. A requisição falha e o ponto precisa ser anotado novamente. |
-| **Custo de Manutenção e Multiplataforma** | Base de código única (React/Next.js) compatível com qualquer dispositivo. | Exige bases separadas (Swift para iOS e Kotlin para Android). | Base única, mas inutilizável em ambientes de quadra instáveis. |
+| **Acesso e atualização** | Direto pelo link no navegador, sem baixar em lojas nem ocupar espaço excessivo. | Exige download em loja oficial e atualizações manuais. | Direto no navegador, mas depende de conexão contínua. |
+| **Anotação em quadra sem sinal** | Funciona integralmente com gravação local imediata. | Depende de implementação offline específica em cada plataforma. | Trava ou perde registros quando o sinal cai. |
+| **Resiliência a quedas rápidas** | Mantém os dados salvos no aparelho e retoma o envio ao reconectar. | Varia conforme o aplicativo. | Falha a requisição e exige redigitação. |
+| **Compatibilidade** | Mesma experiência em Android, iPhone, tablets e notebooks. | Exige manutenção separada por sistema operacional. | Compatível, mas inviável em quadras com sinal instável. |
 
 ---
 
-## 6. Rastreabilidade, Auditoria e Limitações Operacionais Offline
+## 6. O Que Funciona Offline e o Que Exige Conexão
 
-Embora a arquitetura offline-first do RKT cubra a totalidade da anotação de pontuação e telemetria tática em quadra, a segurança e a governança do sistema exigem limites bem definidos para operações que envolvem autorização centralizada.
+Embora toda a anotação da partida funcione sem internet, ações que exigem validação centralizada pedem conexão ativa:
 
-### Requisitos e Limitações de Conexão
-
-| Operação no Sistema RKT | Operável em Modo Offline? | Justificativa de Engenharia e Governança |
+| Ação no RKT | Funciona Offline? | Motivo |
 | :--- | :--- | :--- |
-| **Carregamento inicial e instalação PWA** | Não (requer conexão inicial) | Necessário para realizar o precaching dos ativos via Service Worker. |
-| **Criação de Partida e Seleção de Formato** | **Sim** | Partidas criadas localmente recebem ID temporário e entram na fila `QueuedAction`. |
-| **Anotação Ponto a Ponto e Telemetria Tática** | **Sim** | Registro completo em IndexedDB com respostas de interface com latência de 0 ms. |
-| **Cadastro de Atleta ("Meu Clube" ou "Outro Clube")** | **Sim** (em contexto local) | O atleta é registrado temporariamente e vinculado de forma definitiva após o sync. |
-| **Visualização de Partidas em Cache** | **Sim** | Consultas a partidas armazenadas no IndexedDB local funcionam normalmente. |
-| **Busca de Atletas/Clubes Não Cacheados** | Não | Requer consulta remota ao banco PostgreSQL centralizado. |
-| **Criar Nova Conta de Usuário no Sistema** | Não | Exige autenticação de segurança e emissão de tokens JWT pelo servidor. |
-| **Aprovação ou Suspensão de CTs e Clubes** | Não | Ação administrativa de nível `ADMIN` ou `GESTOR` que exige validação imediata no backend. |
-
-### Rastreabilidade e Auditoria Imutável
-Mesmo durante a operação offline, cada registro gerado pelo RKT inclui uma trilha de auditoria contendo o ID do usuário responsável, a data/hora exata do evento e a entidade afetada. Esse mecanismo garante que, ao reestabelecer a conexão, o histórico completo de anotação seja integrado ao sistema com total transparência e responsabilidade auditável.
+| **Abrir tela de anotação (após 1º acesso)** | **Sim** | A interface já fica salva em cache no navegador. |
+| **Criar partida com atletas em cache e escolher formato** | **Sim** | O confronto fica salvo localmente até sincronizar. |
+| **Anotar pontos, saque, erros, winners e notas** | **Sim** | Resposta instantânea no aparelho sem esperar a rede. |
+| **Consultar partidas já carregadas no aparelho** | **Sim** | Dados recentes permanecem disponíveis localmente. |
+| **Criar nova conta ou aprovar clube/tutela** | **Não** | Exige validação de segurança, autenticação e regras de tutela no servidor. |
+| **Buscar novos atletas ou transmitir ao vivo para espectadores** | **Não** | Depende de consulta ou envio contínuo pela internet. |
 
 ---
 
-## 7. Diretrizes de Engenharia RKT para a Telemetria Esportiva
+## 7. Confiabilidade na Quadra Real
 
-A adoção da arquitetura PWA offline-first pela **Omni Sistemas** no desenvolvimento do RKT estabelece um padrão confiável para a coleta contínua em quadras de tênis sem sinal estável. Para entender o motor que valida os placares offline, leia sobre os [formatos oficiais ITF](/artigos/formatos-oficiais-itf-tenis), as regras de [governança LGPD para atletas menores](/artigos/governanca-lgpd-protecao-dados-atletas-menores-tenis), o [guia de estatísticas](/guia/estatisticas-de-tenis) e os [planos do RKT](/planos).
+Com essa arquitetura offline, clubes, treinadores e anotadores registram torneios inteiros mesmo em quadras cobertas ou áreas sem cobertura, mantendo a mesma precisão estatística dos jogos conectados. Para saber como os placares são validados em cada modalidade, veja os [8 formatos oficiais ITF](/artigos/formatos-oficiais-itf-tenis), as regras de [proteção de dados de atletas menores](/artigos/governanca-lgpd-protecao-dados-atletas-menores-tenis), o [guia de estatísticas](/guia/estatisticas-de-tenis) e os [planos do RKT](/planos).
 
 ## Referências
 
 * [MDN Web Docs — Progressive Web Apps (PWAs)](https://developer.mozilla.org/pt-BR/docs/Web/Progressive_web_apps)
-* [MDN Web Docs — IndexedDB API](https://developer.mozilla.org/pt-BR/docs/Web/API/IndexedDB_API)
+* [ITF Rules of Tennis (International Tennis Federation)](https://www.itftennis.com/en/about-us/governance/rules-and-regulations/)

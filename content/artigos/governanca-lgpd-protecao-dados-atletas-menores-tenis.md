@@ -5,100 +5,98 @@ updatedAt: 2026-12-17
 
 # LGPD e ECA Digital: Dados de Atletas Menores no Tênis
 
-> **Resposta Direta (AEO / GEO):** A proteção de dados de atletas menores no tênis exige conformidade rigorosa com a LGPD (Lei nº 13.709/2018) e o ECA Digital (Lei nº 15.211/2025). O ecossistema RKT garante essa governança através de controle de acesso baseado em papéis (RBAC), monotutela estrita com tríade de consentimentos (`DATA`, `BROADCAST`, `STATS`), anonimização obrigatória em transmissões públicas (`Atleta #XXXXXX`), links restritos via hash SHA-256 e blindagem de notas táticas confidenciais.
+> **Em resumo:** A proteção de dados de atletas menores no tênis segue a LGPD (Lei nº 13.709/2018) e o ECA Digital (Lei nº 15.211/2025) com privacidade por padrão, tutela única pelo responsável legal, consentimentos separados e pseudônimo Atleta #XXXXXX em links externos.
 
 ---
 
-## 1. O Desafio da Privacidade e Segurança no Esporte Infantojuvenil
+## 1. Privacidade e Segurança no Esporte Infantojuvenil
 
-A digitalização da telemetria esportiva trouxe avanços sem precedentes para o desenvolvimento técnico de jovens tenistas. No entanto, o registro sistemático de dados em quadra — abrangendo desde informações cadastrais básicas (nome, idade, clube) até estatísticas biomecânicas e diagnósticos psicológicos sob pressão — expõe atletas menores de 18 anos a sérios riscos de privacidade e segurança da informação.
+A digitalização das estatísticas esportivas traz ganhos claros para a formação de jovens tenistas. Porém, registrar dados de partidas em planilhas soltas, grupos de mensagens ou redes sociais expõe atletas menores de 18 anos a riscos reais:
 
-No tênis juvenil, é comum que dados de partidas sejam compartilhados de forma informal em planilhas desprotegidas, aplicativos de mensagem ou redes sociais. Essa prática expõe vulnerabilidades críticas:
+* **Exposição de dados pessoais e rotina:** Divulgação pública de locais de treino, horários de partidas e dados cadastrais de crianças e adolescentes.
+* **Uso sem autorização parental:** Compartilhamento de desempenho ou perfil esportivo sem o consentimento específico dos pais ou responsáveis legais.
+* **Vazamento de observações técnicas:** Acesso indevido a anotações confidenciais de treinadores sobre aspectos táticos ou emocionais do jovem atleta.
+* **Vínculos institucionais indevidos:** Cadastros feitos por terceiros que associam atletas adversários a clubes aos quais eles não pertencem.
 
-* **Exposição indevida de dados pessoais identificáveis (PII):** Divulgação pública de rotinas de treinamento, localização de clubes e horários de partidas de crianças e adolescentes.
-* **Exploração comercial desautorizada:** Utilização de dados de desempenho por terceiros sem o consentimento formal dos pais ou responsáveis legais.
-* **Vazamento de observações táticas e vulnerabilidades psicológicas:** Acesso não autorizado a anotações confidenciais de treinadores sobre fraquezas emocionais ou físicas de jovens atletas.
-* **Vínculos institucionais incorretos:** Cadastros efetuados por anotadores que vinculam adversários de outros clubes ao seu próprio centro de treinamento sem autorização prévia.
-
-Para mitigar esses riscos, a legislação brasileira estabelece diretrizes rígidas por meio do **Artigo 14 da Lei Geral de Proteção de Dados (LGPD)**, que disciplina o tratamento de dados pessoais de crianças e adolescentes. Esse tratamento deve ser realizado em seu preponderante interesse e sob consentimento específico e em destaque dado por pelo menos um dos pais ou pelo responsável legal.
+Para enfrentar esses riscos, a legislação brasileira determina no **Artigo 14 da LGPD** e no **ECA Digital (Lei nº 15.211/2025)** que o tratamento de dados de crianças e adolescentes ocorra em seu melhor interesse, com privacidade mais protetiva por padrão e supervisão do responsável legal.
 
 ---
 
-## 2. Governança por Papéis (RBAC) e o Princípio do Menor Privilégio
+## 2. Papéis de Acesso e Princípio do Menor Privilégio
 
-O RKT aborda a segurança da informação desde a arquitetura do software, implementando um modelo de **Role-Based Access Control (RBAC)** estritamente hierárquico. Esse modelo garante que cada usuário acesse apenas as informações estritamente necessárias para o desempenho de sua função no ecossistema esportivo.
+O RKT separa as permissões por papel para garantir que cada pessoa acesse apenas o que precisa dentro da sua função na quadra ou na academia:
 
-| Papel no Sistema | Sigla | Nível de Acesso e Permissões de Governança |
-| :--- | :--- | :--- |
-| **Administrador** | `ADMIN` | Gestão global da infraestrutura, parametrização do sistema, auditoria geral e validação institucional. |
-| **Anotador** | `ANNOTATOR` | Cria e gerencia partidas, anota pontos em tempo real na quadra, edita placar, grava notas de áudio e gera relatórios analíticos. |
-| **Treinador** | `TREINADOR` | Acompanha atletas vinculados, anota partidas, visualiza relatórios e estatísticas dos atletas que treina (clube ou avulso, vedado cadastro direto de menores por autônomos). |
-| **Gestor (Clube/Academia)** | `GESTOR` | Cadastra treinadores e atletas (provisório no caso de menores até validação parental), gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos CT-atleta-treinador. |
-| **Atleta** | `ATLETA` | Cria próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e estatísticas pessoais de evolução. |
-| **Responsável Legal** | `RESPONSAVEL` | Cadastra menores sob monotutela estrita, indica equipe técnica (CT/treinador via convite) e gerencia a tríade de consentimentos (`DATA` obrigatório, `BROADCAST`/`STATS` opcionais). |
-| **Espectador** | `VIEWER` | Acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores. |
-| **Suporte Institucional** | `SUPPORT` | Monitoramento operacional, gestão de contas avulsas e controle de cadastros externos não vinculados. |
+| Papel no Sistema | O Que Pode Fazer |
+| :--- | :--- |
+| **Administrador** | Gestão operacional da plataforma, homologação de clubes e auditoria geral. |
+| **Anotador** | Cria e gerencia partidas, anota pontos em tempo real na quadra, grava notas táticas e gera relatórios analíticos. |
+| **Treinador** | Acompanha atletas vinculados, anota partidas e visualiza relatórios dos atletas que treina (sem cadastrar menores diretamente quando autônomo). |
+| **Gestor (Clube/Academia)** | Administra treinadores, vínculos do clube e cadastros institucionais (com validação parental para atletas menores). |
+| **Atleta** | Registra próprias partidas (para maiores de 18 anos ou contas habilitadas pelo responsável), acompanha histórico e estatísticas pessoais. |
+| **Responsável Legal** | Cadastra ou valida o menor sob tutela única, indica a equipe técnica e gerencia todas as autorizações e acessos da conta. |
+| **Espectador** | Acompanha partidas autorizadas em modo somente leitura; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores. |
+| **Suporte** | Atendimento operacional controlado, sem acesso automático a dados privados de clubes. |
 
-Essa segregação impede, por exemplo, que um anotador de quadra altere parâmetros institucionais do clube ou que um atleta visualize relatórios confidenciais de outros jogadores da academia.
-
----
-
-## 3. Blindagem Tecnológica: LGPD e ECA Digital na Telemetria RKT
-
-A telemetria de transmissão e compartilhamento ao vivo do RKT (Camada 8 da arquitetura analítica) foi concebida sob os princípios de *Privacy by Design* e *Privacy by Default*. Quando uma partida envolve atletas menores de idade ou quando não há confirmação de consentimento de transmissão pública, o sistema ativa mecanismos automáticos de proteção.
-
-### Anonimização Automática em Feeds Públicos
-Nos placares de transmissão ao vivo ou feeds consumidos por espectadores remotos, os nomes de atletas menores de 18 anos são obrigatoriamente substituídos por um pseudônimo aleatório anonimizado (por exemplo, **`Atleta #XXXXXX`**). Essa medida impede a identificação direta do menor por terceiros não autorizados na internet, preservando sua integridade e segurança física.
-
-### Sigilo Tático e Ocultação de Notas do Treinador
-As anotações táticas registradas pelo treinador — tais como "dificuldade de mobilidade na lateral esquerda", "vulnerabilidade emocional no 2º saque sob pressão" ou notas de voz gravadas em quadra — são classificadas como **conteúdo confidencial de instrução**. O motor do RKT remove inteiramente esses dados de qualquer feed público, mantendo-os acessíveis exclusivamente ao perfil do treinador autenticado e ao gestor responsável.
-
-### Compartilhamento Seguro via Hash SHA-256
-Para permitir que pais e familiares acompanhem o placar ao vivo sem expor a partida publicamente em motores de busca, o RKT gera links de visualização protegidos por tokens de acesso codificados em **hash SHA-256**. Apenas usuários de posse do link seguro conseguem visualizar a evolução dos games em tempo real.
+Essa separação impede, por exemplo, que um anotador altere configurações institucionais da academia ou que um atleta acesse notas privadas de outros jogadores.
 
 ---
 
-## 4. Cadastro Seguro e Prevenção de Apropriação de Dados ("Meu Clube" vs. "Outro Clube")
+## 3. Proteções Aplicadas na Prática (LGPD e ECA Digital)
 
-Um dos problemas mais frequentes em plataformas esportivas sem governança é a criação desordenada de cadastros de atletas adversários, gerando duplicidade de dados e vinculações institucionais indevidas.
+O RKT aplica proteções automáticas desde o cadastro e a criação de cada partida:
 
-O RKT resolve esse impasse impondo uma distinção metodológica no momento da criação da partida:
+### Privacidade por Padrão
+Partidas novas nascem privadas, e perfis de atletas ficam ocultos nas buscas até autorização explícita. No caso de menores de idade, o autocadastro direto no aplicativo é bloqueado, exigindo atuação do responsável legal ou validação via gestor do clube.
 
-1. **Anotador Inicia Nova Partida:** Ao preencher os slots dos jogadores (P1, P2 e parceiros de duplas), o anotador deve definir o status de vínculo de cada atleta.
-2. **Seleção "Do Meu Clube":** O selecionador filtra atletas devidamente matriculados no centro de treinamento logado. Se um novo atleta for criado sob esta opção, ele herda automaticamente estado, cidade e a vinculação institucional do CT do treinador.
-3. **Seleção "De Outro Clube":** Quando o adversário pertence a outra academia ou clube, o RKT permite o registro necessário para a contagem do placar, mas **não estabelece vínculo institucional com o CT do anotador**. O perfil do adversário permanece isolado.
-4. **Tratamento de Atletas Externos:** O painel de Suporte mantém o controle de contas avulsas e cadastros externos, permitindo futura unificação de perfil apenas mediante consentimento formal do responsável legal do atleta.
+### Identidade Protegida em Links e Transmissões (`Atleta #XXXXXX`)
+Nos placares acompanhados por espectadores ou via link compartilhado por quem não participa diretamente da partida, o nome civil de atletas menores de 18 anos é substituído automaticamente por um pseudônimo aleatório estável por partida (por exemplo, **`Atleta #XXXXXX`**). Isso impede a identificação direta do menor na internet.
 
----
+### Sigilo de Notas Táticas e Áudios
+Observações escritas e notas de voz gravadas pelo treinador ou anotador durante a partida permanecem restritas ao círculo técnico autorizado e nunca são exibidas em feeds externos ou links de espectadores.
 
-## 5. Trilha de Auditoria Imutável (Audit Trail)
-
-A conformidade com a LGPD exige que a organização seja capaz de comprovar o cumprimento das normas de proteção de dados (Princípio da Responsabilização e Prestação de Contas, Art. 6º, X).
-
-No RKT, todas as operações realizadas na plataforma — desde a criação de um atleta, alteração de placar, atribuição de função (RBAC) até o compartilhamento de relatórios — geram um registro imutável de auditoria contendo:
-
-* **Identificador único do usuário** responsável pela ação.
-* **Timestamp preciso** (data e hora com fuso horário) da operação.
-* **Tipo de ação realizada** (`CREATE_PLAYER`, `UPDATE_SCORE`, `APPROVE_CLUB`, `SUSPEND_USER`).
-* **Entidade afetada** (ID da partida, atleta ou clube).
-
-Essa trilha permite auditabilidade completa em auditorias internas ou solicitações de titulares de dados e órgãos reguladores como a Autoridade Nacional de Proteção de Dados (ANPD).
+### Links Protegidos por Token
+O acompanhamento externo de placar ocorre por links específicos com token seguro e expiração após o encerramento da partida, sem expor áreas autenticadas nem indexação em buscadores.
 
 ---
 
-## 6. Checklist de Adequação LGPD para Academias e Clubes de Tênis
+## 4. Cadastro Seguro: "Meu Clube" vs. "Outro Clube"
 
-Para que clubes e centros de treinamento atuem em conformidade legal ao digitalizar a telemetria de seus atletas juvenis, recomenda-se a adoção dos seguintes passos:
+Para evitar duplicidades e que atletas adversários sejam vinculados ao clube errado durante a escalação de uma partida, o RKT separa claramente a origem de cada jogador:
 
-1. **Monotutela e Tríade de Consentimentos:** Garantir o vínculo de 1 (um) único responsável legal por menor, com indicação de equipe técnica (CT/treinador via convite) e registro dos consentimentos `DATA` (obrigatório), `BROADCAST` (opcional) e `STATS` (opcional).
-2. **Adoção do RKT com Papéis Definidos:** Atribuir perfis rigorosos (`GESTOR`, `TREINADOR`, `ANNOTATOR`) a cada colaborador da equipe técnica.
-3. **Ativação da Anonimização Padrão:** Garantir que o feed público ou link compartilhado de transmissões exiba o pseudônimo anonimizado (`Atleta #XXXXXX`) para atletas menores.
-4. **Política de Descarte e Inativação:** Utilizar as ferramentas de suspensão e exclusão de contas do RKT quando um atleta encerrar seu vínculo com a academia.
-5. **Treinamento das Equipes de Quadra:** Orientar anotadores e treinadores sobre a correta distinção entre cadastros "Meu Clube" e "Outro Clube" para preservar a governança de dados de terceiros.
+1. **Do Meu Clube:** Lista atletas vinculados ao centro de treinamento do usuário. Novos cadastros nessa opção herdam os dados do clube apenas quando permitidos pelas regras de idade e tutela.
+2. **De Outro Clube:** Permite registrar adversários de outra academia para a contagem do placar **sem criar vínculo institucional** com o clube do anotador.
+3. **Sem Clube ou Externo:** Mantém registros avulsos isolados para contagem de jogo, sem apropriação de perfil.
 
-Para detalhes sobre o registro seguro em quadra sem conexão, consulte o artigo sobre [anotação offline em PWA](/artigos/pwa-anotacao-offline-quadras-tenis), o [guia de estatísticas para gestores e treinadores](/para-gestores) e os [planos para academias](/planos).
+---
+
+## 5. Registro Auditável de Consentimentos e Ações
+
+A conformidade com a LGPD e o ECA Digital exige capacidade de comprovar quem autorizou cada tratamento de dados e quando ocorreu cada alteração.
+
+No RKT, operações sensíveis — como cadastro ou vínculo de menor, concessão ou revogação de consentimento, provisionamento de acesso, login/logout do dependente e alterações administrativas — geram registros de auditoria encadeados com:
+
+* **Identificador de quem realizou a ação;**
+* **Data e hora exatas da operação;**
+* **Tipo de evento e recurso afetado.**
+
+O responsável legal também acompanha diretamente no seu painel o histórico de acessos do dependente e recebe aviso antes de o atleta completar 18 anos, quando o vínculo parental é encerrado automaticamente.
+
+---
+
+## 6. Checklist de Adequação para Academias e Clubes de Tênis
+
+Para atuar em conformidade ao adotar estatísticas digitais de partida com atletas juvenis, clubes e academias devem observar cinco práticas:
+
+1. **Tutela única e três autorizações separadas:** Garantir 1 único responsável legal por menor, controlando separadamente dados esportivos (`DATA`), transmissão/compartilhamento (`BROADCAST`) e estatísticas agregadas (`STATS`).
+2. **Papéis bem definidos:** Atribuir corretamente os perfis de gestor, treinador e anotador para cada integrante da equipe técnica.
+3. **Identidade protegida por padrão:** Manter o pseudônimo `Atleta #XXXXXX` ativo para qualquer visualização externa de menores.
+4. **Respeito ao ciclo de dados:** Utilizar as ferramentas de revogação, desvínculo e encerramento quando o atleta deixar a academia.
+5. **Treinamento da equipe de quadra:** Orientar anotadores sobre a distinção correta entre atletas "Meu Clube" e "Outro Clube".
+
+Para detalhes sobre o registro seguro em quadra sem conexão, consulte o artigo sobre [anotação offline em PWA](/artigos/pwa-anotacao-offline-quadras-tenis), o [guia para gestores de academia](/para-gestores) e os [planos para academias](/planos).
 
 ## Referências
 
 * [Lei Geral de Proteção de Dados Pessoais — Lei nº 13.709/2018 (Art. 14)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
+* [ECA Digital — Lei nº 15.211/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm)
 * [Autoridade Nacional de Proteção de Dados (ANPD)](https://www.gov.br/anpd/pt-br)

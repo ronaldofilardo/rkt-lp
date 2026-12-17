@@ -6,59 +6,56 @@ updatedAt: 2026-12-17
 ### 6. Governança de Perfis e Clubes — RKT
 
 #### Visão Geral
-O RKT adota uma arquitetura de governança rigorosa baseada em controle de acesso por papéis (RBAC — *Role-Based Access Control*), estruturada em torno de clubes, Centros de Treinamento (CTs) e políticas estritas de proteção de dados (LGPD e ECA Digital).
+O RKT adota um modelo de governança por papéis de acesso, estruturado em torno de clubes, Centros de Treinamento (CTs) e regras estritas de proteção de dados alinhadas à LGPD e ao ECA Digital (Lei nº 15.211/2025).
 
-#### Matriz de Perfis de Usuário (RBAC Operacional)
+#### Perfis de Usuário e Responsabilidades
 
-| Papel | Sigla | Nível de Acesso e Responsabilidade Principal |
-| :--- | :--- | :--- |
-| **Administrador** | `ADMIN` | Gestão total da infraestrutura, homologação de clubes/CTs, auditoria e parâmetros do sistema. |
-| **Anotador** | `ANNOTATOR` | Cria e gerencia partidas, anota pontos em tempo real, edita placar, grava notas de áudio e gera relatórios analíticos. Motor principal de operação em quadra. |
-| **Treinador** | `TREINADOR` | Acompanha atletas vinculados, anota partidas, visualiza relatórios e estatísticas dos atletas que treina (clube ou avulso, com ressalva de tutela para menores). |
-| **Gestor (Clube/Academia)** | `GESTOR` | Cadastra treinadores e atletas (provisório no caso de menores até validação parental), gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos CT-atleta-treinador. |
-| **Atleta** | `ATLETA` | Cria próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e estatísticas pessoais de evolução. |
-| **Responsável Legal** | `RESPONSAVEL` | Cadastra menores (monotutela estrita), indica equipe técnica (CT/treinador via convite) e gerencia a tríade de consentimentos (`DATA` obrigatório, `BROADCAST`/`STATS` opcionais). |
-| **Espectador** | `VIEWER` | Acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores. |
+| Papel | Nível de Acesso e Responsabilidade Principal |
+| :--- | :--- |
+| **Administrador** | Gestão global da infraestrutura, homologação de clubes/CTs, auditoria e parâmetros do sistema. |
+| **Anotador** | Cria e gerencia partidas, anota pontos em tempo real, ajusta placar, grava notas de áudio táticas e gera relatórios analíticos. |
+| **Treinador** | Acompanha atletas vinculados, anota partidas e visualiza relatórios dos atletas que treina (com ressalva de tutela para menores). |
+| **Gestor (Clube/Academia)** | Cadastra treinadores e atletas (provisório no caso de menores até validação parental), administra acessos e vínculos do clube. |
+| **Atleta** | Cria próprias partidas (maiores de 18 anos ou contas habilitadas pelo responsável), acompanha histórico e estatísticas pessoais. |
+| **Responsável Legal** | Cadastra ou valida menores sob tutela única, indica equipe técnica via convite e gerencia as autorizações de uso. |
+| **Espectador** | Acompanha partidas autorizadas em modo somente leitura; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores. |
 
-#### Governança de Visualização: Hash SHA-256 e Acompanhante da Partida
-Para permitir que pais, familiares e torcedores acompanhem partidas públicas sem comprometer a segurança do ecossistema autenticado, o RKT utiliza links de acompanhamento com **hash SHA-256**:
-* **Links Seguros por Token/Hash:** O acesso ao placar público de uma partida não expõe rotas autenticadas do sistema; é intermediado por uma chave hash única de 256 bits gerada para a partida.
-* **Isolamento de Dados Confidenciais:** O acompanhante visualiza apenas a pontuação dinâmica e o tempo decorrido. Notas táticas, áudios e observações gravadas pelos treinadores são bloqueados no backend e inacessíveis na rota de visualização.
+#### Links Protegidos e Sigilo para Espectadores
+Para permitir que familiares e convidados acompanhem placares autorizados sem expor dados internos do clube ou do menor:
+* **Links protegidos por token:** O acompanhamento ocorre por link específico da partida, sem expor áreas autenticadas do sistema.
+* **Isolamento de notas privadas:** O espectador visualiza apenas placar, games e sequência de pontos. Notas táticas e áudios gravados por treinadores permanecem bloqueados e inacessíveis fora do círculo técnico.
 
-#### Proteção de Dados de Menores (LGPD & ECA Digital)
+#### Proteção de Dados de Menores (LGPD e ECA Digital)
 Em conformidade com a Lei Geral de Proteção de Dados (LGPD) e o ECA Digital (Lei nº 15.211/2025):
-1. **Monotutela Estrita e Indicação Técnica:** Cada atleta menor opera sob validação ou cadastro de **1 (um) único responsável legal ativo**, que pode indicar a equipe técnica (CT ou treinador via convite) e controlar a tríade de consentimentos (`DATA` obrigatório para operação esportiva; `BROADCAST` opcional para transmissão; `STATS` opcional para estatísticas agregadas).
-2. **Anonimização Automática em Feeds Públicos:** Em qualquer transmissão, link compartilhado ou visualização pública aberta, o nome de atletas menores de idade é obrigatoriamente substituído por um pseudônimo anonimizado (ex.: `Atleta #XXXXXX`).
-3. **Privacidade por Padrão (*Privacy by Default*):** Partidas envolvendo atletas menores de idade exigem consentimento `BROADCAST` ativo do responsável legal para exibição ao espectador, mantendo notas táticas e áudios bloqueados.
-4. **Bloqueio de Cadastro por Treinador Avulso:** Treinadores autônomos não realizam cadastro direto de menores de 18 anos; o vínculo ocorre mediante cadastro prévio pelo responsável legal (com convite à equipe técnica) ou pelo CT após validação parental.
+1. **Privacidade por padrão:** Partidas novas nascem privadas, perfis ficam ocultos nas buscas até autorização explícita e o autocadastro direto de menores de 18 anos é bloqueado.
+2. **Tutela única (monotutela) e indicação técnica:** Cada atleta menor opera sob validação ou cadastro de **1 único responsável legal ativo**, que indica a equipe técnica via convite e controla separadamente as autorizações de dados esportivos (`DATA` obrigatório), transmissão (`BROADCAST` opcional) e estatísticas agregadas (`STATS` opcional).
+3. **Identidade protegida em visualizações externas:** Em transmissões, links compartilhados ou visualizações por terceiros não envolvidos, o nome do menor é substituído automaticamente pelo pseudônimo **`Atleta #XXXXXX`**.
+4. **Supervisão parental contínua:** O responsável acompanha o histórico de acessos do dependente, controla a habilitação do login e recebe aviso antes da maioridade civil (18 anos), quando a tutela é encerrada automaticamente.
+5. **Bloqueio de cadastro por treinador autônomo:** Treinadores particulares não cadastram menores diretamente; o vínculo só ocorre mediante cadastro pelo responsável legal ou validação via gestor do CT.
 
 #### Estrutura de Clubes e Centros de Treinamento (CTs)
-* **Clube:** Entidade esportiva jurídica principal (ex: Tênis Clube, Academia de Beach Tennis).
+* **Clube:** Entidade esportiva principal (academia ou clube de tênis).
 * **CT (Centro de Treinamento):** Unidade de treinamento operacional vinculada a um clube ou autônoma.
 
-##### Status do Clube / CT:
-* `Pendente`: Cadastro realizado, aguardando validação do suporte ou administrador.
+##### Status do Clube / CT
+* `Pendente`: Cadastro realizado, aguardando validação administrativa.
 * `Ativo`: Entidade homologada e operacional na plataforma.
-* `Suspenso`: Entidade inativada temporariamente (bloqueando a criação de novas partidas).
+* `Suspenso`: Entidade inativada temporariamente, bloqueando novas partidas institucionais.
 
-#### Regras de Vinculação e Proteção de Atletas
-Para evitar que atletas adversários sejam associados incorretamente ao clube do anotador, o sistema impõe quatro categorias de vinculação nos slots de jogo:
+#### Regras de Origem dos Atletas na Escalação
+Para evitar que atletas adversários sejam associados incorretamente ao clube do anotador, cada jogador é classificado em uma de quatro opções:
 
 | Categoria | Descrição e Regra de Governança |
 | :--- | :--- |
-| **Meu clube** | Atleta vinculado ao CT do usuário logado. Novo atleta criado herda automaticamente estado, cidade e clube do CT. |
-| **Outro clube** | Atleta cadastrado em outro CT. Novo atleta criado nessa opção **não recebe vínculo automático** com o CT do anotador. |
+| **Meu clube** | Atleta vinculado ao CT do usuário logado. |
+| **Outro clube** | Atleta cadastrado em outro CT; o registro na partida **não cria vínculo** com o clube do anotador. |
 | **Sem clube** | Atleta autônomo sem vinculação institucional. |
-| **Externo** | Registro de adversários sem conta na plataforma, mantidos em lista reservada para suporte e auditoria. |
+| **Externo** | Adversário sem conta na plataforma, mantido isolado para contagem do placar. |
 
 #### Contas Avulsas
-Profissionais que atuam de forma independente (ex: treinadores autônomos ou personal trainers de tênis) são registrados como **contas avulsas**. Eles possuem permissão para anotar partidas e gerenciar seus atletas, porém sem acesso a painéis de governança de clubes ou aprovação de CTs.
+Treinadores que atuam de forma independente são registrados como contas avulsas: podem anotar partidas e acompanhar atletas autorizados, sem acesso a painéis administrativos de clubes.
 
 #### Leituras Relacionadas
 * [LGPD e ECA Digital: dados de atletas menores no tênis](/artigos/governanca-lgpd-protecao-dados-atletas-menores-tenis)
 * [Governança de atletas e treinadores para gestores de CT](/para-gestores)
 * [Política de Privacidade do RKT](/privacidade)
-
---------------------------------------------------------------------------------
-
-*Módulo atômico: 6-governanca-de-perfis-e-clubes.md*

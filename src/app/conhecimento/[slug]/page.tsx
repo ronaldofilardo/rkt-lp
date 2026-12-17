@@ -58,11 +58,11 @@ export default async function KnowledgeDetailPage({
       {breadcrumb && <JsonLd data={breadcrumb} />}
       <article className="mx-auto max-w-3xl space-y-8 px-3 py-12 sm:px-4 md:py-16 lg:px-6">
         <ContentArticleHeader
-          eyebrow="Módulo de Conhecimento"
+          eyebrow="Base de Conhecimento"
           title={doc.title}
           meta={
             <span>
-              Documento canônico RKT · Atualizado em {doc.mtime.toLocaleDateString('pt-BR')}
+              Base de Conhecimento RKT · Atualizado em {doc.mtime.toLocaleDateString('pt-BR')}
             </span>
           }
         />

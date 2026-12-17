@@ -22,7 +22,8 @@ test('Artigos: getArticleBySlug retorna conteúdo HTML parseado', () => {
   assert.ok(detail !== null);
   assert.equal(detail.slug, slug);
   assert.ok(detail.html.includes('<h1') || detail.html.includes('<h2') || detail.html.includes('<table'));
-  assert.ok(detail.html.includes('BEST_OF_3'));
+  assert.ok(detail.html.includes('Melhor de 3 sets com vantagem'));
+  assert.ok(detail.html.includes('Pro Set 8'));
 });
 
 test('Artigos: schema JSON-LD Article gerado com author Ronaldo e publisher Omni/RKT', () => {
