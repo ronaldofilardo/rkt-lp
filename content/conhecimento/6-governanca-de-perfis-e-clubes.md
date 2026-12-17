@@ -52,6 +52,11 @@ Para evitar que atletas adversários sejam associados incorretamente ao clube do
 #### Contas Avulsas
 Profissionais que atuam de forma independente (ex: treinadores autônomos ou personal trainers de tênis) são registrados como **contas avulsas**. Eles possuem permissão para anotar partidas e gerenciar seus atletas, porém sem acesso a painéis de governança de clubes ou aprovação de CTs.
 
+#### Leituras Relacionadas
+* [LGPD e ECA Digital: dados de atletas menores no tênis](/artigos/governanca-lgpd-protecao-dados-atletas-menores-tenis)
+* [Governança de atletas e treinadores para gestores de CT](/para-gestores)
+* [Política de Privacidade do RKT](/privacidade)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 6-governanca-de-perfis-e-clubes.md*

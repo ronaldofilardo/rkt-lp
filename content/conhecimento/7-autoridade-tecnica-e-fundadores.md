@@ -42,6 +42,11 @@ O time de engenharia da Omni Sistemas traz ao RKT sólidas práticas de desenvol
 #### Contato Institucional e Suporte
 Para parcerias esportivas, homologação de clubes/CTs ou suporte técnico, os canais oficiais estão disponibilizados no rodapé da plataforma e nas telas de suporte institucional do sistema.
 
+#### Leituras Relacionadas
+* [Sobre o RKT e a metodologia STE-DEV](/sobre)
+* [Equipe e fundadores do RKT](/sobre/equipe)
+* [Termos de Uso da plataforma](/termos)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 7-autoridade-tecnica-e-fundadores.md*

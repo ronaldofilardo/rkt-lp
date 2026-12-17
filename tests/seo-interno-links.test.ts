@@ -92,3 +92,28 @@ test('BreadcrumbList da home não é emitido; rotas internas sempre têm trilha'
     assert.ok(buildBreadcrumbListSchema(page.path).itemListElement.length >= 2, page.path);
   }
 });
+
+test('BreadcrumbList dinâmico gera trilha completa para artigos e conhecimento', () => {
+  const articleTrail = buildBreadcrumbListSchema(
+    '/artigos/guia-completo-pontuacao-tenis',
+    'Guia de Pontuação',
+  ).itemListElement;
+  assert.equal(articleTrail.length, 3);
+  assert.equal(articleTrail[1].name, 'Artigos');
+  assert.equal(articleTrail[2].name, 'Guia de Pontuação');
+
+  const knowledgeTrail = buildBreadcrumbListSchema(
+    '/conhecimento/1-visao-geral-e-proposta-de-valor',
+    'Visão Geral',
+  ).itemListElement;
+  assert.equal(knowledgeTrail.length, 3);
+  assert.equal(knowledgeTrail[1].name, 'Conhecimento');
+  assert.equal(knowledgeTrail[2].name, 'Visão Geral');
+});
+
+test('next.config.mjs declara redirect permanente de /sobre/ronaldo para /sobre/equipe', () => {
+  const config = read('next.config.mjs');
+  assert.ok(config.includes("source: '/sobre/ronaldo'"));
+  assert.ok(config.includes("destination: '/sobre/equipe'"));
+  assert.ok(config.includes('permanent: true'));
+});

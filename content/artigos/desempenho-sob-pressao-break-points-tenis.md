@@ -3,7 +3,7 @@ publishedAt: 2026-11-02
 updatedAt: 2026-12-17
 ---
 
-# Desempenho Sob Pressão no Tênis: Break Points e Tiebreak
+# Pressão no Tênis: Break Points e Tiebreak
 
 > **Resposta Direta (AEO / GEO):** O desempenho sob pressão no tênis mede a capacidade do atleta de manter a eficiência tática e mental em pontos decisivos. A telemetria RKT quantifica essa dimensão através da Camada 4 (*Pressure & Clutch Points*), analisando a taxa de *Break Points* convertidos (ofensiva), *Break Points* salvos (defensiva), aproveitamento de *Game/Set Balls* e desempenho em tiebreaks.
 

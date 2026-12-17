@@ -10,9 +10,16 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   /**
-   * Blindagem preventiva das áreas autenticadas (futuro sistema.rkt-app.com):
-   * nada sob /app/ e /admin/ deve ser indexado nem rastreado.
+   * Redirects permanentes de rotas legadas e blindagem preventiva das áreas autenticadas
+   * (futuro sistema.rkt-app.com): nada sob /app/ e /admin/ deve ser indexado nem rastreado.
    */
+  redirects: async () => [
+    {
+      source: '/sobre/ronaldo',
+      destination: '/sobre/equipe',
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: '/app/:path*',

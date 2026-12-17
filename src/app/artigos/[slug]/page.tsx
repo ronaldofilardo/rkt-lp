@@ -52,7 +52,7 @@ export default async function ArticlePage({
     datePublished: publishedIso,
     dateModified: modifiedIso,
   });
-  const breadcrumb = buildBreadcrumbListSchema(`/artigos/${article.slug}`);
+  const breadcrumb = buildBreadcrumbListSchema(`/artigos/${article.slug}`, article.title);
 
   return (
     <ContentShell path={`/artigos/${article.slug}`}>

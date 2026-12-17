@@ -49,7 +49,7 @@ export default async function KnowledgeDetailPage({
     description: doc.description,
     dateModified: isoDate,
   });
-  const breadcrumb = buildBreadcrumbListSchema(`/conhecimento/${doc.slug}`);
+  const breadcrumb = buildBreadcrumbListSchema(`/conhecimento/${doc.slug}`, doc.title);
 
   return (
     <ContentShell path={`/conhecimento/${doc.slug}`}>

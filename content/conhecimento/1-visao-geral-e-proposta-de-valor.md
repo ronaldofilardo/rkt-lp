@@ -54,6 +54,12 @@ O controle de acesso no RKT é estruturado no modelo RBAC (Role-Based Access Con
 * **Não faz parte do MVP:** Transmissão de vídeo ao vivo (streaming de vídeo) e sistema de pagamentos ou e-commerce interno.
 * **Em desenvolvimento (em breve):** Feed público de acompanhamento remoto para pais e torcedores com chave de acesso restrita.
 
+#### Leituras Relacionadas
+* [RKT para atletas de tênis](/para-atletas)
+* [RKT para treinadores e comissões técnicas](/para-treinadores)
+* [RKT para gestores de academias e clubes](/para-gestores)
+* [Planos, degustação gratuita e preços](/planos)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 1-visao-geral-e-proposta-de-valor.md*

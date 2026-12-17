@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { SITE_CONFIG, TITLE_SUFFIX, getCanonicalUrl } from '@/config/site.config';
-import { SEO } from '@/config/seo.config';
+import {
+  ROOT_APPLE_WEB_APP,
+  ROOT_OPEN_GRAPH_BASE,
+  ROOT_ROBOTS,
+  ROOT_TWITTER_BASE,
+  ROOT_VIEWPORT,
+  SEO_IMAGE,
+} from '@/config/root-layout.config';
 import { buildOrganizationSchema } from '@/lib/seo-schema-pages';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { ScrollProgressBar } from '@/components/layout/ScrollProgressBar';
@@ -11,22 +18,7 @@ import {
   serializeJsonLd,
 } from '@/lib/seo-schema';
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0A0F1D' },
-    { media: '(prefers-color-scheme: light)', color: '#F1F5F9' },
-  ],
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
-};
-
-const SEO_IMAGE = {
-  url: SEO.ogImage.path,
-  width: SEO.ogImage.width,
-  height: SEO.ogImage.height,
-  alt: SEO.ogImage.alt,
-};
+export const viewport: Viewport = ROOT_VIEWPORT;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getCanonicalUrl()),
@@ -35,22 +27,15 @@ export const metadata: Metadata = {
     template: `%s${TITLE_SUFFIX}`,
   },
   applicationName: 'RKT',
-  appleWebApp: { title: 'RKT', statusBarStyle: 'default', capable: true },
+  appleWebApp: ROOT_APPLE_WEB_APP,
   description: SITE_CONFIG.description,
   alternates: { canonical: '/' },
   openGraph: {
-    title: SITE_CONFIG.seoTitle,
-    description: SITE_CONFIG.description,
-    url: getCanonicalUrl(),
-    siteName: SITE_CONFIG.name,
-    locale: 'pt_BR',
-    type: 'website',
+    ...ROOT_OPEN_GRAPH_BASE,
     images: [SEO_IMAGE],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: SITE_CONFIG.seoTitle,
-    description: SITE_CONFIG.description,
+    ...ROOT_TWITTER_BASE,
     images: [SEO_IMAGE],
   },
   icons: {
@@ -62,10 +47,7 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: ROOT_ROBOTS,
 };
 
 export default function RootLayout({

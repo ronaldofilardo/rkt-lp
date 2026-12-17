@@ -64,6 +64,11 @@ Cada ação registrada no IndexedDB e sincronizada no servidor armazena uma tril
 | Buscar atletas/clubes fora do cache local | **Não** | Requer consulta ao servidor online. |
 | Criar novos usuários / aprovar CTs | **Não** | Exige validação direta das regras do backend online. |
 
+#### Leituras Relacionadas
+* [PWA offline na quadra: anotação de tênis sem sinal](/artigos/pwa-anotacao-offline-quadras-tenis)
+* [Fluxo de anotação em quadra para treinadores](/para-treinadores)
+* [Planos e cota inicial gratuita](/planos)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 5-arquitetura-pwa-e-registro-offline.md*

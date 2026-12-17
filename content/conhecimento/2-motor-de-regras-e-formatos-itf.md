@@ -58,6 +58,11 @@ Para prevenir ruídos de governança e vínculos incorretos de clubes, o motor e
 * **Sem clube:** Atletas avulsos sem afiliação a centros de treinamento.
 * **Externo:** Registro de adversários em partidas cujos atletas não possuem conta no sistema, visível apenas para painéis operacionais e de suporte.
 
+#### Leituras Relacionadas
+* [Formatos oficiais de tênis ITF: Melhor de 3 e Pro 8](/artigos/formatos-oficiais-itf-tenis)
+* [Guia completo de pontuação no tênis](/artigos/guia-completo-pontuacao-tenis)
+* [Glossário técnico de estatísticas de tênis](/glossario)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 2-motor-de-regras-e-formatos-itf.md*

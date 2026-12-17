@@ -59,6 +59,11 @@ Os dados da matriz tática alimentam relatórios comparativos que permitem:
 3. **Ajuste da Estratégia por Faixa de Rali:** Descobrir se o atleta perde mais pontos em ralis curtos (`1–4`) por falta de saque ou em ralis longos (`9+`) por precipitação tática.
 4. **Volume de Erros sob Efeito:** Identificar a receptividade e o controle do atleta contra bolas com `slice` ou `topspin`.
 
+#### Leituras Relacionadas
+* [Erro não forçado vs. erro forçado no tênis](/artigos/erro-nao-forcado-vs-erro-forcado-tenis)
+* [Guia de estatísticas de tênis e métricas táticas](/guia/estatisticas-de-tenis)
+* [Glossário técnico de fundamentos e golpes](/glossario)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 4-matriz-tatica-de-golpes-e-ralis.md*

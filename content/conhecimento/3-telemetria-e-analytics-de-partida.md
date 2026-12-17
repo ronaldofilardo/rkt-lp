@@ -83,6 +83,11 @@ Mapeia a oscilação emocional e as viradas durante o confronto:
 * **Projeção em Tempo Real:** Feed otimizado e leve consumido por placares públicos de transmissão ou acompanhamento remoto de torcedores.
 * **Governança LGPD e ECA Digital:** Anonimização automática do nome de atletas menores de 18 anos sem autorização explícita (exibindo apenas as iniciais "A. S.") e ocultação estrita de notas táticas ou áudios confidenciais gravados pelo treinador.
 
+#### Leituras Relacionadas
+* [Guia de estatísticas de tênis no RKT](/guia/estatisticas-de-tenis)
+* [Estatísticas de saque: eficiência de 1º e 2º serviço](/artigos/estatisticas-saque-eficiencia-segundo-servico)
+* [Pressão no tênis: break points e tiebreak](/artigos/desempenho-sob-pressao-break-points-tenis)
+
 --------------------------------------------------------------------------------
 
 *Módulo atômico: 3-telemetria-e-analytics-de-partida.md*
