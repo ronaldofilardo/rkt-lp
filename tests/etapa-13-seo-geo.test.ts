@@ -130,8 +130,8 @@ test('SoftwareApplication: featureList, audience, inLanguage, subcategoria', () 
     offers?: Array<{ price?: string; priceSpecification?: Array<{ unitCode?: string }> }>;
   };
   assert.equal(offers['@type'], 'AggregateOffer');
-  assert.equal(offers.offerCount, 6);
-  assert.equal(offers.offers?.length, 6);
+  assert.equal(offers.offerCount, 8);
+  assert.equal(offers.offers?.length, 8);
   assert.equal(offers.highPrice, '4999.99');
   assert.equal(offers.offers?.[0]?.price, '0');
   assert.deepEqual(

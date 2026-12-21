@@ -1,67 +1,8 @@
 import type { PricingPlan } from '@/types/pricing.types';
+import { INDIVIDUAL_PRICING_PLANS } from './pricing-individual-plans.data';
+import { PRO_PRICING_PLANS } from './pricing-pro-plans.data';
 
 export const PRICING_PLANS: readonly PricingPlan[] = [
-  {
-    code: 'ATLETA_PRO',
-    name: 'Atleta Pro',
-    category: 'Atleta',
-    profile: 'ATLETA',
-    monthlyPrice: 19.99,
-    annualPrice: 199.99,
-    description:
-      'Partidas ilimitadas, análise avançada de golpes, histórico completo e notas de áudio.',
-    athletesQuota: 1,
-    coachesQuota: 0,
-    extraAthletePrice: null,
-  },
-  {
-    code: 'COACH_START',
-    name: 'Coach Start',
-    category: 'Treinador',
-    profile: 'TREINADOR',
-    monthlyPrice: 49.99,
-    annualPrice: 499.99,
-    description: '1 treinador + até 5 atletas ativos.',
-    athletesQuota: 5,
-    coachesQuota: 1,
-    extraAthletePrice: 7.9,
-  },
-  {
-    code: 'COACH_PRO',
-    name: 'Coach Pro',
-    category: 'Treinador',
-    profile: 'TREINADOR',
-    monthlyPrice: 79.99,
-    annualPrice: 799.99,
-    description: '1 treinador + até 10 atletas ativos.',
-    athletesQuota: 10,
-    coachesQuota: 1,
-    extraAthletePrice: 7.9,
-    highlighted: true,
-  },
-  {
-    code: 'CT_PERFORMANCE',
-    name: 'Academia Performance',
-    category: 'Academia',
-    profile: 'GESTOR',
-    monthlyPrice: 299.99,
-    annualPrice: 2999.99,
-    description:
-      'Até 5 treinadores + até 25 atletas ativos. Painel administrativo e relatórios da Academia.',
-    athletesQuota: 25,
-    coachesQuota: 5,
-    extraAthletePrice: 5.9,
-  },
-  {
-    code: 'CT_FULL',
-    name: 'Academia Full',
-    category: 'Academia',
-    profile: 'GESTOR',
-    monthlyPrice: 499.99,
-    annualPrice: 4999.99,
-    description: 'Até 10 treinadores + até 50 atletas ativos.',
-    athletesQuota: 50,
-    coachesQuota: 10,
-    extraAthletePrice: 4.9,
-  },
+  ...INDIVIDUAL_PRICING_PLANS,
+  ...PRO_PRICING_PLANS,
 ] as const;

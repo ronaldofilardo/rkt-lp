@@ -27,7 +27,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'modelo-acesso',
     question: 'Como funciona a cota de uso e o modelo de acesso?',
     answer:
-      'Atletas, treinadores particulares e anotadores contam com uma cota de 5 partidas para utilizar o sistema sem custos e avaliar as estatísticas de partida na prática, sem cartão de crédito. Para uso contínuo, há planos mensais e anuais a partir de R$ 19,99/mês para atleta, treinador e academia.',
+      'Atletas, treinadores particulares e anotadores contam com uma cota de 5 partidas para utilizar o sistema sem custos e avaliar as estatísticas de partida na prática, sem cartão de crédito. Para uso contínuo, há planos mensais e anuais a partir de R$ 19,99/mês para atleta, responsável, família, treinador e academia.',
   },
   {
     id: 'uso-web-imediato',

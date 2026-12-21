@@ -41,6 +41,8 @@ O RKT é uma plataforma digital para anotação de partidas de tênis, voltada a
 
 - **Degustação inicial:** cota de 5 partidas sem custos e sem cartão de crédito para atletas, treinadores particulares e anotadores.
 - **Atleta Pro (`ATLETA_PRO`):** R$ 19,99/mês (ou R$ 199,99/ano) — 1 atleta, 0 treinadores. Partidas ilimitadas, análise avançada de golpes, histórico completo e notas de áudio.
+- **Responsável Pro (`RESPONSAVEL_PRO`):** R$ 19,99/mês (ou R$ 199,99/ano) — uso exclusivo do responsável (sem contas independentes de dependentes). O responsável cria e anota partidas ilimitadas para acompanhar a evolução dos filhos.
+- **Família (`FAMILY`):** R$ 29,99/mês (ou R$ 299,99/ano) — responsável + até 3 dependentes independentes com acesso completo (Atleta Pro).
 - **Coach Start (`COACH_START`):** R$ 49,99/mês (ou R$ 499,99/ano) — 1 treinador + até 5 atletas ativos (atleta extra +R$ 7,90).
 - **Coach Pro (`COACH_PRO`):** R$ 79,99/mês (ou R$ 799,99/ano) — 1 treinador + até 10 atletas ativos (atleta extra +R$ 7,90).
 - **Academia Performance (`CT_PERFORMANCE`):** R$ 299,99/mês (ou R$ 2.999,99/ano) — até 5 treinadores + até 25 atletas ativos (atleta extra +R$ 5,90). Painel administrativo e relatórios da Academia.

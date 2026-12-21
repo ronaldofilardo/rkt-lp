@@ -49,8 +49,26 @@ export function buildPlanSignupUrl(plan: PricingPlan, cycle: BillingCycle): stri
   });
 }
 
+export function isGuardianPlan(plan: PricingPlan): boolean {
+  return plan.category === 'Responsável';
+}
+
+export function formatPlanQuotaCell(plan: PricingPlan): string {
+  if (isGuardianPlan(plan)) {
+    return plan.athletesQuota === 0 ? 'Só responsável' : `${plan.athletesQuota} dependentes`;
+  }
+  return String(plan.athletesQuota);
+}
+
 export function formatPlansSummaryForLlms(): string {
   return PRICING_PLANS.map((plan) => {
+    if (isGuardianPlan(plan)) {
+      const guardianQuota =
+        plan.athletesQuota === 0
+          ? 'uso exclusivo do responsável (sem contas independentes de dependentes)'
+          : `${plan.athletesQuota} dependente(s) independente(s)`;
+      return `- **${plan.name}** (${plan.category}): ${formatBrlPrice(plan.monthlyPrice)}/mês ou ${formatBrlPrice(plan.annualPrice)}/ano — ${guardianQuota}. ${plan.description}`;
+    }
     const extra =
       plan.extraAthletePrice !== null
         ? `; atleta extra +${formatBrlPrice(plan.extraAthletePrice)}`

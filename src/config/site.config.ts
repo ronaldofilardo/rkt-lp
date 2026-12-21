@@ -2,7 +2,7 @@ import { SEO } from './seo.config';
 import { COMPANY } from './entity.config';
 import type { BillingCycle, PlanCode } from '@/types/pricing.types';
 
-export type UserProfile = 'ATLETA' | 'TREINADOR' | 'GESTOR' | 'ESPECTADOR';
+export type UserProfile = 'ATLETA' | 'RESPONSAVEL' | 'TREINADOR' | 'GESTOR' | 'ESPECTADOR';
 
 /** Sufijo canônico das tags de título (`template` do root layout). Marca canônica: RKT. */
 export const TITLE_SUFFIX = ' | RKT';

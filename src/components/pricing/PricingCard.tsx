@@ -1,5 +1,6 @@
-import { buildPlanSignupUrl, formatBrlPrice, getPlanDisplayPrice } from '@/lib/pricing';
+import { buildPlanSignupUrl, getPlanDisplayPrice } from '@/lib/pricing';
 import type { BillingCycle, PricingPlan } from '@/types/pricing.types';
+import { PricingCardQuotas } from './PricingCardQuotas';
 
 interface Props {
   plan: PricingPlan;
@@ -60,22 +61,7 @@ export function PricingCard({ plan, cycle }: Props) {
         {plan.description}
       </p>
 
-      <ul className="flex-1 space-y-1.5 text-sm text-telemetry-text-muted">
-        <li>
-          Cota atletas: <strong className="text-telemetry-text-primary">{plan.athletesQuota}</strong>
-        </li>
-        <li>
-          Cota treinadores: <strong className="text-telemetry-text-primary">{plan.coachesQuota}</strong>
-        </li>
-        {plan.extraAthletePrice !== null ? (
-          <li>
-            Atleta extra:{' '}
-            <strong className="text-telemetry-text-primary">
-              +{formatBrlPrice(plan.extraAthletePrice)}
-            </strong>
-          </li>
-        ) : null}
-      </ul>
+      <PricingCardQuotas plan={plan} />
 
       <div className="mt-auto space-y-2">
         <a

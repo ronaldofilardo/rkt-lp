@@ -2,12 +2,14 @@ import type { UserProfile } from '@/config/site.config';
 
 export type PlanCode =
   | 'ATLETA_PRO'
+  | 'RESPONSAVEL_PRO'
+  | 'FAMILY'
   | 'COACH_START'
   | 'COACH_PRO'
   | 'CT_PERFORMANCE'
   | 'CT_FULL';
 
-export type PlanCategory = 'Atleta' | 'Treinador' | 'Academia';
+export type PlanCategory = 'Atleta' | 'Responsável' | 'Treinador' | 'Academia';
 
 export type BillingCycle = 'mensal' | 'anual';
 

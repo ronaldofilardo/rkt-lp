@@ -1,5 +1,5 @@
 import { PRICING_PLANS } from '@/data/pricing-plans.data';
-import { formatBrlPrice } from '@/lib/pricing';
+import { formatBrlPrice, formatPlanQuotaCell, isGuardianPlan } from '@/lib/pricing';
 
 const TH =
   'border-b border-telemetry-border/10 px-3 py-3 text-left font-mono text-sm-extra uppercase tracking-widest text-telemetry-volt';
@@ -18,7 +18,7 @@ export function PricingComparisonTable() {
             <th scope="col" className={TH}>Perfil</th>
             <th scope="col" className={TH}>Mensal</th>
             <th scope="col" className={TH}>Anual</th>
-            <th scope="col" className={TH}>Atletas</th>
+            <th scope="col" className={TH}>Atletas / Dependentes</th>
             <th scope="col" className={TH}>Treinadores</th>
             <th scope="col" className={TH}>Atleta extra</th>
           </tr>
@@ -32,8 +32,8 @@ export function PricingComparisonTable() {
               <td className={TD}>{plan.category}</td>
               <td className={TD}>{formatBrlPrice(plan.monthlyPrice)}</td>
               <td className={TD}>{formatBrlPrice(plan.annualPrice)}</td>
-              <td className={TD}>{plan.athletesQuota}</td>
-              <td className={TD}>{plan.coachesQuota}</td>
+              <td className={TD}>{formatPlanQuotaCell(plan)}</td>
+              <td className={TD}>{isGuardianPlan(plan) ? '—' : plan.coachesQuota}</td>
               <td className={TD}>
                 {plan.extraAthletePrice !== null ? `+${formatBrlPrice(plan.extraAthletePrice)}` : '—'}
               </td>

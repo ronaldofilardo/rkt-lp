@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 const PRICING_FILES = [
   'src/components/pricing/**/*.{ts,tsx}',
   'src/lib/pricing.ts',
-  'src/data/pricing-plans.data.ts',
+  'src/data/pricing-*.data.ts',
   'src/data/content/pricing.data.ts',
   'src/types/pricing.types.ts',
   'src/app/planos/**/*.{ts,tsx}',

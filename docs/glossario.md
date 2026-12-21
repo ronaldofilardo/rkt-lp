@@ -18,7 +18,7 @@ Toda entidade de negócio, operação e rótulo de interface deve constar neste 
 |---|---|---|---|
 | Marca da plataforma | `rkt` | RKT Tennis | Plataforma de inteligência e telemetria tática para o tênis. |
 | Empresa responsável | `omni-sistemas` | Omni Sistemas | Empresa desenvolvedora e detentora da marca RKT. |
-| Perfil de usuário | `user-profile` | Perfil | Categoria de atleta no ecossistema: ATLETA, TREINADOR, GESTOR, ESPECTADOR. |
+| Perfil de usuário | `user-profile` | Perfil | Categoria de usuário no ecossistema: ATLETA, RESPONSAVEL, TREINADOR, GESTOR, ESPECTADOR. |
 | Página dedicada do perfil | `profile-page` | Página dedicada | Rota interna `/para-atletas`, `/para-treinadores`, `/para-gestores`. |
 | Partida de tênis | `match` | Partida | Registro de uma partida jogada com dados de telemetria (placar, duração, saque, devolução). |
 | Telemetria | `telemetry` | Telemetria | Conjunto de métricas táticas capturadas durante uma partida (saque, rally, pontos de pressão). |
@@ -26,9 +26,9 @@ Toda entidade de negócio, operação e rótulo de interface deve constar neste 
 | Origem de CTA | `cta-origin` | Origem | Parâmetro de rastreamento (`origem`) que identifica de qual elemento da LP o cadastro se originou. |
 | Cadastro | `signup` | Criar conta | Ação de criação de usuário no sistema principal via URL com parâmetros de perfil e origem. |
 | Login | `login` | Entrar / Já tenho conta | Ação de autenticação no sistema principal (`/login`). |
-| Plano de assinatura | `pricing-plan` | Plano | Nível comercial de acesso contínuo (`ATLETA_PRO`, `COACH_START`, `COACH_PRO`, `CT_PERFORMANCE`, `CT_FULL`). |
+| Plano de assinatura | `pricing-plan` | Plano | Nível comercial de acesso contínuo (`ATLETA_PRO`, `RESPONSAVEL_PRO`, `FAMILY`, `COACH_START`, `COACH_PRO`, `CT_PERFORMANCE`, `CT_FULL`). |
 | Ciclo de cobrança | `billing-cycle` | Ciclo de cobrança | Periodicidade do plano exibida na interface (`mensal` ou `anual`). |
-| Cota do plano | `plan-quota` | Cota | Quantidade máxima de atletas ativos e treinadores incluídos no plano. |
+| Cota do plano | `plan-quota` | Cota | Quantidade máxima de atletas ativos, dependentes independentes e treinadores incluídos no plano. |
 | Atleta extra | `extra-athlete` | Atleta extra | Valor adicional mensal cobrado por atleta ativo além da cota incluída no plano. |
 
 ---
