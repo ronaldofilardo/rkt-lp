@@ -1,9 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { AUDIENCE_ANSWER } from '@/data/section-answers.data';
 import { AudienceTabs } from './AudienceTabs';
-import { AudienceTable } from './AudienceTable';
+import { AudienceFolderGrid } from './AudienceFolderGrid';
 import { AudienceSupportRoles } from './AudienceSupportRoles';
 
 const DISCLAIMER = (
@@ -27,9 +28,22 @@ export function TargetAudience() {
     <section
       id="para-quem"
       aria-labelledby="para-quem-title"
-      className="border-b border-telemetry-border/10 bg-telemetry-surface px-3 py-12 sm:px-4 md:py-16 lg:px-6 lg:py-24"
+      className="relative overflow-hidden border-b border-telemetry-border/10 bg-telemetry-surface px-3 py-12 sm:px-4 md:py-16 lg:px-6 lg:py-24"
     >
-      <div className="mx-auto max-w-container space-y-8">
+      <Image
+        src="/images/audience-court-bg.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center"
+        aria-hidden="true"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-telemetry-base/85 via-telemetry-base/45 to-telemetry-base/90"
+      />
+
+      <div className="relative mx-auto max-w-container space-y-8">
         <header className="reveal space-y-2">
           <p className="font-mono text-xs uppercase tracking-widest text-telemetry-volt">
             Para quem
@@ -48,7 +62,7 @@ export function TargetAudience() {
         {isMobile ? (
           <AudienceTabs activeTab={activeTab} setActiveTab={setActiveTab} />
         ) : (
-          <AudienceTable />
+          <AudienceFolderGrid />
         )}
 
         <AudienceSupportRoles />

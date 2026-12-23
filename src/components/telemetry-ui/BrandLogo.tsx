@@ -33,6 +33,7 @@ export function BrandLogo({
         alt={SITE_CONFIG.name}
         width={config.width}
         height={config.height}
+        style={{ width: 'auto' }}
         className={`${config.className} object-contain drop-shadow-sm transition-transform duration-200 hover:scale-105`}
         priority={priority}
       />

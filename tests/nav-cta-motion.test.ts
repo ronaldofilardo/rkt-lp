@@ -6,10 +6,10 @@ import { join } from 'node:path';
 const root = join(import.meta.dirname, '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 
-test('FAQ está configurado em 3 colunas e ocupa container amplo', () => {
+test('FAQ está configurado em pilha vertical de cards transparentes', () => {
   const src = read('src/components/faq/FAQ.tsx');
-  assert.ok(src.includes('md:grid-cols-3'), 'deve ter 3 colunas em tela md/desktop');
-  assert.ok(!src.includes('max-w-2xl'), 'não deve restringir o container de 3 colunas a max-w-2xl');
+  assert.ok(src.includes('flex-col') && src.includes('lg:-space-y-3'), 'deve empilhar os cards verticalmente');
+  assert.ok(!src.includes('Perguntas frequentes'), 'não deve repetir subtítulo abaixo de Dúvidas frequentes');
 });
 
 test('FinalCTA alinha elementos sem deslocamento órfão', () => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LinkIcon, CheckIcon } from './ShareIcons';
 
 const REF_URL = 'https://sistema.rkt-app.com/signup';
@@ -15,13 +15,21 @@ interface Props {
 
 export function CopyButton({ onStatusChange }: Props) {
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
 
   async function handleCopy() {
     try {
       await copyLink();
       setCopied(true);
       onStatusChange('Link copiado com sucesso!');
-      setTimeout(() => setCopied(false), 2000);
+      if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       onStatusChange('Não foi possível copiar automaticamente — tente novamente.');
     }
@@ -31,7 +39,7 @@ export function CopyButton({ onStatusChange }: Props) {
     <button
       type="button"
       onClick={handleCopy}
-      className="relative rounded-full bg-telemetry-blue px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-telemetry-blue-light active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
+      className="relative min-w-[11.75rem] rounded-full bg-telemetry-blue px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-telemetry-blue-light active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue-light"
       aria-label={copied ? 'Link copiado' : 'Copiar link do RKT'}
     >
       <span className="flex items-center justify-center transition-opacity duration-200 ease-out">

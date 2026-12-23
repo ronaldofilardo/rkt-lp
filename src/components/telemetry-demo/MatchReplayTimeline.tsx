@@ -36,7 +36,7 @@ export function MatchReplayTimeline({ visibleEvents, p1, p2, isFinished }: Props
       </div>
 
       <div
-        className="divide-y divide-telemetry-border/5 px-4"
+        className="h-[248px] divide-y divide-telemetry-border/5 overflow-y-auto px-4 [scrollbar-width:thin]"
         aria-label="Linha do tempo de pontos"
       >
         {visibleEvents.length === 0 ? (

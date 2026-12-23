@@ -1,5 +1,6 @@
 import { buildPlanSignupUrl, getPlanDisplayPrice } from '@/lib/pricing';
 import type { BillingCycle, PricingPlan } from '@/types/pricing.types';
+import { PricingAnimatedPrice } from './PricingAnimatedPrice';
 import { PricingCardQuotas } from './PricingCardQuotas';
 
 interface Props {
@@ -22,7 +23,7 @@ export function PricingCard({ plan, cycle }: Props) {
   return (
     <article
       aria-label={`Plano ${plan.name}`}
-      className={`flex h-full flex-col gap-4 rounded-2xl border bg-telemetry-card p-5 sm:p-6 ${cardBorder}`}
+      className={`flex h-full flex-col gap-3 rounded-2xl border bg-telemetry-card p-4 sm:gap-3.5 sm:p-5 ${cardBorder}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -39,12 +40,11 @@ export function PricingCard({ plan, cycle }: Props) {
       </div>
 
       <div className="space-y-1">
-        <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span className="text-3xl font-extrabold tracking-tight text-telemetry-text-primary">
-            {price.formatted}
-          </span>
-          <span className="text-sm text-telemetry-text-muted">{price.periodLabel}</span>
-        </p>
+        <PricingAnimatedPrice
+          formattedPrice={price.formatted}
+          billingCycle={cycle}
+          periodLabel={price.periodLabel}
+        />
         <p className="font-mono text-xs text-telemetry-text-muted">
           <a
             href={altSignupUrl}
@@ -57,7 +57,7 @@ export function PricingCard({ plan, cycle }: Props) {
         </p>
       </div>
 
-      <p className="border-b border-telemetry-border/10 pb-4 text-sm leading-relaxed text-telemetry-text-muted">
+      <p className="border-b border-telemetry-border/10 pb-3 text-sm leading-relaxed text-telemetry-text-muted">
         {plan.description}
       </p>
 
@@ -69,7 +69,7 @@ export function PricingCard({ plan, cycle }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Experimentar plano ${plan.name} agora`}
-          className={`block rounded-full px-4 py-2.5 text-center text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue ${ctaClass}`}
+          className={`block rounded-full px-4 py-2 text-center text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue ${ctaClass}`}
         >
           Experimentar agora
         </a>

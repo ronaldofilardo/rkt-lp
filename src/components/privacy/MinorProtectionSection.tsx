@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   MINOR_PROTECTION_LINKS,
@@ -28,20 +29,32 @@ export function MinorProtectionSection() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {MINOR_PROTECTION_PROOFS.map((proof, i) => (
-            <article
-              key={proof.id}
-              className={`reveal reveal-delay-${Math.min(i, 3)} rounded-2xl border border-telemetry-border/10 bg-telemetry-card p-5 sm:p-6`}
-            >
-              <h3 className="text-base font-semibold text-telemetry-text-primary">
-                {proof.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-telemetry-text-muted">
-                {proof.description}
-              </p>
-            </article>
-          ))}
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="reveal relative aspect-[16/10] overflow-hidden rounded-2xl border border-telemetry-border/15 bg-telemetry-card lg:aspect-auto lg:min-h-[320px]">
+            <Image
+              src="/images/minor-protection-court.jpg"
+              alt="Responsável conversando com criança atleta de tênis na quadra de saibro"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover object-top"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {MINOR_PROTECTION_PROOFS.map((proof, i) => (
+              <article
+                key={proof.id}
+                className={`reveal reveal-delay-${Math.min(i, 3)} rounded-2xl border border-telemetry-border/10 bg-telemetry-card p-5 sm:p-6`}
+              >
+                <h3 className="text-base font-semibold text-telemetry-text-primary">
+                  {proof.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-telemetry-text-muted">
+                  {proof.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-4 text-xs font-medium">

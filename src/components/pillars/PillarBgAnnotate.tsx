@@ -10,7 +10,7 @@ export function PillarBgAnnotate() {
       viewBox="0 0 200 120"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="pillar-card-bg"
+      className="pillar-card-bg opacity-35"
       preserveAspectRatio="xMidYMid slice"
     >
       {/* Linhas de rali: ida e volta em V */}

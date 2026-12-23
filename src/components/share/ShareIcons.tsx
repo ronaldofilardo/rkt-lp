@@ -28,7 +28,7 @@ export function CheckIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <polyline points="20 6 9 17 4 12" />
+      <polyline className="icon-draw-check" pathLength="1" points="20 6 9 17 4 12" />
     </svg>
   );
 }

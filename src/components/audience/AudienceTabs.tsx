@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { AUDIENCE_CARDS } from '@/data/audience.data';
 import { buildSignupUrl } from '@/config/site.config';
+import { AudienceTabList } from './AudienceTabList';
 
 interface Props {
   activeTab: number;
@@ -14,37 +15,14 @@ export function AudienceTabs({ activeTab, setActiveTab }: Props) {
 
   return (
     <div className="reveal reveal-delay-1">
-      <div
-        role="tablist"
-        aria-label="Perfis do RKT"
-        className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {AUDIENCE_CARDS.map((c, i) => (
-          <button
-            key={c.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === i}
-            aria-controls={`panel-${c.id}`}
-            id={`tab-${c.id}`}
-            onClick={() => setActiveTab(i)}
-            className={`flex-shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-blue min-h-[44px] min-w-[120px] ${
-              activeTab === i
-                ? 'bg-telemetry-volt text-black shadow-[0_0_0_1px_rgba(204,255,0,0.3)]'
-                : 'bg-telemetry-card border border-telemetry-border/10 text-telemetry-text-primary hover:border-telemetry-border/30'
-            }`}
-          >
-            {c.title}
-          </button>
-        ))}
-      </div>
+      <AudienceTabList activeTab={activeTab} setActiveTab={setActiveTab} />
 
       <div
         role="tabpanel"
         id={`panel-${card.id}`}
         aria-labelledby={`tab-${card.id}`}
         key={card.id}
-        className="audience-tab-pane mt-6 space-y-4 rounded-2xl border border-telemetry-border/10 bg-telemetry-card p-5"
+        className="audience-tab-pane mt-6 space-y-4 rounded-2xl border border-telemetry-border/20 bg-telemetry-card/75 p-5 backdrop-blur-md"
       >
         <dl className="space-y-4">
           <div className="space-y-3">

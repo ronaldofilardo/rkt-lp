@@ -53,9 +53,9 @@
     --telemetry-elevated: 248 250 252;
     --telemetry-active: 226 232 240;
     --telemetry-border: 15 23 42;
-    --telemetry-text-primary: 15 23 42;
-    --telemetry-text-muted: 100 116 139;
-    --telemetry-volt: 101 163 13;
+    --telemetry-text-primary: 2 6 23;
+    --telemetry-text-muted: 51 65 85;
+    --telemetry-volt: 63 98 18;
     --telemetry-blue: 37 99 235;
     --telemetry-blue-light: 59 130 246;
     --telemetry-orange: 234 88 12;
@@ -85,9 +85,9 @@ body[data-theme="light"] {
   --telemetry-elevated: 248 250 252;
   --telemetry-active: 226 232 240;
   --telemetry-border: 15 23 42;
-  --telemetry-text-primary: 15 23 42;
-  --telemetry-text-muted: 100 116 139;
-  --telemetry-volt: 101 163 13;
+  --telemetry-text-primary: 2 6 23;
+  --telemetry-text-muted: 51 65 85;
+  --telemetry-volt: 63 98 18;
   --telemetry-blue: 37 99 235;
   --telemetry-blue-light: 59 130 246;
   --telemetry-orange: 234 88 12;
@@ -165,14 +165,6 @@ a {
 }
 details[open] .faq-body {
   transition: grid-template-rows var(--rkt-dur-base) var(--rkt-ease-rally) !important;
-}
-
-/* Hero CTA: transform + box-shadow rápidos no hover */
-.hero-cta-button {
-  transition:
-    transform     var(--rkt-dur-fast) var(--rkt-ease-bounce),
-    box-shadow    var(--rkt-dur-base) var(--rkt-ease-rally),
-    border-color  var(--rkt-dur-base) var(--rkt-ease-rally) !important;
 }
 
 /* Hero Serve Card */
@@ -934,7 +926,27 @@ html {
 .hero-chip-2 { animation-delay: 100ms; }
 .hero-chip-3 { animation-delay: 160ms; }
 
-/* 2. Wipe de máscara no H1 */
+/* 2. Revelação por máscara no H1 (linhas + palavras em volt) */
+@keyframes hero-line-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.hero-line-mask {
+  will-change: clip-path, transform;
+  animation: hero-line-mask var(--rkt-dur-slow) var(--rkt-ease-rally) both;
+}
+
+.hero-line-mask-delay {
+  animation-delay: 140ms;
+}
+
 @keyframes hero-word-wipe {
   from {
     clip-path: inset(0 100% 0 0);
@@ -956,19 +968,77 @@ html {
   animation-delay: 240ms;
 }
 
-/* 3. CTA primário do Hero */
+/* 3. CTA primário do Hero (regra única) */
+@keyframes hero-cta-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-cta-sheen {
+  from { transform: translateX(-125%); }
+  to { transform: translateX(125%); }
+}
+
+.hero-cta-group {
+  animation: hero-cta-in var(--rkt-dur-base) var(--rkt-ease-rally) 260ms both;
+}
+
 .hero-cta-button {
   position: relative;
   overflow: hidden;
+  background-image: linear-gradient(
+    180deg,
+    rgb(var(--telemetry-blue-light)) 0%,
+    rgb(var(--telemetry-blue)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px -8px rgba(var(--telemetry-blue), 0.65);
   transition:
     transform var(--rkt-dur-fast) var(--rkt-ease-bounce),
     box-shadow var(--rkt-dur-base) var(--rkt-ease-rally),
-    border-color var(--rkt-dur-base) var(--rkt-ease-rally);
+    border-color var(--rkt-dur-base) var(--rkt-ease-rally) !important;
+}
+
+.hero-cta-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 75%
+  );
+  transform: translateX(-125%);
+  animation: hero-cta-sheen 720ms var(--rkt-ease-rally) 650ms 1 both;
 }
 
 .hero-cta-button:hover {
-  box-shadow: inset 0 0 0 1px rgb(var(--telemetry-volt)), 0 0 16px -2px rgba(var(--telemetry-volt), 0.25);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 26px -6px rgba(var(--telemetry-volt), 0.34);
   border-color: rgb(var(--telemetry-volt));
+}
+
+.hero-cta-button:hover::after {
+  animation: hero-cta-sheen 520ms var(--rkt-ease-rally) 1 both;
+}
+
+.hero-cta-arrow {
+  transition: transform var(--rkt-dur-fast) var(--rkt-ease-bounce) !important;
+}
+
+.hero-cta-button:hover .hero-cta-arrow {
+  transform: translateX(4px);
 }
 
 .hero-cta-button:active {
@@ -1050,6 +1120,8 @@ html {
 /* Fallback de acessibilidade (prefers-reduced-motion) para todos os efeitos do Hero */
 @media (prefers-reduced-motion: reduce) {
   .hero-chip,
+  .hero-line-mask,
+  .hero-line-mask-delay,
   .hero-word-wipe,
   .hero-word-wipe-delay,
   .scoreboard-animated .scoreboard-row-0,
@@ -1063,9 +1135,16 @@ html {
     text-shadow: none !important;
   }
 
+  .hero-cta-group,
+  .hero-cta-button::after,
+  .hero-cta-button:hover::after,
   .hero-cta-button:hover,
   .hero-cta-button:active,
+  .hero-cta-arrow,
   .hero-serve-card:hover {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 }
@@ -1245,5 +1324,236 @@ body[data-theme="light"] .card-spotlight::after {
   .card-spotlight::after {
     display: none !important;
     opacity: 0 !important;
+  }
+}
+
+/* ── Micro-interações EGM (Fatias 1–4) ─────────────────────── */
+@keyframes share-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.share-toast {
+  transform: translate(-50%, 16px) scale(0.96);
+  opacity: 0;
+  transition:
+    transform var(--rkt-dur-fast) var(--rkt-ease-exit),
+    opacity var(--rkt-dur-fast) var(--rkt-ease-exit);
+}
+
+.share-toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  animation: share-toast-in var(--rkt-dur-base) var(--rkt-ease-bounce) both;
+}
+
+.share-toast-hidden {
+  opacity: 0;
+  transform: translate(-50%, 12px) scale(0.97);
+}
+
+.sliding-pill {
+  transition: clip-path var(--rkt-dur-base) var(--rkt-ease-bounce);
+}
+
+@keyframes price-swap-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.price-swap-enter {
+  animation: price-swap-enter 220ms var(--rkt-ease-rally) both;
+}
+
+@keyframes stroke-draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.icon-draw-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: stroke-draw-in 260ms var(--rkt-ease-rally) both;
+}
+
+.icon-draw-watch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: stroke-draw-in var(--rkt-dur-slow) var(--rkt-ease-rally) both;
+}
+
+.audience-folder-card {
+  transition:
+    transform var(--rkt-dur-base) var(--rkt-ease-rally),
+    background-color var(--rkt-dur-base) var(--rkt-ease-rally),
+    border-color var(--rkt-dur-base) var(--rkt-ease-rally),
+    box-shadow var(--rkt-dur-base) var(--rkt-ease-rally) !important;
+}
+
+html[data-theme="light"] .audience-folder-card,
+body[data-theme="light"] .audience-folder-card {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="light"] .audience-folder-card:hover,
+body[data-theme="light"] .audience-folder-card:hover {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="light"] .faq-stack-card,
+body[data-theme="light"] .faq-stack-card {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .faq-stack-card:hover,
+body[data-theme="light"] .faq-stack-card:hover,
+html[data-theme="light"] .faq-stack-card[open],
+body[data-theme="light"] .faq-stack-card[open] {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+.pricing-carousel-stage {
+  perspective: 1200px;
+}
+
+.pricing-carousel-slot {
+  transform-style: preserve-3d;
+  transition:
+    transform 460ms var(--rkt-ease-rally),
+    opacity 340ms var(--rkt-ease-rally) !important;
+  will-change: transform, opacity;
+}
+
+.faq-stack-card {
+  transition:
+    transform var(--rkt-dur-base) var(--rkt-ease-bounce),
+    background-color var(--rkt-dur-base) var(--rkt-ease-rally),
+    border-color var(--rkt-dur-base) var(--rkt-ease-rally),
+    box-shadow var(--rkt-dur-base) var(--rkt-ease-rally) !important;
+}
+
+/* Opção A: Borda orbital volt girando (Header "Criar conta") */
+@keyframes cta-orbit-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.cta-orbit-wrap {
+  position: relative;
+  overflow: hidden;
+  background: rgba(var(--telemetry-blue), 0.35);
+}
+
+.cta-orbit-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(var(--telemetry-volt)) 70deg,
+    rgb(var(--telemetry-blue-light)) 130deg,
+    transparent 190deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: cta-orbit-spin 2.8s linear infinite;
+  pointer-events: none;
+}
+
+/* Opção B: Anel de radar + sheen contínuo (MobileStickyCTA "Criar conta") */
+@keyframes cta-radar-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.06, 1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes cta-attention-sheen {
+  0%, 45% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.cta-radar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--telemetry-volt));
+  pointer-events: none;
+  animation: cta-radar-ring 2.2s ease-out infinite;
+}
+
+.cta-radar-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  animation: cta-attention-sheen 2.8s var(--rkt-ease-rally) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audience-folder-card,
+  .pricing-carousel-slot,
+  .faq-stack-card,
+  .cta-orbit-wrap::before,
+  .cta-radar-wrap::before,
+  .cta-radar-btn::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .share-toast,
+  .share-toast-visible,
+  .share-toast-hidden {
+    animation: none !important;
+    transition: none !important;
+    transform: translate(-50%, 0) scale(1) !important;
+  }
+  .sliding-pill,
+  .tab-indicator {
+    transition: none !important;
+  }
+  .price-swap-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .icon-draw-check,
+  .icon-draw-watch {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }

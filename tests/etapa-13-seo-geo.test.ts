@@ -149,12 +149,12 @@ test('SoftwareApplication: featureList, audience, inLanguage, subcategoria', () 
 });
 
 /* ── 7. Key Takeaways ─────────────────────────────────── */
-test('Key Takeaways: 4 itens curtos e renderizado logo após o Hero', () => {
+test('Key Takeaways: 4 itens curtos e renderizado antes do FAQ', () => {
   assert.equal(KEY_TAKEAWAYS.length, 4);
   for (const t of KEY_TAKEAWAYS) assert.ok(words(t) <= 25, t);
   const page = read('src/app/page.tsx');
   assert.ok(page.indexOf('<Hero />') < page.indexOf('<KeyTakeaways />'));
-  assert.ok(page.indexOf('<KeyTakeaways />') < page.indexOf('<TelemetryPillars />'));
+  assert.ok(page.indexOf('<KeyTakeaways />') < page.indexOf('<FAQ />'));
 });
 
 /* ── 9/10. description e title ────────────────────────── */

@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import { Header } from '@/components/layout/Header';
 import { JsonLd } from '@/components/content/JsonLd';
 import { buildFaqPageSchema, buildGraphSchema, buildWebSiteSchema } from '@/lib/seo-schema';
 import { Hero } from '@/components/hero/Hero';
+import { ShotsMarquee } from '@/components/marquee/ShotsMarquee';
 import { KeyTakeaways } from '@/components/takeaways/KeyTakeaways';
 import { TelemetryPillars } from '@/components/pillars/TelemetryPillars';
 import { HowItWorks } from '@/components/how-it-works/HowItWorks';
@@ -25,7 +27,7 @@ export default function HomePage() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <KeyTakeaways />
+        <ShotsMarquee />
         <Paixao />
         <TelemetryPillars />
         <HowItWorks />
@@ -33,7 +35,24 @@ export default function HomePage() {
         <MinorProtectionSection />
         <PricingSection />
         <ShareBlock />
-        <FAQ />
+        <div className="relative overflow-hidden border-b border-telemetry-border/10 bg-telemetry-base px-3 py-12 sm:px-4 md:py-16 lg:px-6 lg:py-24">
+          <Image
+            src="/images/faq-summary-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="pointer-events-none object-cover object-center opacity-50"
+            aria-hidden="true"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-telemetry-base/80 via-telemetry-base/55 to-telemetry-base/85"
+          />
+          <div className="relative mx-auto grid max-w-container grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <KeyTakeaways />
+            <FAQ />
+          </div>
+        </div>
         <ConhecimentoArtigos />
         <FinalCTA />
       </main>

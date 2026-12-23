@@ -23,8 +23,8 @@ test('MagneticLink: respeita pointer: fine e prefers-reduced-motion', () => {
 });
 
 test('MagneticLink: envolve CTAs principais em Hero e FinalCTA', () => {
-  const hero = read('src/components/hero/Hero.tsx');
+  const heroActions = read('src/components/hero/HeroActions.tsx');
   const finalCta = read('src/components/cta/FinalCTA.tsx');
-  assert.ok(hero.includes('<MagneticLink>'));
+  assert.ok(heroActions.includes('<MagneticLink>'));
   assert.ok(finalCta.includes('<MagneticLink>'));
 });

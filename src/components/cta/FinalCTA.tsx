@@ -1,15 +1,17 @@
 import { buildSignupUrl, buildLoginUrl, SITE_CONFIG } from '@/config/site.config';
 import { FINAL_CTA_ANSWER } from '@/data/section-answers.data';
 import { MagneticLink } from '@/components/telemetry-ui/MagneticLink';
+import { FinalCtaVideoBackground } from './FinalCtaVideoBackground';
 
 export function FinalCTA() {
   return (
     <section
       id="comecar"
       aria-labelledby="final-cta-title"
-      className="final-cta-bg px-3 py-16 sm:px-4 md:py-24 lg:px-6"
+      className="final-cta-bg relative overflow-hidden px-3 py-16 sm:px-4 md:py-24 lg:px-6"
     >
-      <div className="mx-auto max-w-container">
+      <FinalCtaVideoBackground />
+      <div className="relative mx-auto max-w-container">
         <div className="max-w-2xl space-y-4">
           <p className="reveal font-mono text-xs uppercase tracking-widest text-telemetry-volt">
             Comece agora

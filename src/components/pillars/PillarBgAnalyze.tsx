@@ -10,7 +10,7 @@ export function PillarBgAnalyze() {
       viewBox="0 0 200 120"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="pillar-card-bg"
+      className="pillar-card-bg opacity-35"
       preserveAspectRatio="xMidYMid slice"
     >
       {/* Linha de eixo X */}

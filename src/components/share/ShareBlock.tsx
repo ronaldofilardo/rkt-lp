@@ -1,25 +1,39 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CopyButton } from './CopyButton';
+import { ShareToast } from './ShareToast';
 
 const REF_URL = 'https://sistema.rkt-app.com/signup';
+const TOAST_DURATION_MS = 2400;
 
 /** Bloco de compartilhamento (#compartilhar): indicação para clube/treinador. */
 export function ShareBlock() {
   const [status, setStatus] = useState('');
+  const [toastVisible, setToastVisible] = useState(false);
   const [canShare, setCanShare] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setCanShare(typeof navigator !== 'undefined' && 'share' in navigator);
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const announceStatus = useCallback((nextMessage: string) => {
+    setStatus(nextMessage);
+    setToastVisible(true);
+    if (timerRef.current !== null) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setToastVisible(false), TOAST_DURATION_MS);
   }, []);
 
   async function handleShare() {
     try {
       await navigator.share({ title: 'RKT Tennis', url: REF_URL });
-      setStatus('Compartilhamento aberto.');
+      announceStatus('Compartilhamento aberto.');
     } catch {
-      setStatus('Compartilhamento cancelado.');
+      announceStatus('Compartilhamento cancelado.');
     }
   }
 
@@ -46,7 +60,7 @@ export function ShareBlock() {
           </p>
 
           <div className="flex flex-wrap items-center justify-start gap-3">
-            <CopyButton onStatusChange={setStatus} />
+            <CopyButton onStatusChange={announceStatus} />
             {canShare ? (
               <button
                 type="button"
@@ -63,6 +77,7 @@ export function ShareBlock() {
           </p>
         </div>
       </div>
+      <ShareToast message={status} visible={toastVisible} />
     </section>
   );
 }

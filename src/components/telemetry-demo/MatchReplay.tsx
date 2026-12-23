@@ -18,7 +18,7 @@ export function MatchReplay({ fixture, onReportClick }: Props) {
 
   return (
     <div
-      className="rounded-2xl border border-telemetry-border/10 bg-telemetry-card"
+      className="rounded-2xl border border-telemetry-border/20 bg-telemetry-card/35 backdrop-blur-md"
       style={{
         opacity,
         transition: phase === 'fading' ? `opacity ${FADE_OUT_MS}ms var(--rkt-ease-exit)` : 'none',

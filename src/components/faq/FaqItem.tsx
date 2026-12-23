@@ -1,15 +1,25 @@
 import type { FaqItem as FaqItemType } from '@/data/faq.data';
 
-interface Props { item: FaqItemType }
+interface Props {
+  item: FaqItemType;
+  index?: number;
+}
 
-export function FaqItem({ item }: Props) {
+export function FaqItem({ item, index = 0 }: Props) {
+  const badgeNumber = String(index + 1).padStart(2, '0');
+
   return (
     <details
-      className="group border-b border-telemetry-border/10 last:border-0"
+      className="faq-stack-card group relative rounded-xl border border-telemetry-border/20 bg-telemetry-card/45 px-5 backdrop-blur-md hover:z-30 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-telemetry-volt/60 hover:bg-telemetry-card/90 hover:shadow-telemetry-volt open:z-40 open:scale-[1.02] open:border-telemetry-volt/60 open:bg-telemetry-card/95 open:shadow-telemetry-volt"
       name="rkt-faq"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-telemetry-text-primary transition-colors hover:text-telemetry-volt [&::-webkit-details-marker]:hidden">
-        {item.question}
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-telemetry-text-primary transition-colors hover:text-telemetry-volt [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="shrink-0 font-mono text-xs-extra uppercase tracking-widest text-telemetry-volt/85">
+            {badgeNumber}
+          </span>
+          <span className="truncate">{item.question}</span>
+        </span>
         <svg
           viewBox="0 0 24 24"
           width="16"
@@ -26,7 +36,7 @@ export function FaqItem({ item }: Props) {
       </summary>
       <div className="faq-body">
         <div className="overflow-hidden">
-          <p className="pb-4 text-sm leading-relaxed text-telemetry-text-muted">{item.answer}</p>
+          <p className="pb-3.5 text-sm leading-relaxed text-telemetry-text-muted">{item.answer}</p>
         </div>
       </div>
     </details>
