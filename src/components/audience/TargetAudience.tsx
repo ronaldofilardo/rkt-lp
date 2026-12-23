@@ -31,7 +31,7 @@ export function TargetAudience() {
       className="relative overflow-hidden border-b border-telemetry-border/10 bg-telemetry-surface px-3 py-12 sm:px-4 md:py-16 lg:px-6 lg:py-24"
     >
       <Image
-        src="/images/audience-court-bg.jpg"
+        src="/images/audience-court-bg.webp"
         alt=""
         fill
         sizes="100vw"

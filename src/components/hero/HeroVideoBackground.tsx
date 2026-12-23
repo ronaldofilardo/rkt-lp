@@ -37,6 +37,7 @@ export function HeroVideoBackground() {
       <video
         ref={videoRef}
         src="/videos/hero-court.mp4"
+        poster="/images/audience-court-bg.webp"
         autoPlay
         loop
         muted

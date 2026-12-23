@@ -61,7 +61,7 @@ Degustação inicial com cota de 5 partidas sem custos e sem cartão de crédito
 - Preciso instalar um aplicativo para usar o RKT?
 - Como levar o RKT para o meu clube ou treinador?
 
-Respostas completas na seção de FAQ da landing page: https://rkt-app.com/#faq
+Respostas completas na seção de FAQ da landing page: https://rkt-app.com/#faq (além de FAQs específicas em `/para-atletas`, `/para-treinadores` e `/para-gestores`).
 
 ## Entidade e contato
 

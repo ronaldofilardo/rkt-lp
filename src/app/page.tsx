@@ -37,7 +37,7 @@ export default function HomePage() {
         <ShareBlock />
         <div className="relative overflow-hidden border-b border-telemetry-border/10 bg-telemetry-base px-3 py-12 sm:px-4 md:py-16 lg:px-6 lg:py-24">
           <Image
-            src="/images/faq-summary-bg.jpg"
+            src="/images/faq-summary-bg.webp"
             alt=""
             fill
             sizes="100vw"

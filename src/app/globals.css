@@ -109,6 +109,12 @@ body {
   overflow-x: clip;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background-color: rgb(var(--telemetry-base));
   color: rgb(var(--telemetry-text-primary));

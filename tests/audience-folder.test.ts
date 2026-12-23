@@ -7,12 +7,12 @@ const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8');
 
 describe('AudienceFolderGrid & imagem de fundo', () => {
   it('imagem de fundo existe em public/images', () => {
-    assert.equal(existsSync(resolve(process.cwd(), 'public/images/audience-court-bg.jpg')), true);
+    assert.equal(existsSync(resolve(process.cwd(), 'public/images/audience-court-bg.webp')), true);
   });
 
   it('TargetAudience renderiza imagem de fundo com scrim e AudienceFolderGrid', () => {
     const src = read('src/components/audience/TargetAudience.tsx');
-    assert.match(src, /audience-court-bg\.jpg/);
+    assert.match(src, /audience-court-bg\.webp/);
     assert.match(src, /<AudienceFolderGrid \/>/);
     assert.match(src, /bg-gradient-to-b/);
   });

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { SITE_CONFIG, buildLoginUrl, buildSignupUrl } from '@/config/site.config';
 import { BrandLogo } from '@/components/telemetry-ui/BrandLogo';
+import { MagneticLink } from '@/components/telemetry-ui/MagneticLink';
 import { ThemeToggle } from '@/components/telemetry-ui/ThemeToggle';
 import { HeaderNav } from './HeaderNav';
 
@@ -45,16 +46,18 @@ export function Header() {
           >
             Entrar
           </a>
-          <span className="cta-orbit-wrap inline-flex rounded-full p-[2px]">
-            <a
-              href={buildSignupUrl({ origem: 'lp_header' })}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center rounded-full bg-telemetry-blue px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-volt"
-            >
-              Criar conta
-            </a>
-          </span>
+          <MagneticLink strength={0.12} maxOffset={4}>
+            <span className="cta-orbit-wrap inline-flex rounded-full p-[2px]">
+              <a
+                href={buildSignupUrl({ origem: 'lp_header' })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex items-center rounded-full bg-telemetry-blue px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-telemetry-blue-light active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-telemetry-volt"
+              >
+                Criar conta
+              </a>
+            </span>
+          </MagneticLink>
         </div>
       </div>
     </header>
