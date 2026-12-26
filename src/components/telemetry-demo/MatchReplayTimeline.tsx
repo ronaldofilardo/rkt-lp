@@ -58,7 +58,7 @@ export function MatchReplayTimeline({ visibleEvents, p1, p2, isFinished }: Props
 
       <div className="border-t border-telemetry-border/10 px-4 py-2">
         <p className="font-mono text-xs-extra text-telemetry-text-muted/50">
-          Partida demonstrativa · dados reais · CT RKT
+          Partida demonstrativa · dados reais · Academia RKT
         </p>
       </div>
     </>

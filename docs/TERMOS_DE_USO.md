@@ -5,9 +5,9 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 ## Resumo em um minuto
 
 - O RKT é uma plataforma para anotação em tempo real, acompanhamento e análise estatística de partidas de tênis. Ao utilizar a plataforma, você declara ter lido e aceito este Termo.
-- Cada usuário atua com perfis específicos: Gestor de Clube/CT, Treinador de CT, Treinador Particular/Autônomo, Atleta, Anotador, Responsável Legal ou Espectador.
-- **Centros de Treinamento (CTs):** São os Controladores dos dados dos atletas e partidas que cadastram institucionalmente. O RKT atua como Operador para viabilizar as ferramentas de anotação desportiva e como Controlador para as contas de acesso, segurança e geração de estatísticas agregadas e anonimizadas.
-- **Treinadores Particulares / Autônomos:** Não realizam cadastro de atletas menores de 18 anos na plataforma (bloqueio por design). Menores de idade participam exclusivamente via CT ou mediante cadastro direto pelo próprio responsável legal.
+- Cada usuário atua com perfis específicos: Gestor de Clube/Academia, Treinador de Academia, Treinador Particular/Autônomo, Atleta, Anotador, Responsável Legal ou Espectador.
+- **Academias:** São as Controladoras dos dados dos atletas e partidas que cadastram institucionalmente. O RKT atua como Operador para viabilizar as ferramentas de anotação desportiva e como Controlador para as contas de acesso, segurança e geração de estatísticas agregadas e anonimizadas.
+- **Treinadores Particulares / Autônomos:** Não realizam cadastro de atletas menores de 18 anos na plataforma (bloqueio por design). Menores de idade participam exclusivamente via academia ou mediante cadastro direto pelo próprio responsável legal.
 - **Proteção Rigorosa de Menores:** Atletas menores de 18 anos operam sob **monotutela estrita** (1 único responsável legal ativo). Em qualquer compartilhamento externo ou feed ao vivo para espectadores, o nome de menores é **obrigatoriamente randomizado (ex.: *"Atleta #8F2A7B"* / *"Atleta #XXXXXX"*)**, impedindo reidentificação.
 - Dúvidas, solicitações e atendimento de direitos: Encarregado pelo Tratamento de Dados Pessoais (DPO), pelo e-mail: **suporte@omni-sistemas.com**.
 
@@ -31,10 +31,10 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 | Termo | Significado |
 | :--- | :--- |
 | **Plataforma / RKT** | O aplicativo web, APIs, sites e sistemas tecnológicos operados por **BE SMART LTDA** (CNPJ nº 55.405.487/0001-84, Curitiba/PR). |
-| **Centro de Treinamento (CT)** | Academia, clube, federação ou centro esportivo de tênis devidamente cadastrado na Plataforma. |
-| **Gestor** | Usuário administrador que representa legalmente e gerencia as atividades de um CT na Plataforma. |
-| **Treinador de Clube** | Treinador desportivo vinculado institucionalmente a um CT cadastrado. |
-| **Treinador Particular / Autônomo** | Profissional de tênis que atua de forma autônoma fora da estrutura institucional de um CT. |
+| **Academia** | Escola de tênis, clube, federação ou centro esportivo devidamente cadastrado na Plataforma. |
+| **Gestor** | Usuário administrador que representa legalmente e gerencia as atividades de uma academia na Plataforma. |
+| **Treinador de Clube** | Treinador desportivo vinculado institucionalmente a uma academia cadastrada. |
+| **Treinador Particular / Autônomo** | Profissional de tênis que atua de forma autônoma fora da estrutura institucional de uma academia. |
 | **Atleta** | Praticante de tênis que disputa partidas registradas na Plataforma, com ou sem conta de acesso individual. |
 | **Anotador** | Usuário credenciado responsável por registrar pontos, games, sets, comentários e notas de áudio durante uma partida. |
 | **Responsável Legal** | Pai, mãe ou tutor legal civilmente responsável por atleta menor de 18 anos. |
@@ -49,7 +49,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 3.2. **Participação de Menores:** Atletas menores de 18 anos participam estritamente como titulares de ficha desportiva, dependendo de autorização prévia, expressa e soberana de seu responsável legal para ativação de conta ou acompanhamento, nos moldes do **ECA Digital (Lei nº 15.211/2025)** e do Art. 14 da LGPD.
 
-3.3. **Cadastro Institucional do CT:** O Gestor declara possuir poderes de representação estatutária para vincular o CT a este Termo, respondendo por dados verdadeiros prestados sobre a entidade e seu corpo técnico.
+3.3. **Cadastro Institucional da Academia:** O Gestor declara possuir poderes de representação estatutária para vincular a academia a este Termo, respondendo por dados verdadeiros prestados sobre a entidade e seu corpo técnico.
 
 3.4. **Atuação do Treinador Autônomo:** O treinador autônomo atua como pessoa física em nome próprio e responde pessoalmente pela veracidade de suas atividades desportivas, **sendo expressamente vedada a coleta ou cadastro direto de atletas menores de idade por este perfil**.
 
@@ -67,12 +67,12 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 ## 5. Perfis de Acesso e Isolamento de Dados
 
-5.1. A Plataforma opera sob controle rigoroso de acesso baseado em funções (RBAC) e arquitetura *multi-tenant*, garantindo que os dados de um CT permaneçam estritamente isolados de outras agremiações e de treinadores autônomos:
+5.1. A Plataforma opera sob controle rigoroso de acesso baseado em funções (RBAC) e arquitetura *multi-tenant*, garantindo que os dados de uma academia permaneçam estritamente isolados de outras agremiações e de treinadores autônomos:
 
 | Perfil | Escopo de Acesso | Limitações Estritas |
 | :--- | :--- | :--- |
-| **Gestor de CT** | Administra atletas e treinadores vinculados ao seu CT; visualiza e anota todas as partidas de sua agremiação. | Restrito estritamente à entidade esportiva que gerencia. |
-| **Treinador de CT** | Visualiza e anota partidas de atletas de sua turma ou onde possua vínculo desportivo ativo. | Sem acesso a turmas ou dados desportivos de outros CTs. |
+| **Gestor de Academia** | Administra atletas e treinadores vinculados à sua academia; visualiza e anota todas as partidas de sua agremiação. | Restrito estritamente à entidade esportiva que gerencia. |
+| **Treinador de Academia** | Visualiza e anota partidas de atletas de sua turma ou onde possua vínculo desportivo ativo. | Sem acesso a turmas ou dados desportivos de outras academias. |
 | **Treinador Autônomo** | Cadastra e anota partidas exclusivamente para atletas adultos que acompanhe de forma particular. | **Bloqueio por design:** Não cadastra atletas menores de 18 anos. |
 | **Atleta** | Acompanha seu próprio histórico desportivo, relatórios de evolução e telemetria de pontos. | Não edita notas técnicas de terceiros; atleta menor opera com proteção parental. |
 | **Anotador** | Registra pontos, comentários lícitos e notas técnicas de áudio em partidas autorizadas. | Não altera configurações cadastrais de clubes ou atletas. |
@@ -83,21 +83,21 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 ## 6. Papéis de Tratamento e Governança perante a LGPD
 
-6.1. **Papel de Controlador do CT:** O Centro de Treinamento é o Controlador dos dados de atletas vinculados institucionalmente e partidas que cadastra, cabendo-lhe definir as finalidades e garantir base legal legítima perante os atletas e seus responsáveis.
+6.1. **Papel de Controlador da Academia:** A Academia é a Controladora dos dados de atletas vinculados institucionalmente e partidas que cadastra, cabendo-lhe definir as finalidades e garantir base legal legítima perante os atletas e seus responsáveis.
 
-6.2. **Papel de Operador do RKT:** O RKT atua na qualidade de Operador técnico para os dados gerenciados pelo CT, tratando-os sob as instruções contratuais estabelecidas neste Termo e no Termo de Uso. O RKT atua como Controlador autônomo exclusivamente para a segurança das contas, auditoria de acesso e geração de modelos estatísticos analíticos agregados e anonimizados.
+6.2. **Papel de Operador do RKT:** O RKT atua na qualidade de Operador técnico para os dados gerenciados pela academia, tratando-os sob as instruções contratuais estabelecidas neste Termo e no Termo de Uso. O RKT atua como Controlador autônomo exclusivamente para a segurança das contas, auditoria de acesso e geração de modelos estatísticos analíticos agregados e anonimizados.
 
-6.3. **Obrigações do Centro de Treinamento:** O CT se compromete a:
+6.3. **Obrigações da Academia:** A academia se compromete a:
 - Cadastrar apenas atletas que possuam vínculo efetivo desportivo com a agremiação;
 - Informar formalmente os atletas e responsáveis sobre a utilização do RKT e disponibilizar as Políticas de Privacidade aplicáveis;
 - Atestar a conferência de documentos oficiais no cadastramento presencial de menores de idade, informando o contato de WhatsApp/telefone verídico do responsável;
 - Abster-se terminantemente de inserir dados de saúde (diagnósticos médicos de lesões) em campos abertos de anotação;
 - Atender com presteza e repassar ao RKT eventuais requisições de titulares de dados;
-- Revogar imediatamente o acesso de treinadores ou funcionários desvinculados do CT.
+- Revogar imediatamente o acesso de treinadores ou funcionários desvinculados da academia.
 
-6.4. **Saída do Atleta e Integridade Desportiva:** Ao término do vínculo entre atleta e CT, os registros e pontos das partidas disputadas permanecem arquivados na base do clube e na plataforma, garantindo a integridade dos históricos esportivos dos adversários. Em caso de solicitação de eliminação por atleta ou responsável, aplica-se **anonimização irreversível dos dados civis**, preservando a pontuação técnica neutra da partida.
+6.4. **Saída do Atleta e Integridade Desportiva:** Ao término do vínculo entre atleta e academia, os registros e pontos das partidas disputadas permanecem arquivados na base do clube e na plataforma, garantindo a integridade dos históricos esportivos dos adversários. Em caso de solicitação de eliminação por atleta ou responsável, aplica-se **anonimização irreversível dos dados civis**, preservando a pontuação técnica neutra da partida.
 
-6.5. **Responsabilidade e Regresso:** O CT e os treinadores respondem diretamente por danos materiais, morais ou sanções administrativas decorrentes de inserção de dados ilegítimos, falsos ou não autorizados na Plataforma, assegurado ao RKT direito de regresso integral.
+6.5. **Responsabilidade e Regresso:** A academia e os treinadores respondem diretamente por danos materiais, morais ou sanções administrativas decorrentes de inserção de dados ilegítimos, falsos ou não autorizados na Plataforma, assegurado ao RKT direito de regresso integral.
 
 ---
 
@@ -106,7 +106,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 7.1. O cadastro e a operação desportiva de atletas menores de 18 anos são subordinados ao **ECA Digital (Lei nº 15.211/2025)** e ao Art. 14 da LGPD.
 
 7.2. **Tríade de Autorizações do Responsável Legal:**
-1. **`DATA` (Obrigatória):** Gestão desportiva, registro de pontos e acompanhamento técnico pelo CT;
+1. **`DATA` (Obrigatória):** Gestão desportiva, registro de pontos e acompanhamento técnico pela academia;
 2. **`BROADCAST` (Opcional):** Transmissão e compartilhamento ao vivo com o público externo, **sob a salvaguarda inegociável de anonimização obrigatória do nome (`Atleta #XXXXXX`)**;
 3. **`STATS` (Opcional):** Inclusão em métricas e modelos comparativos da plataforma, sob a salvaguarda de amostra mínima de segurança (N ≥ 10).
 
@@ -133,7 +133,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 9.1. A participação no Pool Global de Atletas é estritamente voluntária e opera por **opt-in explícito (`poolVisible`)**, mantendo-se oculta por padrão (*privacy by default*).
 
-9.2. Uma vez ativado pelo atleta maior ou pelo responsável legal de menor, o perfil esportivo passa a ser localizável por outros CTs e treinadores através do código público (`athleteCode`) ou apelido (`nickname`), sem exposição pública de documentos civis (CPF), dados de contato ou endereço.
+9.2. Uma vez ativado pelo atleta maior ou pelo responsável legal de menor, o perfil esportivo passa a ser localizável por outras academias e treinadores através do código público (`athleteCode`) ou apelido (`nickname`), sem exposição pública de documentos civis (CPF), dados de contato ou endereço.
 
 ---
 
@@ -146,7 +146,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 - Utilizar informações de atletas ou partidas para fins comerciais, publicitários ou de apostas não autorizadas;
 - Praticar assédio, ofensas ou intimidações contra qualquer usuário ou atleta.
 
-10.2. A infração sujeita o infrator ao encerramento sumário de sua conta, cancelamento de acessos do CT e responsabilização civil e criminal.
+10.2. A infração sujeita o infrator ao encerramento sumário de sua conta, cancelamento de acessos da academia e responsabilização civil e criminal.
 
 ---
 
@@ -154,7 +154,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 11.1. O RKT emprega melhores práticas para assegurar alta disponibilidade da infraestrutura. A Plataforma disponibiliza tecnologia de contingência offline no navegador para garantir que anotações em quadras sem sinal sejam sincronizadas com segurança quando restabelecida a conexão.
 
-11.2. **Fase de Lançamento e Condições Comerciais:** Os serviços operam atualmente nas condições estabelecidas na adesão institucional inicial. Quaisquer implementações de novos módulos pagos, planos de assinatura ou taxas de serviço serão informadas previamente com clareza aos CTs e usuários, não havendo cobranças surpresa ou retroativas (Art. 51 do CDC).
+11.2. **Fase de Lançamento e Condições Comerciais:** Os serviços operam atualmente nas condições estabelecidas na adesão institucional inicial. Quaisquer implementações de novos módulos pagos, planos de assinatura ou taxas de serviço serão informadas previamente com clareza às academias e usuários, não havendo cobranças surpresa ou retroativas (Art. 51 do CDC).
 
 ---
 
@@ -168,7 +168,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 13.1. O usuário pode requerer o encerramento de sua conta a qualquer momento pelas configurações do sistema.
 
-13.2. O RKT reserva-se o direito de suspender ou rescindir preventivamente o acesso de qualquer usuário ou CT em caso de suspeita fundada de fraude, violação das normas do ECA Digital, quebra de segurança ou inadimplemento contratual grave.
+13.2. O RKT reserva-se o direito de suspender ou rescindir preventivamente o acesso de qualquer usuário ou academia em caso de suspeita fundada de fraude, violação das normas do ECA Digital, quebra de segurança ou inadimplemento contratual grave.
 
 ---
 

@@ -23,7 +23,7 @@ export const MINOR_PROTECTION_PROOFS: readonly MinorProtectionProof[] = [
     id: 'monotutela',
     title: 'Tutela única (monotutela)',
     description:
-      'Menores entram apenas via Responsável Legal ou Gestor de CT validado; autocadastro de menor é bloqueado.',
+      'Menores entram apenas via Responsável Legal ou Gestor de Academia validado; autocadastro de menor é bloqueado.',
   },
   {
     id: 'consentimentos-supervisao',

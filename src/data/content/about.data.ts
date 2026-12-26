@@ -39,6 +39,6 @@ export const ABOUT_QA: readonly QaItem[] = [
     id: 'suporte',
     question: 'Como falar com o suporte do RKT Tennis?',
     answer:
-      'O canal oficial de suporte é o e-mail suporte@omni-sistemas.com. Ele atende dúvidas de atletas, treinadores, gestores de CT e espectadores sobre cadastro, acesso e uso do sistema, e também contatos de imprensa e parcerias com clubes e academias.',
+      'O canal oficial de suporte é o e-mail suporte@omni-sistemas.com. Ele atende dúvidas de atletas, treinadores, gestores de academia e espectadores sobre cadastro, acesso e uso do sistema, e também contatos de imprensa e parcerias com clubes e academias.',
   },
 ] as const;

@@ -55,8 +55,8 @@ O sistema suporta **8 formatos oficiais de partida**, selecionáveis na criaçã
 
 #### Regras de Origem dos Atletas na Escalação
 Para evitar vínculos incorretos entre clubes, o anotador classifica cada atleta ao criar a partida:
-* **Meu clube:** Atletas vinculados ao centro de treinamento do usuário.
-* **Outro clube:** Atletas de outros clubes, registrados na partida **sem criar vínculo automático** com o CT do anotador.
+* **Meu clube:** Atletas vinculados à academia do usuário.
+* **Outro clube:** Atletas de outros clubes, registrados na partida **sem criar vínculo automático** com a academia do anotador.
 * **Sem clube / Externo:** Atletas autônomos ou adversários avulsos mantidos isolados para integridade do placar.
 
 #### Leituras Relacionadas

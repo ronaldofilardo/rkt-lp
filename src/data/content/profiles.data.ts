@@ -52,9 +52,9 @@ export const PROFILE_PAGES: readonly ProfilePageData[] = [
       },
       {
         id: 'vinculo',
-        question: 'O treinador pode trabalhar de forma avulsa ou vinculado a um CT?',
+        question: 'O treinador pode trabalhar de forma avulsa ou vinculado a uma academia?',
         answer:
-          'Sim. Atletas e treinadores podem se vincular a uma academia/clube ou atuar de forma avulsa. Quando há vínculo institucional, o gestor aprova os vínculos; para atletas menores de 18 anos, o cadastro exige responsável legal (monotutela) ou CT. O treinador acompanha estatísticas e anota partidas dos atletas vinculados.',
+          'Sim. Atletas e treinadores podem se vincular a uma academia/clube ou atuar de forma avulsa. Quando há vínculo institucional, o gestor aprova os vínculos; para atletas menores de 18 anos, o cadastro exige responsável legal (monotutela) ou academia. O treinador acompanha estatísticas e anota partidas dos atletas vinculados.',
       },
       REGISTER,
     ],
@@ -63,18 +63,18 @@ export const PROFILE_PAGES: readonly ProfilePageData[] = [
     slug: 'gestores',
     profile: 'GESTOR',
     path: '/para-gestores',
-    title: 'Gestão de Atletas e Partidas de Tênis para CTs',
+    title: 'Gestão de Atletas e Partidas de Tênis para Academias',
     description:
-      'Cadastre treinadores e atletas, gerencie acessos, anote partidas do clube e administre vínculos CT-atleta-treinador no RKT Tennis.',
-    h1: 'Gestão de atletas, treinadores e partidas do CT',
-    lead: 'O RKT Tennis permite ao gestor de um clube ou academia cadastrar treinadores e atletas, gerenciar acessos e logins, visualizar e anotar partidas do clube e administrar vínculos entre CT, atleta e treinador em um painel centralizado.',
+      'Cadastre treinadores e atletas, gerencie acessos, anote partidas do clube e administre vínculos academia-atleta-treinador no RKT Tennis.',
+    h1: 'Gestão de atletas, treinadores e partidas da academia',
+    lead: 'O RKT Tennis permite ao gestor de um clube ou academia cadastrar treinadores e atletas, gerenciar acessos e logins, visualizar e anotar partidas do clube e administrar vínculos entre academia, atleta e treinador em um painel centralizado.',
     ctaLabel: 'Solicitar cadastro do clube',
     qa: [
       {
         id: 'o-que-gerencia',
-        question: 'O que o gestor de CT gerencia no RKT?',
+        question: 'O que o gestor de academia gerencia no RKT?',
         answer:
-          'O gestor cadastra treinadores e atletas, gerencia acessos e logins, visualiza e anota partidas do clube e administra os vínculos CT-atleta-treinador em um painel centralizado, respeitando os consentimentos de menores.',
+          'O gestor cadastra treinadores e atletas, gerencia acessos e logins, visualiza e anota partidas do clube e administra os vínculos academia-atleta-treinador em um painel centralizado, respeitando os consentimentos de menores.',
       },
       MINORS,
       {

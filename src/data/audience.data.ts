@@ -39,7 +39,7 @@ export const AUDIENCE_CARDS: readonly AudienceCard[] = [
     title: 'Academias e Clubes',
     question: 'Como organizar atletas, treinadores e partidas do clube?',
     answer:
-      'Cadastra treinadores e atletas, gerencia acessos e logins, visualiza e anota partidas do clube e administra os vínculos entre CT, atleta e treinador.',
+      'Cadastra treinadores e atletas, gerencia acessos e logins, visualiza e anota partidas do clube e administra os vínculos entre academia, atleta e treinador.',
     ctaLabel: 'Solicitar cadastro do clube',
   },
   {

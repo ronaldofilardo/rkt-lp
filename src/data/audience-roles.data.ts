@@ -18,6 +18,6 @@ export const AUDIENCE_SUPPORT_ROLES: readonly AudienceSupportRole[] = [
     title: 'Responsável Legal',
     badge: 'Governança de menores',
     description:
-      'Cadastra atletas menores em tutela única (monotutela), indica a equipe técnica (CT ou treinador via convite) e controla os consentimentos de uso de dados, transmissão e estatísticas.',
+      'Cadastra atletas menores em tutela única (monotutela), indica a equipe técnica (academia ou treinador via convite) e controla os consentimentos de uso de dados, transmissão e estatísticas.',
   },
 ] as const;

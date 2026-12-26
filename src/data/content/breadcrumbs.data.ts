@@ -16,7 +16,7 @@ export const BREADCRUMBS: Readonly<Record<string, readonly Crumb[]>> = {
   ],
   '/para-atletas': [{ name: 'Para atletas', path: '/para-atletas' }],
   '/para-treinadores': [{ name: 'Para treinadores', path: '/para-treinadores' }],
-  '/para-gestores': [{ name: 'Para gestores de CT', path: '/para-gestores' }],
+  '/para-gestores': [{ name: 'Para gestores de academia', path: '/para-gestores' }],
   '/planos': [{ name: 'Planos', path: '/planos' }],
   '/artigos': [{ name: 'Artigos', path: '/artigos' }],
   '/conhecimento': [{ name: 'Conhecimento', path: '/conhecimento' }],

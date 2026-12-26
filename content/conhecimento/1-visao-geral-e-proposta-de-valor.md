@@ -6,13 +6,13 @@ updatedAt: 2026-12-17
 ### 1. Visão Geral e Proposta de Valor — RKT
 
 #### O que é o RKT
-O **RKT** é uma plataforma web (PWA) desenvolvida para anotação ponto a ponto, gestão e análise tática de partidas de tênis. A aplicação atende clubes, centros de treinamento (CTs), treinadores, gestores esportivos, anotadores, atletas e responsáveis legais, transformando registros de quadra em estatísticas claras para evolução por evidências.
+O **RKT** é uma plataforma web (PWA) desenvolvida para anotação ponto a ponto, gestão e análise tática de partidas de tênis. A aplicação atende clubes, academias, treinadores, gestores esportivos, anotadores, atletas e responsáveis legais, transformando registros de quadra em estatísticas claras para evolução por evidências.
 
 #### Problema que Resolve
 Historicamente, o acompanhamento esportivo em quadra depende de anotações em papel, planilhas soltas ou mensagens informais. Esse modelo gera:
 * **Perda de Histórico de Resultados:** Dificuldade para acompanhar a evolução técnica e tática de longo prazo do atleta.
 * **Ausência de Indicadores Objetivos:** Impossibilidade de comparar o rendimento em saques, devoluções, pontos sob pressão e ralis entre partidas.
-* **Vínculos Indevidos em Cadastros:** Associação incorreta de adversários de outros clubes ao centro de treinamento do anotador.
+* **Vínculos Indevidos em Cadastros:** Associação incorreta de adversários de outros clubes à academia do anotador.
 * **Falhas em Quadras sem Conexão:** Travamento de ferramentas que dependem de internet contínua em locais com sinal instável.
 
 O RKT resolve esses problemas centralizando os registros em um ambiente acessível direto no navegador do celular, com operação offline e sincronização automática.
@@ -45,7 +45,7 @@ Cada usuário acessa apenas as funções e os dados pertinentes ao seu papel:
 #### Funcionalidades Disponíveis
 * **Nova Partida:** Escolha de simples ou duplas, seleção entre os 8 formatos oficiais e escalação rápida dos atletas.
 * **Placar e Anotação em Quadra:** Contagem dinâmica de pontos, games, sets, tiebreaks e paralisação/retomada.
-* **Painel do Gestor:** Administração de clubes/CTs, treinadores, atletas e partidas institucionais.
+* **Painel do Gestor:** Administração de clubes/academias, treinadores, atletas e partidas institucionais.
 * **Painel do Responsável Legal:** Tutela única, controle granular de autorizações, indicação de equipe técnica e acompanhamento de acessos do menor.
 * **Histórico e Relatórios:** Filtros por atleta, clube ou período com estatísticas detalhadas após o fim da partida.
 

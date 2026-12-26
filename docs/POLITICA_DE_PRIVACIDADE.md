@@ -7,9 +7,9 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 - O RKT é uma plataforma para anotação em tempo real, acompanhamento e análise estatística de partidas de tênis.
 - Guardamos dados de cadastro da sua conta, informações de atletas (nome, CPF e data de nascimento), ações e estatísticas das partidas, comentários e, opcionalmente, notas de áudio gravadas pelo anotador.
 - Não coletamos biometria, imagens, vídeos, geolocalização contínua nem dados de saúde.
-- Centros de Treinamento (CTs) são os Controladores dos dados dos atletas vinculados que cadastram institucionalmente. O RKT atua como Operador para a gestão do CT e como Controlador para as contas de usuário, segurança da plataforma e geração de estatísticas agregadas e anonimizadas.
+- Academias são as Controladoras dos dados dos atletas vinculados que cadastram institucionalmente. O RKT atua como Operador para a gestão da academia e como Controlador para as contas de usuário, segurança da plataforma e geração de estatísticas agregadas e anonimizadas.
 - Treinadores particulares e autônomos não realizam cadastro de atletas menores de 18 anos.
-- Atletas menores de idade operam sob **monotutela estrita**: o acesso regular depende da validação ou cadastro direto por 1 (um) único responsável legal, que também pode indicar a equipe técnica (CT ou treinador via convite) e gerencia a tríade de consentimentos para operação esportiva (`DATA` obrigatório), transmissão pública com **anonimização obrigatória** (`BROADCAST` opcional) e estatísticas analíticas (`STATS` opcional).
+- Atletas menores de idade operam sob **monotutela estrita**: o acesso regular depende da validação ou cadastro direto por 1 (um) único responsável legal, que também pode indicar a equipe técnica (academia ou treinador via convite) e gerencia a tríade de consentimentos para operação esportiva (`DATA` obrigatório), transmissão pública com **anonimização obrigatória** (`BROADCAST` opcional) e estatísticas analíticas (`STATS` opcional).
 - Em qualquer link público ou acompanhamento por espectadores, o nome de atletas menores é **obrigatoriamente randomizado** (ex.: *"Atleta #XXXXXX"*), impedindo rastreamento ou cruzamento com cadastros federativos.
 - Para exercer seus direitos de titular ou solicitar exclusão pontual de dados, fale com nosso Encarregado pelo e-mail: suporte@omni-sistemas.com.
 
@@ -23,13 +23,13 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 | Situação | Quem decide sobre o uso dos dados | Papel do RKT |
 | :--- | :--- | :--- |
-| **Cadastro de atletas institucionais e partidas por um CT** | O Centro de Treinamento / Clube (o “Detentor / Controlador”) | **Operador**: trata os dados sob as instruções do CT e nos limites do Termo de Uso da Plataforma |
+| **Cadastro de atletas institucionais e partidas por uma academia** | A Academia / Clube (a “Detentora / Controladora”) | **Operador**: trata os dados sob as instruções da academia e nos limites do Termo de Uso da Plataforma |
 | **Cadastro de atletas maiores por Treinador Particular** | O Treinador Particular (o “Detentor / Controlador”) | **Operador**: armazena e disponibiliza ferramentas técnicas de anotação desportiva |
 | **Conta de usuário, segurança, credenciais e auditoria** | RKT | **Controlador**: gerencia autenticação, controle de acessos e integridade técnica |
 | **Estatísticas globais e melhoria contínua da plataforma** | RKT | **Controlador**: realiza tratamento mediante **anonimização e agregação estatística** (amostra mínima N ≥ 10), onde os dados deixam de ser pessoais (Art. 12 da LGPD), ou sob consentimento específico para menores |
-| **Atleta autônomo (sem CT)** | RKT e o próprio atleta (ou seu responsável legal) | **Controlador**: o titular ou responsável gerencia e exerce seus direitos diretamente com o RKT |
+| **Atleta autônomo (sem academia)** | RKT e o próprio atleta (ou seu responsável legal) | **Controlador**: o titular ou responsável gerencia e exerce seus direitos diretamente com o RKT |
 
-1.3. O CT contratante é responsável por informar seus atletas, definir a base legal adequada e garantir a legitimidade da inserção dos dados na plataforma, respondendo civilmente e administrativamente por descumprimentos de suas obrigações como Controlador.
+1.3. A academia contratante é responsável por informar seus atletas, definir a base legal adequada e garantir a legitimidade da inserção dos dados na plataforma, respondendo civilmente e administrativamente por descumprimentos de suas obrigações como Controladora.
 
 1.4. **Encarregado pelo Tratamento de Dados Pessoais (DPO):**  
 - **Identificação:** Encarregado de Proteção de Dados da BE SMART LTDA  
@@ -44,11 +44,11 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 | Categoria | Dados Pessoais Tratados | Origem da Coleta |
 | :--- | :--- | :--- |
-| **Conta de usuário** | Nome, e-mail, CPF (identificador para login), credencial criptografada (hash irreversível de senha), perfil de acesso, clube vinculado, timestamps de criação e último acesso | Do próprio titular ou do CT que emitiu o convite |
-| **Cadastro de atleta** | Nome civil, CPF, data de nascimento, gênero/sexo, e-mail (opcional), clube/CT, cidade, UF, mão dominante, tipo de backhand, rankings, código público do atleta (`athleteCode`), apelido público opcional (`nickname`) e status de visibilidade no pool | Informado pelo atleta, seu responsável legal ou pelo CT |
+| **Conta de usuário** | Nome, e-mail, CPF (identificador para login), credencial criptografada (hash irreversível de senha), perfil de acesso, clube vinculado, timestamps de criação e último acesso | Do próprio titular ou da academia que emitiu o convite |
+| **Cadastro de atleta** | Nome civil, CPF, data de nascimento, gênero/sexo, e-mail (opcional), clube/academia, cidade, UF, mão dominante, tipo de backhand, rankings, código público do atleta (`athleteCode`), apelido público opcional (`nickname`) e status de visibilidade no pool | Informado pelo atleta, seu responsável legal ou pela academia |
 | **Dados de partidas e telemetria desportiva** | Placar, games, sets, tiebreaks, ações técnicas do ponto (sacador, tipo de golpe, erros, winners), histórico de correções de placar, comentários textuais e notas de áudio gravadas pelo anotador | Registrado em tempo real pelos anotadores e usuários autorizados em quadra |
 | **Notas de áudio** | Gravações de voz de curta duração gravadas pelo anotador para descrever jogadas ou notas técnicas do ponto | Captado pelo microfone do dispositivo do anotador durante a partida |
-| **Responsáveis por menores** | Nome completo, CPF, e-mail, data de nascimento, telefone / WhatsApp com DDD, grau de parentesco e registros auditáveis de aceite e outorga de consentimento | Informado pelo responsável no processo de validação de tutela ou pré-cadastrado pelo CT |
+| **Responsáveis por menores** | Nome completo, CPF, e-mail, data de nascimento, telefone / WhatsApp com DDD, grau de parentesco e registros auditáveis de aceite e outorga de consentimento | Informado pelo responsável no processo de validação de tutela ou pré-cadastrado pela academia |
 | **Acompanhamento de partidas** | Vínculo do espectador (convite autenticado ou link público), horário de conexão e telemetria da sessão | Coletado automaticamente do dispositivo espectador |
 | **Segurança e auditoria** | Endereço IP, timestamps de requisições, identificador ofuscado em tentativas de login, logs de auditoria imutáveis de ações sensíveis (criação, edição, revogação de consentimento, exclusão) | Gerado automaticamente pela infraestrutura do sistema |
 
@@ -67,8 +67,8 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 | Finalidade | Base Legal (LGPD) | Salvaguarda Aplicada |
 | :--- | :--- | :--- |
 | **Criar e administrar contas, autenticar usuários e viabilizar o uso do app** | Execução de contrato (art. 7º, V) | Senhas em hash irreversível, autenticação segura e sessões invalidadas remotamente |
-| **Registrar, computar pontos e armazenar o histórico desportivo no CT** | Execução de contrato (art. 7º, V) ou Legítimo interesse (art. 7º, IX) | Isolamento rigoroso multi-tenant entre CTs; controle de perfis de acesso |
-| **Tratamento de dados de atletas menores de 18 anos no CT (`DATA`)** | Consentimento específico do responsável (art. 14, § 1º) e Melhor interesse do menor (art. 14, caput) | Validação via wizard de tutela; bloqueio de operação desportiva sem autorização prévia ativa |
+| **Registrar, computar pontos e armazenar o histórico desportivo na academia** | Execução de contrato (art. 7º, V) ou Legítimo interesse (art. 7º, IX) | Isolamento rigoroso multi-tenant entre academias; controle de perfis de acesso |
+| **Tratamento de dados de atletas menores de 18 anos na academia (`DATA`)** | Consentimento específico do responsável (art. 14, § 1º) e Melhor interesse do menor (art. 14, caput) | Validação via wizard de tutela; bloqueio de operação desportiva sem autorização prévia ativa |
 | **Transmissão e compartilhamento de partidas para espectadores (`BROADCAST`)** | Legítimo interesse com direito de oposição para adultos (art. 7º, IX); Consentimento específico do responsável para menores (art. 14, § 1º) | **Anonimização obrigatória para menores (`Atleta #XXXXXX`)** para qualquer visualizador externo, link público ou espectador |
 | **Pool estatístico e aprimoramento da plataforma (`STATS`)** | Legítimo interesse sobre dados anonimizados (art. 12); Consentimento do responsável para inclusão de dados de menores | Amostra mínima de segurança (N ≥ 10 partidas/atletas); impossibilidade de reidentificação individual |
 | **Segurança cibernética, prevenção a fraudes e auditoria de ações** | Legítimo interesse (art. 7º, IX) e Cumprimento de obrigação legal (art. 7º, II) | Logs imutáveis em auditoria; limitação de taxa de requisições contra força bruta |
@@ -83,13 +83,13 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 ## 4. Compartilhamento e Acesso a Dados
 
-4.1. **Círculo Restrito do CT e Usuários Autorizados:** Os dados de partidas e treinos são acessíveis exclusivamente aos gestores e treinadores com vínculo ativo com o atleta no CT, além dos próprios atletas em quadra.
+4.1. **Círculo Restrito da Academia e Usuários Autorizados:** Os dados de partidas e treinos são acessíveis exclusivamente aos gestores e treinadores com vínculo ativo com o atleta na academia, além dos próprios atletas em quadra.
 
 4.2. **Espectadores e Links Públicos de Partida:** Usuários que acompanham partidas ao vivo via link ou QR code visualizam apenas placar, games e telemetria da partida.
 - **Proteção Absoluta de Menores:** O nome civil de qualquer atleta menor de idade é **obrigatoriamente substituído por um pseudônimo aleatório e estável por partida (ex.: "Atleta #XXXXXX")**.
 - CPF, e-mail, telefones e notas de áudio **nunca** são transmitidos ou disponibilizados para espectadores ou links compartilhados.
 
-4.3. **Acesso do Suporte Operacional:** O acesso da equipe técnica do RKT a dados sob custódia de CTs é de exceção, submetido a aprovação prévia, justificado formalmente e registrado em log de auditoria imutável (`SupportAccessRequest`).
+4.3. **Acesso do Suporte Operacional:** O acesso da equipe técnica do RKT a dados sob custódia de academias é de exceção, submetido a aprovação prévia, justificado formalmente e registrado em log de auditoria imutável (`SupportAccessRequest`).
 
 4.4. **Provedores de Infraestrutura e Subprocessadores:** Operamos com infraestrutura moderna de nível empresarial:
 - **Vercel Inc.:** Hospedagem e execução da aplicação web.
@@ -115,7 +115,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 | Categoria do Dado | Período de Retenção | Destinação ao Fim do Período |
 | :--- | :--- | :--- |
 | **Conta de usuário** | Enquanto ativa; até 30 dias após solicitação de encerramento | Anonimização irreversível dos dados civis |
-| **Histórico desportivo de partidas** | Permanente na base do CT para fins desportivos e integridade do adversário | Ao se desvincular ou solicitar exclusão, os dados civis do atleta são anonimizados; os dados dos jogos e pontos do adversário permanecem preservados de forma neutra |
+| **Histórico desportivo de partidas** | Permanente na base da academia para fins desportivos e integridade do adversário | Ao se desvincular ou solicitar exclusão, os dados civis do atleta são anonimizados; os dados dos jogos e pontos do adversário permanecem preservados de forma neutra |
 | **Notas de áudio de partidas** | Vinculadas à partida correspondente | O titular ou anotador pode solicitar a exclusão pontual da nota a qualquer tempo |
 | **Logs de acesso à aplicação** | 6 meses, no mínimo (Marco Civil da Internet, art. 15) | Expurgo automático programado |
 | **Tentativas de login (IP e identificador)** | 90 dias | Expurgo seguro para análise de segurança |
@@ -145,7 +145,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 7.3. **Prazos de Atendimento:** Confirmamos a existência de tratamento em formato simplificado de forma imediata, e fornecemos declaração completa e conclusiva em até 15 (quinze) dias (ou nos prazos aplicáveis a Agentes de Pequeno Porte previstos pela ANPD).
 
-7.4. **Dados Vinculados a Centros de Treinamento:** Quando a solicitação envolver dados sob o controle primário de um CT (ex.: relatórios internos de desempenho do clube), informaremos o Controlador responsável e colaboraremos para a efetivação dos direitos.
+7.4. **Dados Vinculados a Academias:** Quando a solicitação envolver dados sob o controle primário de uma academia (ex.: relatórios internos de desempenho do clube), informaremos o Controlador responsável e colaboraremos para a efetivação dos direitos.
 
 7.5. **Peticionamento à ANPD:** Você tem o direito de apresentar requerimentos perante a Autoridade Nacional de Proteção de Dados (ANPD) caso entenda que o tratamento viola a legislação.
 
@@ -157,14 +157,14 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 8.2. **Regra de Monotutela Estrita e Indicação Técnica:**  
 - Cada atleta menor possui **exatamente 1 (um) único responsável legal ativo** na plataforma, eliminando conflitos de autorização concorrentes.
-- O responsável legal pode cadastrar diretamente o atleta menor e **indicar sua equipe técnica (CT ou treinador vinculado via convite)**, ou validar um cadastro provisório criado pelo CT mediante convite seguro (`GuardianInvite`) com validade de 72 horas.
+- O responsável legal pode cadastrar diretamente o atleta menor e **indicar sua equipe técnica (academia ou treinador vinculado via convite)**, ou validar um cadastro provisório criado pela academia mediante convite seguro (`GuardianInvite`) com validade de 72 horas.
 
 8.3. **Tríade de Autorizações do Responsável:**
-- **Autorização 1 — Gestão Desportiva (`DATA` — Obrigatória):** Necessária para a criação do perfil do atleta, alocação em turmas e anotação técnica de jogos no CT.
+- **Autorização 1 — Gestão Desportiva (`DATA` — Obrigatória):** Necessária para a criação do perfil do atleta, alocação em turmas e anotação técnica de jogos na academia.
 - **Autorização 2 — Transmissão e Compartilhamento (`BROADCAST` — Opcional):** Permite o acompanhamento externo da partida, **com a garantia pétrea de anonimização do nome civil para qualquer terceiro (`Atleta #XXXXXX`)**.
 - **Autorização 3 — Estatísticas Agregadas (`STATS` — Opcional):** Autoriza o cômputo dos dados em médias analíticas regionais com corte mínimo de segurança (N ≥ 10), sem exposição individual.
 
-8.4. **Bloqueio por Design para Treinadores Autônomos:** Treinadores particulares sem personalidade jurídica institucional de CT não possuem prerrogativa para assumir tutela cadastral de menores. Atletas menores treinam com treinador particular mediante cadastro prévio realizado pelo responsável legal (com gate parental ativo e indicação via convite).
+8.4. **Bloqueio por Design para Treinadores Autônomos:** Treinadores particulares sem personalidade jurídica institucional de academia não possuem prerrogativa para assumir tutela cadastral de menores. Atletas menores treinam com treinador particular mediante cadastro prévio realizado pelo responsável legal (com gate parental ativo e indicação via convite).
 
 8.5. **Regra Desportiva de Continuidade da Partida:** Em caso de revogação de consentimento durante o andamento de um jogo, os pontos da partida em disputa continuam sendo registrados até a finalização do match para preservar o resultado do adversário, aplicando-se de pronto o mascaramento visual do menor e bloqueando novas partidas futuras.
 
@@ -176,7 +176,7 @@ Versão 2.0 · Vigência a partir de 17/12/2026 · Atualizada em 17/12/2026
 
 9.1. Implementamos medidas técnicas e organizacionais rigorosas para proteção dos dados:
 - Armazenamento de senhas e tokens de redefinição exclusivamente com funções de hash criptográfico irreversível e de alta entropia;
-- Isolamento lógico e multi-tenant restrito entre clubes e centros de treinamento;
+- Isolamento lógico e multi-tenant restrito entre clubes e academias;
 - Proteção contra ataques de força bruta e controle de rate limiting em rotas de autenticação;
 - Registro auditável e imutável de todas as ações de concessão e revogação de consentimentos em conformidade probatória (`AuditLog`);
 - Controle de acesso baseado em funções estritas (RBAC).

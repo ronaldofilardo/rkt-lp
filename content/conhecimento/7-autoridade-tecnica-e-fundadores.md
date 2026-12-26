@@ -31,7 +31,7 @@ O **RKT** é idealizado, arquitetado e mantido pela **Omni Sistemas** (BE SMART 
 3. **Confiabilidade em Quadra:** Foco em velocidade de lançamento e continuidade do registro mesmo em locais sem sinal estável.
 
 #### Contato Institucional e Suporte
-Para parcerias esportivas, homologação de clubes/CTs ou suporte técnico, os canais oficiais estão disponíveis no rodapé do site e pelo e-mail `suporte@omni-sistemas.com`.
+Para parcerias esportivas, homologação de clubes/academias ou suporte técnico, os canais oficiais estão disponíveis no rodapé do site e pelo e-mail `suporte@omni-sistemas.com`.
 
 #### Leituras Relacionadas
 * [Sobre o RKT e a metodologia STE-DEV](/sobre)

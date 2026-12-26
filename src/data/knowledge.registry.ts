@@ -63,7 +63,7 @@ export const KNOWLEDGE_MODULES: readonly KnowledgeModule[] = [
     file: '6-governanca-de-perfis-e-clubes.md',
     title: 'Governança de perfis e clubes',
     summary:
-      'Papéis do RKT (Anotador, Treinador, Gestor, Atleta, Responsável Legal e Espectador), vínculos com CT e proteção de menores (monotutela e tríade de consentimentos).',
+      'Papéis do RKT (Anotador, Treinador, Gestor, Atleta, Responsável Legal e Espectador), vínculos com academia e proteção de menores (monotutela e tríade de consentimentos).',
     status: 'publicado',
     openQuestions: [],
   },

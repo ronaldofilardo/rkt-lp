@@ -21,7 +21,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'privacidade-menores',
     question: 'Como o RKT protege dados de atletas menores de idade?',
     answer:
-      'Menores operam sob privacidade por padrão (partidas privadas por padrão) e monotutela estrita: autocadastro de menor é bloqueado e apenas 1 responsável legal (ou gestor de CT validado) inicia o vínculo, indica a equipe técnica e gerencia a tríade de consentimentos (DATA obrigatório; BROADCAST e STATS opcionais). Em links compartilhados ou transmissões externas, o menor aparece com pseudônimo anonimizado (Atleta #XXXXXX), alinhado à LGPD e ao ECA Digital (Lei nº 15.211/2025).',
+      'Menores operam sob privacidade por padrão (partidas privadas por padrão) e monotutela estrita: autocadastro de menor é bloqueado e apenas 1 responsável legal (ou gestor de academia validado) inicia o vínculo, indica a equipe técnica e gerencia a tríade de consentimentos (DATA obrigatório; BROADCAST e STATS opcionais). Em links compartilhados ou transmissões externas, o menor aparece com pseudônimo anonimizado (Atleta #XXXXXX), alinhado à LGPD e ao ECA Digital (Lei nº 15.211/2025).',
   },
   {
     id: 'modelo-acesso',

@@ -1,6 +1,6 @@
 # RKT Tennis
 
-> Plataforma PWA brasileira para anotar partidas de tênis ponto a ponto e gerar telemetria e análise tática (saque, devolução, pontos de pressão e matriz de golpes) para atletas, treinadores, gestores de CT e espectadores. O registro funciona offline na quadra e sincroniza ao reconectar. Idioma: português do Brasil (pt-BR).
+> Plataforma PWA brasileira para anotar partidas de tênis ponto a ponto e gerar telemetria e análise tática (saque, devolução, pontos de pressão e matriz de golpes) para atletas, treinadores, gestores de academia e espectadores. O registro funciona offline na quadra e sincroniza ao reconectar. Idioma: português do Brasil (pt-BR).
 
 Observação: os números exibidos na landing page são uma demonstração com dados simulados, não estatísticas reais de usuários.
 
@@ -8,7 +8,7 @@ Observação: os números exibidos na landing page são uma demonstração com d
 
 - [Landing page](https://rkt-app.com/): visão geral do produto, pilares, como funciona, perfis de usuário, planos e preços, demonstração de telemetria e FAQ.
 - [Planos e preços](https://rkt-app.com/planos): cota inicial de 5 partidas sem custos e planos mensais/anuais para atletas, responsáveis, famílias, treinadores e academias.
-- [Criar conta](https://sistema.rkt-app.com/signup): cadastro no sistema (atleta, responsável, treinador, gestor de CT ou espectador).
+- [Criar conta](https://sistema.rkt-app.com/signup): cadastro no sistema (atleta, responsável, treinador, gestor de academia ou espectador).
 - [Entrar](https://sistema.rkt-app.com/login): acesso de usuários já cadastrados.
 - [Termos de Uso](https://rkt-app.com/termos)
 - [Política de Privacidade](https://rkt-app.com/privacidade)
@@ -21,7 +21,7 @@ Observação: os números exibidos na landing page são uma demonstração com d
 - [Ronaldo Filardo, fundador e arquiteto](https://rkt-app.com/sobre/equipe): arquiteto de software desde 1996, autor acadêmico e criador da metodologia STE-DEV.
 - [Para atletas](https://rkt-app.com/para-atletas)
 - [Para treinadores](https://rkt-app.com/para-treinadores)
-- [Para gestores de CT](https://rkt-app.com/para-gestores)
+- [Para gestores de academia](https://rkt-app.com/para-gestores)
 - [Artigos e análises técnicas](https://rkt-app.com/artigos): guias profundos de pontuação, formatos ITF, regras No-Ad/Match Tiebreak e telemetria sob pressão.
 - [Base de conhecimento](https://rkt-app.com/conhecimento): documentação técnica dos 7 módulos de arquitetura e regras de negócio do RKT.
 - [Versão completa deste resumo em texto único](https://rkt-app.com/llms-full.txt)
@@ -36,9 +36,9 @@ Observação: os números exibidos na landing page são uma demonstração com d
 
 - Anotador: cria e gerencia partidas, anota pontos em tempo real, edita placar, grava notas de áudio e gera relatórios analíticos (motor principal de operação em quadra).
 - Treinador: acompanha atletas vinculados, anota partidas, visualiza relatórios e estatísticas dos atletas que treina (clube ou avulso).
-- Gestor (Clube/Academia): cadastra treinadores e atletas, gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos CT-atleta-treinador.
+- Gestor (Clube/Academia): cadastra treinadores e atletas, gerencia acessos/logins, visualiza e anota partidas do clube e administra vínculos academia-atleta-treinador.
 - Atleta: cria próprias partidas, cadastra adversários e acompanha histórico esportivo, ranking e estatísticas pessoais de evolução.
-- Responsável Legal: cadastra menores (monotutela estrita), indica equipe técnica (CT/treinador via convite) e gerencia a tríade de consentimentos (`DATA` obrigatório; `BROADCAST`/`STATS` opcionais).
+- Responsável Legal: cadastra menores (monotutela estrita), indica equipe técnica (academia/treinador via convite) e gerencia a tríade de consentimentos (`DATA` obrigatório; `BROADCAST`/`STATS` opcionais).
 - Espectador: acompanha partidas ao vivo em modo somente-leitura via link compartilhado ou partidas públicas; vê pseudônimos anonimizados (`Atleta #XXXXXX`) para menores.
 
 ## Planos e preços
@@ -71,4 +71,4 @@ Respostas completas na seção de FAQ da landing page: https://rkt-app.com/#faq 
 
 ## Privacidade e conformidade
 
-Atletas menores de idade operam sob privacidade por padrão (partidas novas privadas por padrão) e monotutela estrita: autocadastro de menor é bloqueado e apenas 1 responsável legal (ou gestor de CT validado) cadastra ou valida o menor, indica a equipe técnica e gerencia os consentimentos (`DATA` obrigatório; `BROADCAST` e `STATS` opcionais). Em links compartilhados ou transmissões públicas, menores são exibidos com pseudônimo anonimizado (`Atleta #XXXXXX`). O sistema é desenvolvido conforme a LGPD e as diretrizes do ECA Digital (Lei nº 15.211/2025).
+Atletas menores de idade operam sob privacidade por padrão (partidas novas privadas por padrão) e monotutela estrita: autocadastro de menor é bloqueado e apenas 1 responsável legal (ou gestor de academia validado) cadastra ou valida o menor, indica a equipe técnica e gerencia os consentimentos (`DATA` obrigatório; `BROADCAST` e `STATS` opcionais). Em links compartilhados ou transmissões públicas, menores são exibidos com pseudônimo anonimizado (`Atleta #XXXXXX`). O sistema é desenvolvido conforme a LGPD e as diretrizes do ECA Digital (Lei nº 15.211/2025).
